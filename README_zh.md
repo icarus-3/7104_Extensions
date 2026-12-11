@@ -1,10 +1,10 @@
-# 启元 Q1 人形机器人足球 —— 课外拓展成果展示
+# 启元 Q1 人形机器人足球 —— 自定义拓展成果展示
 
 <p align="center">
   <strong><a href="README.md">English</a></strong> &nbsp;|&nbsp; <strong>简体中文</strong>
 </p>
 
-本仓库汇总展示了基于 22 自由度 **启元 Q1（Humanoid Q1）** 人形机器人与 MuJoCo 物理引擎（`50 Hz` 策略控制 / `500 Hz` 扭矩受限物理仿真）完成的两项独立课外拓展研究，涵盖完整独立技术报告（中英双语 PDF + Typst 源码）、演示视频、冻结可部署权重、控制变量消融基准，以及原生 Linux 与 Windows WSL2 一键复现流程。
+本仓库汇总展示了基于 22 自由度 **启元 Q1（Humanoid Q1）** 人形机器人与 MuJoCo 物理引擎（`50 Hz` 策略控制 / `500 Hz` 扭矩受限物理仿真）完成的两项独立拓展研究，涵盖完整独立技术报告（中英双语 PDF + Typst 源码）、演示视频、冻结可部署权重、控制变量消融基准，以及原生 Linux 与 Windows WSL2 一键复现流程。
 
 ---
 
