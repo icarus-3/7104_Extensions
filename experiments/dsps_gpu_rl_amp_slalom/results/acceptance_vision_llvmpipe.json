@@ -1,0 +1,26 @@
+{
+  "checkpoint": "experiments/dsps_gpu_rl_amp_slalom/vision_student_run2/student_vision_gold.pt",
+  "checkpoint_sha256": "b89f8c5c70718914bc7d66590e65fdf96c7aee9bf1d55d57f6458e0388e3aeb0",
+  "renderer": "llvmpipe_software",
+  "round": 2,
+  "param_count": 4168823,
+  "llvmpipe_regression_7": {
+    "n": 7,
+    "pass_v2": 7,
+    "pass_v2_lane": 7,
+    "no_fall": 7
+  },
+  "llvmpipe_holdout_24": {
+    "n": 24,
+    "pass_v2": 24,
+    "pass_v2_lane": 24,
+    "no_fall": 24
+  },
+  "llvmpipe_gen_unseen_24": {
+    "n": 24,
+    "pass_cnt": 24,
+    "pass_lane_cnt": 24,
+    "no_fall_cnt": 24
+  },
+  "elapsed_s": 7.91
+}

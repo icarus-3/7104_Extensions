@@ -1,0 +1,38 @@
+{
+  "experiment": "rl-slalom-shoot-01",
+  "task": "3-pole S-weave dribble -> penalty-box cut-in -> goal shot (x>=7.05, |y|<=1.28) -> 2.50s calm upright stand hold without falling",
+  "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition (96 GB VRAM, sm_120, native EGL)",
+  "physics_versions": {
+    "mujoco": "3.17.0",
+    "mujoco_warp": "3.17.0",
+    "warp_lang": "1.18.0"
+  },
+  "teacher_shoot_gold": {
+    "path": "teacher_run1/teacher_shoot_gold.pt",
+    "sha256": "f9164d5e8ec5adfa04f0afe0246006c8155a0e07c70d0832e802671ee3e1c46d",
+    "full_eval": "teacher_run1/teacher_shoot_full_eval.json"
+  },
+  "student_shoot_vision_gold": {
+    "path": "vision_student_run2/student_shoot_vision_gold.pt",
+    "sha256": "18df7ae35886e167dd222dd7c929d55f3322cccc50f7c264f134b0ba1803e844",
+    "onboard_sensors_only": true,
+    "uses_rgb_ref": false,
+    "uses_nominal_clock": false,
+    "acceptance_egl": "acceptance_shoot_vision_gold.json",
+    "acceptance_llvmpipe": "acceptance_shoot_llvmpipe.json"
+  },
+  "demo_videos": {
+    "demo_backwards_yaw_push_goal_stand.mp4": "4ba1bf476227a616c560d9276af758acff5da951cc1f023340a93d0006142bca",
+    "demo_official_slalom_goal_stand.mp4": "0422be40328e50ef00edad8b75b71982e569485f3d9897a5a98baced17c98cb7",
+    "demo_random_360_push_goal_stand.mp4": "0001fdc99b3c8d768f99a063057401aa5a13a581b6edda7f9cc81437edb3875c"
+  },
+  "source_sha256": {
+    "accept_shoot_stage2.py": "a092cc370558c8d25e38e7bc4615a4ba98ffb0eaacf68e41771d260008ed54ad",
+    "eval_shoot_official.py": "776be73fb15f0133d0b46ca7f963069838a15b85f5d029a731dd8afa6fa2083a",
+    "render_demo_mp4.py": "6f66b5aec6a32ffa1586c0740f4f725f234ac0c8c23b577bc0b3ce5505e7468a",
+    "slalom_shoot_env.py": "760d5505ef3abd25cd37df27ef4811ec63cbeb23cb738af841627e3b3e64f139",
+    "train_shoot_teacher.py": "b752508c06d93f6f724375fae0f35e0e31a634f04d09540af702912fb9a4f84e",
+    "train_vision_shoot.py": "b91471cddd9edc20e55bf64916c3bfbcaf4a67b4b7695158937ca4757e3f2db7",
+    "vision_shoot_student.py": "a16c2fcf0d6ded3f391333aeaa750be7696c24569745b77a376e0abc771c6e1e"
+  }
+}

@@ -1,0 +1,59 @@
+[motion-cache] decoding 5 clips, 2145 frames into shared CPU storage
+[motion-cache] 5/5 clips
+{
+  "generalized": {
+    "n": 128,
+    "pass_cnt": 128,
+    "pass_lane_cnt": 128,
+    "no_fall_cnt": 128,
+    "no_pole_cnt": 128,
+    "mean_poles_ball": 3.0,
+    "mean_finish_s": 8.754675563444502
+  },
+  "regression": {
+    "n": 7,
+    "pass_v2": 7,
+    "pass_v2_lane": 7,
+    "pass_v1": 0,
+    "no_fall": 7,
+    "paired_3": 7,
+    "fail_hist": {}
+  },
+  "holdout_96": {
+    "n": 96,
+    "pass_v2": 96,
+    "pass_v2_lane": 96,
+    "pass_v1": 0,
+    "no_fall": 96,
+    "paired_3": 96,
+    "fail_hist": {}
+  },
+  "historical_holdout_96": {
+    "n": 96,
+    "pass_v2": 96,
+    "pass_v2_lane": 96,
+    "pass_v1": 0,
+    "no_fall": 96,
+    "paired_3": 96,
+    "fail_hist": {}
+  },
+  "multi_axis_holdout_96": {
+    "n": 96,
+    "pass_v2": 96,
+    "pass_v2_lane": 96,
+    "pass_v1": 0,
+    "no_fall": 96,
+    "paired_3": 96,
+    "fail_hist": {}
+  },
+  "high_impulse_holdout_32": {
+    "n": 32,
+    "pass_v2": 32,
+    "pass_v2_lane": 32,
+    "pass_v1": 0,
+    "no_fall": 32,
+    "paired_3": 32,
+    "fail_hist": {}
+  },
+  "elapsed_s": 12.87
+}

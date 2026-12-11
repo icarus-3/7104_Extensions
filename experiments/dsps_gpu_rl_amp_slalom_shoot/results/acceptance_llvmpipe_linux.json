@@ -1,0 +1,53 @@
+{
+  "checkpoint": "experiments/dsps_gpu_rl_amp_slalom_shoot/checkpoints/dsps_vision_student_final.pt",
+  "checkpoint_sha256": "18df7ae35886e167dd222dd7c929d55f3322cccc50f7c264f134b0ba1803e844",
+  "renderer": "llvmpipe_software",
+  "round": 2,
+  "param_count": 4172668,
+  "llvmpipe_regression_7": {
+    "n": 7,
+    "full_pass": 7,
+    "full_pass_pct": 100.0,
+    "slalom_ok": 7,
+    "chains_p12_ok": 7,
+    "goal_scored": 7,
+    "stand_ok": 7,
+    "no_fall": 7,
+    "no_pole": 7,
+    "outside_net": 7,
+    "mean_goal_s": 7.24,
+    "mean_shot_mps": 3.27,
+    "mean_abs_goal_y_m": 0.026
+  },
+  "llvmpipe_holdout_24": {
+    "n": 24,
+    "full_pass": 24,
+    "full_pass_pct": 100.0,
+    "slalom_ok": 24,
+    "chains_p12_ok": 24,
+    "goal_scored": 24,
+    "stand_ok": 24,
+    "no_fall": 24,
+    "no_pole": 24,
+    "outside_net": 24,
+    "mean_goal_s": 7.29,
+    "mean_shot_mps": 3.19,
+    "mean_abs_goal_y_m": 0.118
+  },
+  "llvmpipe_gen_unseen_24": {
+    "n": 24,
+    "full_pass": 21,
+    "full_pass_pct": 87.5,
+    "slalom_ok": 21,
+    "chains_p12_ok": 17,
+    "goal_scored": 23,
+    "stand_ok": 22,
+    "no_fall": 22,
+    "no_pole": 21,
+    "outside_net": 24,
+    "mean_goal_s": 9.02,
+    "mean_shot_mps": 3.15,
+    "mean_abs_goal_y_m": 0.172
+  },
+  "elapsed_s": 10.85
+}

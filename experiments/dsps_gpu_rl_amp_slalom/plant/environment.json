@@ -1,0 +1,74 @@
+{
+  "source_xml": "/home/dministrator/experiments/q1-dsp-neon-20261209/upstream/shared/q1-mujoco/resources/q1_description/q1_soccer.xml",
+  "source_xml_sha256": "11b737bba76907dc40cf7da2802200775cb102b6c3031c9033563b1830efc09e",
+  "scene_sha256": "c248504a14e8285566bca21ffd6f06168be6dc3c67d958972bca5c183a091d04",
+  "official_actor_sha256": "52cd393106384c28137707efda25739e69f39a64c17e29f341e4808e5bc1847d",
+  "dt": 0.02,
+  "physics_dt": 0.002,
+  "case_id": "nominal-01",
+  "case_identity": "nominal-01:6c49b6df27172d3daf00348849418592e893797908a07543d14b0b6f6f3d51a3",
+  "pole_xy": [
+    [
+      -2.0,
+      2.4179999828338623
+    ],
+    [
+      0.023999929428100586,
+      2.5460000038146973
+    ],
+    [
+      1.8389999866485596,
+      2.517000198364258
+    ]
+  ],
+  "sides": {
+    "left": [
+      0,
+      58,
+      172
+    ],
+    "right": [
+      1,
+      274,
+      391
+    ],
+    "course_start": [
+      0,
+      0,
+      172
+    ]
+  },
+  "parameters": {
+    "gate_inner": 0.23,
+    "gate_outer": 0.85,
+    "exit_after_pole_m": 0.4,
+    "control_radius": 0.45,
+    "retained_s": 1.0,
+    "independent_s": 0.1,
+    "moving_m_s": 0.04,
+    "recovery_support_s": 0.1,
+    "receiving_arc_before_pole_m": 0.38,
+    "foot_flight_s": 0.04,
+    "short_roll_m": [
+      0.15,
+      0.25
+    ],
+    "uncontrolled_gap_m": 0.45
+  },
+  "offset_reference": "initial pelvis yaw forward/left",
+  "horizon_s": null,
+  "contact_force": "mj_contactForce normal > 0.05N; active contact distance <= 0",
+  "course_start_frame": 0,
+  "route_start_xy": [
+    -3.189976215362549,
+    2.4026501178741455
+  ],
+  "finish_xy": [
+    2.922454357147217,
+    2.4857466220855713
+  ],
+  "reference_steps": 675,
+  "reference_duration_s": 13.5,
+  "post_reference": "hold final reference pose with zero target velocity",
+  "stage_transition": "both robot and ball past current pole x + 0.40 m"
+}

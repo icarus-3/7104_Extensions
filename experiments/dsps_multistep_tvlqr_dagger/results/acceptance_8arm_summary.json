@@ -1,0 +1,3634 @@
+{
+  "experiment": "neon-multistep-02",
+  "referee": "post-pole3-finish-v2",
+  "freeze_sha256": "31aa3a2af42e2f6701ba9421a8f9b67d5773fa45ea0ac4be0d94aaa4aebe87e7",
+  "registration_sha256": "cb04323210f758887eae29ea3e896de5af448572a21d3417a2842dac059641c6",
+  "splits": {
+    "regression": {
+      "arms": {
+        "fixed": {
+          "n": 7,
+          "v2": 3,
+          "v2_pct": 42.86,
+          "v2_lane": 3,
+          "v2_lane_pct": 42.86,
+          "v1": 3,
+          "v1_pct": 42.86,
+          "no_fall": 3,
+          "no_fall_pct": 42.86,
+          "poles_2plus": 7,
+          "poles_3": 7,
+          "by_stage": {
+            "late": {
+              "n": 6,
+              "v2": 2,
+              "v2_lane": 2,
+              "v1": 2,
+              "no_fall": 2,
+              "med_switches": 150.0
+            },
+            "nominal": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1,
+              "no_fall": 1,
+              "med_switches": 926.0
+            }
+          },
+          "by_scale": {
+            "0x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "0.5x": {
+              "n": 1,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            },
+            "1x": {
+              "n": 1,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            },
+            "2x": {
+              "n": 1,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            },
+            "4x": {
+              "n": 3,
+              "v2": 2,
+              "v2_lane": 2,
+              "v1": 2
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 7,
+              "v2": 3,
+              "no_fall": 3
+            }
+          }
+        },
+        "old": {
+          "n": 7,
+          "v2": 6,
+          "v2_pct": 85.71,
+          "v2_lane": 6,
+          "v2_lane_pct": 85.71,
+          "v1": 6,
+          "v1_pct": 85.71,
+          "no_fall": 6,
+          "no_fall_pct": 85.71,
+          "poles_2plus": 7,
+          "poles_3": 7,
+          "by_stage": {
+            "late": {
+              "n": 6,
+              "v2": 5,
+              "v2_lane": 5,
+              "v1": 5,
+              "no_fall": 5,
+              "med_switches": 194.5
+            },
+            "nominal": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1,
+              "no_fall": 1,
+              "med_switches": 926.0
+            }
+          },
+          "by_scale": {
+            "0x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "0.5x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "1x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "2x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "4x": {
+              "n": 3,
+              "v2": 2,
+              "v2_lane": 2,
+              "v1": 2
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 7,
+              "v2": 6,
+              "no_fall": 6
+            }
+          }
+        },
+        "frozen_residual": {
+          "n": 7,
+          "v2": 7,
+          "v2_pct": 100.0,
+          "v2_lane": 7,
+          "v2_lane_pct": 100.0,
+          "v1": 6,
+          "v1_pct": 85.71,
+          "no_fall": 7,
+          "no_fall_pct": 100.0,
+          "poles_2plus": 7,
+          "poles_3": 7,
+          "by_stage": {
+            "late": {
+              "n": 6,
+              "v2": 6,
+              "v2_lane": 6,
+              "v1": 5,
+              "no_fall": 6,
+              "med_switches": 199.5
+            },
+            "nominal": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1,
+              "no_fall": 1,
+              "med_switches": 926.0
+            }
+          },
+          "by_scale": {
+            "0x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "0.5x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "1x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "2x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "4x": {
+              "n": 3,
+              "v2": 3,
+              "v2_lane": 3,
+              "v1": 2
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 7,
+              "v2": 7,
+              "no_fall": 7
+            }
+          }
+        },
+        "neon_proprio_v3": {
+          "n": 7,
+          "v2": 7,
+          "v2_pct": 100.0,
+          "v2_lane": 7,
+          "v2_lane_pct": 100.0,
+          "v1": 7,
+          "v1_pct": 100.0,
+          "no_fall": 7,
+          "no_fall_pct": 100.0,
+          "poles_2plus": 7,
+          "poles_3": 7,
+          "by_stage": {
+            "late": {
+              "n": 6,
+              "v2": 6,
+              "v2_lane": 6,
+              "v1": 6,
+              "no_fall": 6,
+              "med_switches": 247.0
+            },
+            "nominal": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1,
+              "no_fall": 1,
+              "med_switches": 926.0
+            }
+          },
+          "by_scale": {
+            "0x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "0.5x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "1x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "2x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "4x": {
+              "n": 3,
+              "v2": 3,
+              "v2_lane": 3,
+              "v1": 3
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 7,
+              "v2": 7,
+              "no_fall": 7
+            }
+          }
+        },
+        "neon_cam_v3": {
+          "n": 7,
+          "v2": 7,
+          "v2_pct": 100.0,
+          "v2_lane": 7,
+          "v2_lane_pct": 100.0,
+          "v1": 7,
+          "v1_pct": 100.0,
+          "no_fall": 7,
+          "no_fall_pct": 100.0,
+          "poles_2plus": 7,
+          "poles_3": 7,
+          "by_stage": {
+            "late": {
+              "n": 6,
+              "v2": 6,
+              "v2_lane": 6,
+              "v1": 6,
+              "no_fall": 6,
+              "med_switches": 343.0
+            },
+            "nominal": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1,
+              "no_fall": 1,
+              "med_switches": 926.0
+            }
+          },
+          "by_scale": {
+            "0x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "0.5x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "1x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "2x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "4x": {
+              "n": 3,
+              "v2": 3,
+              "v2_lane": 3,
+              "v1": 3
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 7,
+              "v2": 7,
+              "no_fall": 7
+            }
+          }
+        },
+        "neon_proprio_v4": {
+          "n": 7,
+          "v2": 7,
+          "v2_pct": 100.0,
+          "v2_lane": 7,
+          "v2_lane_pct": 100.0,
+          "v1": 7,
+          "v1_pct": 100.0,
+          "no_fall": 7,
+          "no_fall_pct": 100.0,
+          "poles_2plus": 7,
+          "poles_3": 7,
+          "by_stage": {
+            "late": {
+              "n": 6,
+              "v2": 6,
+              "v2_lane": 6,
+              "v1": 6,
+              "no_fall": 6,
+              "med_switches": 342.0
+            },
+            "nominal": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1,
+              "no_fall": 1,
+              "med_switches": 926.0
+            }
+          },
+          "by_scale": {
+            "0x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "0.5x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "1x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "2x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "4x": {
+              "n": 3,
+              "v2": 3,
+              "v2_lane": 3,
+              "v1": 3
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 7,
+              "v2": 7,
+              "no_fall": 7
+            }
+          }
+        },
+        "neon_cam_v4_single": {
+          "n": 7,
+          "v2": 7,
+          "v2_pct": 100.0,
+          "v2_lane": 7,
+          "v2_lane_pct": 100.0,
+          "v1": 7,
+          "v1_pct": 100.0,
+          "no_fall": 7,
+          "no_fall_pct": 100.0,
+          "poles_2plus": 7,
+          "poles_3": 7,
+          "by_stage": {
+            "late": {
+              "n": 6,
+              "v2": 6,
+              "v2_lane": 6,
+              "v1": 6,
+              "no_fall": 6,
+              "med_switches": 348.5
+            },
+            "nominal": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1,
+              "no_fall": 1,
+              "med_switches": 926.0
+            }
+          },
+          "by_scale": {
+            "0x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "0.5x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "1x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "2x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "4x": {
+              "n": 3,
+              "v2": 3,
+              "v2_lane": 3,
+              "v1": 3
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 7,
+              "v2": 7,
+              "no_fall": 7
+            }
+          }
+        },
+        "neon_cam_v4_ens": {
+          "n": 7,
+          "v2": 7,
+          "v2_pct": 100.0,
+          "v2_lane": 7,
+          "v2_lane_pct": 100.0,
+          "v1": 7,
+          "v1_pct": 100.0,
+          "no_fall": 7,
+          "no_fall_pct": 100.0,
+          "poles_2plus": 7,
+          "poles_3": 7,
+          "by_stage": {
+            "late": {
+              "n": 6,
+              "v2": 6,
+              "v2_lane": 6,
+              "v1": 6,
+              "no_fall": 6,
+              "med_switches": 350.5
+            },
+            "nominal": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1,
+              "no_fall": 1,
+              "med_switches": 926.0
+            }
+          },
+          "by_scale": {
+            "0x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "0.5x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "1x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "2x": {
+              "n": 1,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1
+            },
+            "4x": {
+              "n": 3,
+              "v2": 3,
+              "v2_lane": 3,
+              "v1": 3
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 7,
+              "v2": 7,
+              "no_fall": 7
+            }
+          }
+        }
+      },
+      "paired": {
+        "neon_proprio_v4_vs_frozen_residual_v2": {
+          "n": 7,
+          "cand_pass": 7,
+          "ref_pass": 7,
+          "rescued": 0,
+          "lost": 0,
+          "net": 0,
+          "diff_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "n_onset_blocks": 3
+        },
+        "neon_proprio_v4_vs_neon_cam_v3_v2": {
+          "n": 7,
+          "cand_pass": 7,
+          "ref_pass": 7,
+          "rescued": 0,
+          "lost": 0,
+          "net": 0,
+          "diff_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "n_onset_blocks": 3
+        },
+        "neon_proprio_v4_vs_neon_cam_v3_v2_lane": {
+          "n": 7,
+          "cand_pass": 7,
+          "ref_pass": 7,
+          "rescued": 0,
+          "lost": 0,
+          "net": 0,
+          "diff_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "n_onset_blocks": 3
+        },
+        "neon_proprio_v4_vs_neon_proprio_v3_v2": {
+          "n": 7,
+          "cand_pass": 7,
+          "ref_pass": 7,
+          "rescued": 0,
+          "lost": 0,
+          "net": 0,
+          "diff_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "n_onset_blocks": 3
+        },
+        "neon_cam_v4_single_vs_frozen_residual_v2": {
+          "n": 7,
+          "cand_pass": 7,
+          "ref_pass": 7,
+          "rescued": 0,
+          "lost": 0,
+          "net": 0,
+          "diff_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "n_onset_blocks": 3
+        },
+        "neon_cam_v4_single_vs_neon_cam_v3_v2": {
+          "n": 7,
+          "cand_pass": 7,
+          "ref_pass": 7,
+          "rescued": 0,
+          "lost": 0,
+          "net": 0,
+          "diff_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "n_onset_blocks": 3
+        },
+        "neon_cam_v4_single_vs_neon_cam_v3_v2_lane": {
+          "n": 7,
+          "cand_pass": 7,
+          "ref_pass": 7,
+          "rescued": 0,
+          "lost": 0,
+          "net": 0,
+          "diff_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "n_onset_blocks": 3
+        },
+        "neon_cam_v4_ens_vs_frozen_residual_v2": {
+          "n": 7,
+          "cand_pass": 7,
+          "ref_pass": 7,
+          "rescued": 0,
+          "lost": 0,
+          "net": 0,
+          "diff_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "n_onset_blocks": 3
+        },
+        "neon_cam_v4_ens_vs_neon_cam_v3_v2": {
+          "n": 7,
+          "cand_pass": 7,
+          "ref_pass": 7,
+          "rescued": 0,
+          "lost": 0,
+          "net": 0,
+          "diff_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "n_onset_blocks": 3
+        },
+        "neon_cam_v4_ens_vs_neon_cam_v3_v2_lane": {
+          "n": 7,
+          "cand_pass": 7,
+          "ref_pass": 7,
+          "rescued": 0,
+          "lost": 0,
+          "net": 0,
+          "diff_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "n_onset_blocks": 3
+        }
+      }
+    },
+    "holdout_96": {
+      "arms": {
+        "fixed": {
+          "n": 96,
+          "v2": 0,
+          "v2_pct": 0.0,
+          "v2_lane": 0,
+          "v2_lane_pct": 0.0,
+          "v1": 0,
+          "v1_pct": 0.0,
+          "no_fall": 0,
+          "no_fall_pct": 0.0,
+          "poles_2plus": 5,
+          "poles_3": 0,
+          "by_stage": {
+            "early": {
+              "n": 48,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 0,
+              "med_switches": 121.5
+            },
+            "mid": {
+              "n": 48,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 0,
+              "med_switches": 144.5
+            }
+          },
+          "by_scale": {
+            "0.125x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            },
+            "0.25x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            },
+            "0.5x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 48,
+              "v2": 0,
+              "no_fall": 0
+            },
+            "180deg": {
+              "n": 48,
+              "v2": 0,
+              "no_fall": 0
+            }
+          }
+        },
+        "old": {
+          "n": 96,
+          "v2": 0,
+          "v2_pct": 0.0,
+          "v2_lane": 0,
+          "v2_lane_pct": 0.0,
+          "v1": 0,
+          "v1_pct": 0.0,
+          "no_fall": 0,
+          "no_fall_pct": 0.0,
+          "poles_2plus": 19,
+          "poles_3": 0,
+          "by_stage": {
+            "early": {
+              "n": 48,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 0,
+              "med_switches": 156.0
+            },
+            "mid": {
+              "n": 48,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 0,
+              "med_switches": 161.5
+            }
+          },
+          "by_scale": {
+            "0.125x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            },
+            "0.25x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            },
+            "0.5x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 48,
+              "v2": 0,
+              "no_fall": 0
+            },
+            "180deg": {
+              "n": 48,
+              "v2": 0,
+              "no_fall": 0
+            }
+          }
+        },
+        "frozen_residual": {
+          "n": 96,
+          "v2": 0,
+          "v2_pct": 0.0,
+          "v2_lane": 0,
+          "v2_lane_pct": 0.0,
+          "v1": 0,
+          "v1_pct": 0.0,
+          "no_fall": 0,
+          "no_fall_pct": 0.0,
+          "poles_2plus": 8,
+          "poles_3": 0,
+          "by_stage": {
+            "early": {
+              "n": 48,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 0,
+              "med_switches": 136.5
+            },
+            "mid": {
+              "n": 48,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 0,
+              "med_switches": 147.0
+            }
+          },
+          "by_scale": {
+            "0.125x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            },
+            "0.25x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            },
+            "0.5x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 48,
+              "v2": 0,
+              "no_fall": 0
+            },
+            "180deg": {
+              "n": 48,
+              "v2": 0,
+              "no_fall": 0
+            }
+          }
+        },
+        "neon_proprio_v3": {
+          "n": 96,
+          "v2": 15,
+          "v2_pct": 15.62,
+          "v2_lane": 4,
+          "v2_lane_pct": 4.17,
+          "v1": 0,
+          "v1_pct": 0.0,
+          "no_fall": 20,
+          "no_fall_pct": 20.83,
+          "poles_2plus": 57,
+          "poles_3": 30,
+          "by_stage": {
+            "early": {
+              "n": 48,
+              "v2": 1,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 2,
+              "med_switches": 474.5
+            },
+            "mid": {
+              "n": 48,
+              "v2": 14,
+              "v2_lane": 4,
+              "v1": 0,
+              "no_fall": 18,
+              "med_switches": 403.5
+            }
+          },
+          "by_scale": {
+            "0.125x": {
+              "n": 32,
+              "v2": 2,
+              "v2_lane": 0,
+              "v1": 0
+            },
+            "0.25x": {
+              "n": 32,
+              "v2": 5,
+              "v2_lane": 2,
+              "v1": 0
+            },
+            "0.5x": {
+              "n": 32,
+              "v2": 8,
+              "v2_lane": 2,
+              "v1": 0
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 48,
+              "v2": 7,
+              "no_fall": 8
+            },
+            "180deg": {
+              "n": 48,
+              "v2": 8,
+              "no_fall": 12
+            }
+          }
+        },
+        "neon_cam_v3": {
+          "n": 96,
+          "v2": 27,
+          "v2_pct": 28.12,
+          "v2_lane": 24,
+          "v2_lane_pct": 25.0,
+          "v1": 7,
+          "v1_pct": 7.29,
+          "no_fall": 36,
+          "no_fall_pct": 37.5,
+          "poles_2plus": 81,
+          "poles_3": 52,
+          "by_stage": {
+            "early": {
+              "n": 48,
+              "v2": 5,
+              "v2_lane": 5,
+              "v1": 1,
+              "no_fall": 10,
+              "med_switches": 579.0
+            },
+            "mid": {
+              "n": 48,
+              "v2": 22,
+              "v2_lane": 19,
+              "v1": 6,
+              "no_fall": 26,
+              "med_switches": 412.5
+            }
+          },
+          "by_scale": {
+            "0.125x": {
+              "n": 32,
+              "v2": 10,
+              "v2_lane": 8,
+              "v1": 3
+            },
+            "0.25x": {
+              "n": 32,
+              "v2": 9,
+              "v2_lane": 9,
+              "v1": 3
+            },
+            "0.5x": {
+              "n": 32,
+              "v2": 8,
+              "v2_lane": 7,
+              "v1": 1
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 48,
+              "v2": 11,
+              "no_fall": 15
+            },
+            "180deg": {
+              "n": 48,
+              "v2": 16,
+              "no_fall": 21
+            }
+          }
+        },
+        "neon_proprio_v4": {
+          "n": 96,
+          "v2": 20,
+          "v2_pct": 20.83,
+          "v2_lane": 5,
+          "v2_lane_pct": 5.21,
+          "v1": 0,
+          "v1_pct": 0.0,
+          "no_fall": 50,
+          "no_fall_pct": 52.08,
+          "poles_2plus": 68,
+          "poles_3": 30,
+          "by_stage": {
+            "early": {
+              "n": 48,
+              "v2": 2,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 18,
+              "med_switches": 635.0
+            },
+            "mid": {
+              "n": 48,
+              "v2": 18,
+              "v2_lane": 5,
+              "v1": 0,
+              "no_fall": 32,
+              "med_switches": 480.0
+            }
+          },
+          "by_scale": {
+            "0.125x": {
+              "n": 32,
+              "v2": 9,
+              "v2_lane": 4,
+              "v1": 0
+            },
+            "0.25x": {
+              "n": 32,
+              "v2": 6,
+              "v2_lane": 0,
+              "v1": 0
+            },
+            "0.5x": {
+              "n": 32,
+              "v2": 5,
+              "v2_lane": 1,
+              "v1": 0
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 48,
+              "v2": 9,
+              "no_fall": 19
+            },
+            "180deg": {
+              "n": 48,
+              "v2": 11,
+              "no_fall": 31
+            }
+          }
+        },
+        "neon_cam_v4_single": {
+          "n": 96,
+          "v2": 50,
+          "v2_pct": 52.08,
+          "v2_lane": 26,
+          "v2_lane_pct": 27.08,
+          "v1": 4,
+          "v1_pct": 4.17,
+          "no_fall": 64,
+          "no_fall_pct": 66.67,
+          "poles_2plus": 81,
+          "poles_3": 53,
+          "by_stage": {
+            "early": {
+              "n": 48,
+              "v2": 12,
+              "v2_lane": 3,
+              "v1": 1,
+              "no_fall": 22,
+              "med_switches": 620.0
+            },
+            "mid": {
+              "n": 48,
+              "v2": 38,
+              "v2_lane": 23,
+              "v1": 3,
+              "no_fall": 42,
+              "med_switches": 472.0
+            }
+          },
+          "by_scale": {
+            "0.125x": {
+              "n": 32,
+              "v2": 16,
+              "v2_lane": 9,
+              "v1": 1
+            },
+            "0.25x": {
+              "n": 32,
+              "v2": 18,
+              "v2_lane": 9,
+              "v1": 1
+            },
+            "0.5x": {
+              "n": 32,
+              "v2": 16,
+              "v2_lane": 8,
+              "v1": 2
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 48,
+              "v2": 29,
+              "no_fall": 36
+            },
+            "180deg": {
+              "n": 48,
+              "v2": 21,
+              "no_fall": 28
+            }
+          }
+        },
+        "neon_cam_v4_ens": {
+          "n": 96,
+          "v2": 50,
+          "v2_pct": 52.08,
+          "v2_lane": 21,
+          "v2_lane_pct": 21.88,
+          "v1": 3,
+          "v1_pct": 3.12,
+          "no_fall": 78,
+          "no_fall_pct": 81.25,
+          "poles_2plus": 89,
+          "poles_3": 58,
+          "by_stage": {
+            "early": {
+              "n": 48,
+              "v2": 23,
+              "v2_lane": 4,
+              "v1": 0,
+              "no_fall": 34,
+              "med_switches": 647.5
+            },
+            "mid": {
+              "n": 48,
+              "v2": 27,
+              "v2_lane": 17,
+              "v1": 3,
+              "no_fall": 44,
+              "med_switches": 534.0
+            }
+          },
+          "by_scale": {
+            "0.125x": {
+              "n": 32,
+              "v2": 16,
+              "v2_lane": 5,
+              "v1": 0
+            },
+            "0.25x": {
+              "n": 32,
+              "v2": 19,
+              "v2_lane": 7,
+              "v1": 1
+            },
+            "0.5x": {
+              "n": 32,
+              "v2": 15,
+              "v2_lane": 9,
+              "v1": 2
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 48,
+              "v2": 28,
+              "no_fall": 40
+            },
+            "180deg": {
+              "n": 48,
+              "v2": 22,
+              "no_fall": 38
+            }
+          }
+        }
+      },
+      "paired": {
+        "neon_proprio_v4_vs_frozen_residual_v2": {
+          "n": 96,
+          "cand_pass": 20,
+          "ref_pass": 0,
+          "rescued": 20,
+          "lost": 0,
+          "net": 20,
+          "diff_pp": 20.83,
+          "ci95_pp": [
+            11.46,
+            31.25
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_proprio_v4_vs_neon_cam_v3_v2": {
+          "n": 96,
+          "cand_pass": 20,
+          "ref_pass": 27,
+          "rescued": 11,
+          "lost": 18,
+          "net": -7,
+          "diff_pp": -7.29,
+          "ci95_pp": [
+            -17.71,
+            3.12
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_proprio_v4_vs_neon_cam_v3_v2_lane": {
+          "n": 96,
+          "cand_pass": 5,
+          "ref_pass": 24,
+          "rescued": 4,
+          "lost": 23,
+          "net": -19,
+          "diff_pp": -19.79,
+          "ci95_pp": [
+            -29.17,
+            -11.46
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_proprio_v4_vs_neon_proprio_v3_v2": {
+          "n": 96,
+          "cand_pass": 20,
+          "ref_pass": 15,
+          "rescued": 13,
+          "lost": 8,
+          "net": 5,
+          "diff_pp": 5.21,
+          "ci95_pp": [
+            -2.08,
+            12.5
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_proprio_v4_vs_neon_cam_v3_v2_early": {
+          "n": 48,
+          "cand_pass": 2,
+          "ref_pass": 5,
+          "rescued": 2,
+          "lost": 5,
+          "net": -3,
+          "diff_pp": -6.25,
+          "ci95_pp": [
+            -14.58,
+            4.17
+          ],
+          "n_onset_blocks": 8
+        },
+        "neon_proprio_v4_vs_neon_cam_v3_v2_mid": {
+          "n": 48,
+          "cand_pass": 18,
+          "ref_pass": 22,
+          "rescued": 9,
+          "lost": 13,
+          "net": -4,
+          "diff_pp": -8.33,
+          "ci95_pp": [
+            -27.08,
+            10.42
+          ],
+          "n_onset_blocks": 8
+        },
+        "neon_cam_v4_single_vs_frozen_residual_v2": {
+          "n": 96,
+          "cand_pass": 50,
+          "ref_pass": 0,
+          "rescued": 50,
+          "lost": 0,
+          "net": 50,
+          "diff_pp": 52.08,
+          "ci95_pp": [
+            37.5,
+            66.67
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_cam_v4_single_vs_neon_cam_v3_v2": {
+          "n": 96,
+          "cand_pass": 50,
+          "ref_pass": 27,
+          "rescued": 32,
+          "lost": 9,
+          "net": 23,
+          "diff_pp": 23.96,
+          "ci95_pp": [
+            12.5,
+            35.42
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_cam_v4_single_vs_neon_cam_v3_v2_lane": {
+          "n": 96,
+          "cand_pass": 26,
+          "ref_pass": 24,
+          "rescued": 16,
+          "lost": 14,
+          "net": 2,
+          "diff_pp": 2.08,
+          "ci95_pp": [
+            -10.42,
+            14.58
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_cam_v4_single_vs_neon_cam_v3_v2_early": {
+          "n": 48,
+          "cand_pass": 12,
+          "ref_pass": 5,
+          "rescued": 11,
+          "lost": 4,
+          "net": 7,
+          "diff_pp": 14.58,
+          "ci95_pp": [
+            2.08,
+            29.17
+          ],
+          "n_onset_blocks": 8
+        },
+        "neon_cam_v4_single_vs_neon_cam_v3_v2_mid": {
+          "n": 48,
+          "cand_pass": 38,
+          "ref_pass": 22,
+          "rescued": 21,
+          "lost": 5,
+          "net": 16,
+          "diff_pp": 33.33,
+          "ci95_pp": [
+            16.67,
+            50.0
+          ],
+          "n_onset_blocks": 8
+        },
+        "neon_cam_v4_ens_vs_frozen_residual_v2": {
+          "n": 96,
+          "cand_pass": 50,
+          "ref_pass": 0,
+          "rescued": 50,
+          "lost": 0,
+          "net": 50,
+          "diff_pp": 52.08,
+          "ci95_pp": [
+            40.62,
+            61.46
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_cam_v4_ens_vs_neon_cam_v3_v2": {
+          "n": 96,
+          "cand_pass": 50,
+          "ref_pass": 27,
+          "rescued": 36,
+          "lost": 13,
+          "net": 23,
+          "diff_pp": 23.96,
+          "ci95_pp": [
+            9.38,
+            38.54
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_cam_v4_ens_vs_neon_cam_v3_v2_lane": {
+          "n": 96,
+          "cand_pass": 21,
+          "ref_pass": 24,
+          "rescued": 16,
+          "lost": 19,
+          "net": -3,
+          "diff_pp": -3.12,
+          "ci95_pp": [
+            -14.58,
+            7.29
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_cam_v4_ens_vs_neon_cam_v3_v2_early": {
+          "n": 48,
+          "cand_pass": 23,
+          "ref_pass": 5,
+          "rescued": 20,
+          "lost": 2,
+          "net": 18,
+          "diff_pp": 37.5,
+          "ci95_pp": [
+            16.67,
+            58.33
+          ],
+          "n_onset_blocks": 8
+        },
+        "neon_cam_v4_ens_vs_neon_cam_v3_v2_mid": {
+          "n": 48,
+          "cand_pass": 27,
+          "ref_pass": 22,
+          "rescued": 16,
+          "lost": 11,
+          "net": 5,
+          "diff_pp": 10.42,
+          "ci95_pp": [
+            -4.17,
+            25.0
+          ],
+          "n_onset_blocks": 8
+        }
+      }
+    },
+    "historical_holdout_96": {
+      "arms": {
+        "fixed": {
+          "n": 96,
+          "v2": 0,
+          "v2_pct": 0.0,
+          "v2_lane": 0,
+          "v2_lane_pct": 0.0,
+          "v1": 0,
+          "v1_pct": 0.0,
+          "no_fall": 0,
+          "no_fall_pct": 0.0,
+          "poles_2plus": 11,
+          "poles_3": 0,
+          "by_stage": {
+            "early": {
+              "n": 48,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 0,
+              "med_switches": 127.5
+            },
+            "mid": {
+              "n": 48,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 0,
+              "med_switches": 156.5
+            }
+          },
+          "by_scale": {
+            "0.125x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            },
+            "0.25x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            },
+            "0.5x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 48,
+              "v2": 0,
+              "no_fall": 0
+            },
+            "180deg": {
+              "n": 48,
+              "v2": 0,
+              "no_fall": 0
+            }
+          }
+        },
+        "old": {
+          "n": 96,
+          "v2": 0,
+          "v2_pct": 0.0,
+          "v2_lane": 0,
+          "v2_lane_pct": 0.0,
+          "v1": 0,
+          "v1_pct": 0.0,
+          "no_fall": 0,
+          "no_fall_pct": 0.0,
+          "poles_2plus": 15,
+          "poles_3": 0,
+          "by_stage": {
+            "early": {
+              "n": 48,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 0,
+              "med_switches": 140.0
+            },
+            "mid": {
+              "n": 48,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 0,
+              "med_switches": 167.0
+            }
+          },
+          "by_scale": {
+            "0.125x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            },
+            "0.25x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            },
+            "0.5x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 48,
+              "v2": 0,
+              "no_fall": 0
+            },
+            "180deg": {
+              "n": 48,
+              "v2": 0,
+              "no_fall": 0
+            }
+          }
+        },
+        "frozen_residual": {
+          "n": 96,
+          "v2": 0,
+          "v2_pct": 0.0,
+          "v2_lane": 0,
+          "v2_lane_pct": 0.0,
+          "v1": 0,
+          "v1_pct": 0.0,
+          "no_fall": 0,
+          "no_fall_pct": 0.0,
+          "poles_2plus": 7,
+          "poles_3": 0,
+          "by_stage": {
+            "early": {
+              "n": 48,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 0,
+              "med_switches": 128.0
+            },
+            "mid": {
+              "n": 48,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 0,
+              "med_switches": 148.0
+            }
+          },
+          "by_scale": {
+            "0.125x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            },
+            "0.25x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            },
+            "0.5x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 48,
+              "v2": 0,
+              "no_fall": 0
+            },
+            "180deg": {
+              "n": 48,
+              "v2": 0,
+              "no_fall": 0
+            }
+          }
+        },
+        "neon_proprio_v3": {
+          "n": 96,
+          "v2": 16,
+          "v2_pct": 16.67,
+          "v2_lane": 10,
+          "v2_lane_pct": 10.42,
+          "v1": 3,
+          "v1_pct": 3.12,
+          "no_fall": 23,
+          "no_fall_pct": 23.96,
+          "poles_2plus": 53,
+          "poles_3": 26,
+          "by_stage": {
+            "early": {
+              "n": 48,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 1,
+              "med_switches": 433.5
+            },
+            "mid": {
+              "n": 48,
+              "v2": 16,
+              "v2_lane": 10,
+              "v1": 3,
+              "no_fall": 22,
+              "med_switches": 392.5
+            }
+          },
+          "by_scale": {
+            "0.125x": {
+              "n": 32,
+              "v2": 11,
+              "v2_lane": 7,
+              "v1": 2
+            },
+            "0.25x": {
+              "n": 32,
+              "v2": 4,
+              "v2_lane": 3,
+              "v1": 1
+            },
+            "0.5x": {
+              "n": 32,
+              "v2": 1,
+              "v2_lane": 0,
+              "v1": 0
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 48,
+              "v2": 8,
+              "no_fall": 10
+            },
+            "180deg": {
+              "n": 48,
+              "v2": 8,
+              "no_fall": 13
+            }
+          }
+        },
+        "neon_cam_v3": {
+          "n": 96,
+          "v2": 32,
+          "v2_pct": 33.33,
+          "v2_lane": 28,
+          "v2_lane_pct": 29.17,
+          "v1": 6,
+          "v1_pct": 6.25,
+          "no_fall": 43,
+          "no_fall_pct": 44.79,
+          "poles_2plus": 84,
+          "poles_3": 54,
+          "by_stage": {
+            "early": {
+              "n": 48,
+              "v2": 4,
+              "v2_lane": 3,
+              "v1": 0,
+              "no_fall": 10,
+              "med_switches": 579.0
+            },
+            "mid": {
+              "n": 48,
+              "v2": 28,
+              "v2_lane": 25,
+              "v1": 6,
+              "no_fall": 33,
+              "med_switches": 427.5
+            }
+          },
+          "by_scale": {
+            "0.125x": {
+              "n": 32,
+              "v2": 14,
+              "v2_lane": 12,
+              "v1": 4
+            },
+            "0.25x": {
+              "n": 32,
+              "v2": 8,
+              "v2_lane": 8,
+              "v1": 1
+            },
+            "0.5x": {
+              "n": 32,
+              "v2": 10,
+              "v2_lane": 8,
+              "v1": 1
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 48,
+              "v2": 17,
+              "no_fall": 20
+            },
+            "180deg": {
+              "n": 48,
+              "v2": 15,
+              "no_fall": 23
+            }
+          }
+        },
+        "neon_proprio_v4": {
+          "n": 96,
+          "v2": 22,
+          "v2_pct": 22.92,
+          "v2_lane": 7,
+          "v2_lane_pct": 7.29,
+          "v1": 0,
+          "v1_pct": 0.0,
+          "no_fall": 46,
+          "no_fall_pct": 47.92,
+          "poles_2plus": 66,
+          "poles_3": 32,
+          "by_stage": {
+            "early": {
+              "n": 48,
+              "v2": 3,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 15,
+              "med_switches": 619.5
+            },
+            "mid": {
+              "n": 48,
+              "v2": 19,
+              "v2_lane": 7,
+              "v1": 0,
+              "no_fall": 31,
+              "med_switches": 461.5
+            }
+          },
+          "by_scale": {
+            "0.125x": {
+              "n": 32,
+              "v2": 8,
+              "v2_lane": 2,
+              "v1": 0
+            },
+            "0.25x": {
+              "n": 32,
+              "v2": 6,
+              "v2_lane": 2,
+              "v1": 0
+            },
+            "0.5x": {
+              "n": 32,
+              "v2": 8,
+              "v2_lane": 3,
+              "v1": 0
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 48,
+              "v2": 10,
+              "no_fall": 22
+            },
+            "180deg": {
+              "n": 48,
+              "v2": 12,
+              "no_fall": 24
+            }
+          }
+        },
+        "neon_cam_v4_single": {
+          "n": 96,
+          "v2": 44,
+          "v2_pct": 45.83,
+          "v2_lane": 30,
+          "v2_lane_pct": 31.25,
+          "v1": 5,
+          "v1_pct": 5.21,
+          "no_fall": 70,
+          "no_fall_pct": 72.92,
+          "poles_2plus": 87,
+          "poles_3": 52,
+          "by_stage": {
+            "early": {
+              "n": 48,
+              "v2": 19,
+              "v2_lane": 9,
+              "v1": 2,
+              "no_fall": 31,
+              "med_switches": 652.5
+            },
+            "mid": {
+              "n": 48,
+              "v2": 25,
+              "v2_lane": 21,
+              "v1": 3,
+              "no_fall": 39,
+              "med_switches": 523.0
+            }
+          },
+          "by_scale": {
+            "0.125x": {
+              "n": 32,
+              "v2": 13,
+              "v2_lane": 8,
+              "v1": 3
+            },
+            "0.25x": {
+              "n": 32,
+              "v2": 15,
+              "v2_lane": 9,
+              "v1": 0
+            },
+            "0.5x": {
+              "n": 32,
+              "v2": 16,
+              "v2_lane": 13,
+              "v1": 2
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 48,
+              "v2": 22,
+              "no_fall": 34
+            },
+            "180deg": {
+              "n": 48,
+              "v2": 22,
+              "no_fall": 36
+            }
+          }
+        },
+        "neon_cam_v4_ens": {
+          "n": 96,
+          "v2": 44,
+          "v2_pct": 45.83,
+          "v2_lane": 23,
+          "v2_lane_pct": 23.96,
+          "v1": 2,
+          "v1_pct": 2.08,
+          "no_fall": 69,
+          "no_fall_pct": 71.88,
+          "poles_2plus": 86,
+          "poles_3": 52,
+          "by_stage": {
+            "early": {
+              "n": 48,
+              "v2": 11,
+              "v2_lane": 3,
+              "v1": 0,
+              "no_fall": 25,
+              "med_switches": 656.0
+            },
+            "mid": {
+              "n": 48,
+              "v2": 33,
+              "v2_lane": 20,
+              "v1": 2,
+              "no_fall": 44,
+              "med_switches": 446.0
+            }
+          },
+          "by_scale": {
+            "0.125x": {
+              "n": 32,
+              "v2": 12,
+              "v2_lane": 8,
+              "v1": 1
+            },
+            "0.25x": {
+              "n": 32,
+              "v2": 17,
+              "v2_lane": 9,
+              "v1": 1
+            },
+            "0.5x": {
+              "n": 32,
+              "v2": 15,
+              "v2_lane": 6,
+              "v1": 0
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 48,
+              "v2": 22,
+              "no_fall": 34
+            },
+            "180deg": {
+              "n": 48,
+              "v2": 22,
+              "no_fall": 35
+            }
+          }
+        }
+      },
+      "paired": {
+        "neon_proprio_v4_vs_frozen_residual_v2": {
+          "n": 96,
+          "cand_pass": 22,
+          "ref_pass": 0,
+          "rescued": 22,
+          "lost": 0,
+          "net": 22,
+          "diff_pp": 22.92,
+          "ci95_pp": [
+            13.54,
+            32.29
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_proprio_v4_vs_neon_cam_v3_v2": {
+          "n": 96,
+          "cand_pass": 22,
+          "ref_pass": 32,
+          "rescued": 13,
+          "lost": 23,
+          "net": -10,
+          "diff_pp": -10.42,
+          "ci95_pp": [
+            -20.83,
+            0.0
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_proprio_v4_vs_neon_cam_v3_v2_lane": {
+          "n": 96,
+          "cand_pass": 7,
+          "ref_pass": 28,
+          "rescued": 4,
+          "lost": 25,
+          "net": -21,
+          "diff_pp": -21.88,
+          "ci95_pp": [
+            -33.33,
+            -11.46
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_proprio_v4_vs_neon_proprio_v3_v2": {
+          "n": 96,
+          "cand_pass": 22,
+          "ref_pass": 16,
+          "rescued": 15,
+          "lost": 9,
+          "net": 6,
+          "diff_pp": 6.25,
+          "ci95_pp": [
+            -2.08,
+            15.62
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_proprio_v4_vs_neon_cam_v3_v2_early": {
+          "n": 48,
+          "cand_pass": 3,
+          "ref_pass": 4,
+          "rescued": 3,
+          "lost": 4,
+          "net": -1,
+          "diff_pp": -2.08,
+          "ci95_pp": [
+            -12.5,
+            8.33
+          ],
+          "n_onset_blocks": 8
+        },
+        "neon_proprio_v4_vs_neon_cam_v3_v2_mid": {
+          "n": 48,
+          "cand_pass": 19,
+          "ref_pass": 28,
+          "rescued": 10,
+          "lost": 19,
+          "net": -9,
+          "diff_pp": -18.75,
+          "ci95_pp": [
+            -35.42,
+            -4.17
+          ],
+          "n_onset_blocks": 8
+        },
+        "neon_cam_v4_single_vs_frozen_residual_v2": {
+          "n": 96,
+          "cand_pass": 44,
+          "ref_pass": 0,
+          "rescued": 44,
+          "lost": 0,
+          "net": 44,
+          "diff_pp": 45.83,
+          "ci95_pp": [
+            32.29,
+            59.38
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_cam_v4_single_vs_neon_cam_v3_v2": {
+          "n": 96,
+          "cand_pass": 44,
+          "ref_pass": 32,
+          "rescued": 26,
+          "lost": 14,
+          "net": 12,
+          "diff_pp": 12.5,
+          "ci95_pp": [
+            -6.25,
+            30.21
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_cam_v4_single_vs_neon_cam_v3_v2_lane": {
+          "n": 96,
+          "cand_pass": 30,
+          "ref_pass": 28,
+          "rescued": 17,
+          "lost": 15,
+          "net": 2,
+          "diff_pp": 2.08,
+          "ci95_pp": [
+            -12.5,
+            15.62
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_cam_v4_single_vs_neon_cam_v3_v2_early": {
+          "n": 48,
+          "cand_pass": 19,
+          "ref_pass": 4,
+          "rescued": 16,
+          "lost": 1,
+          "net": 15,
+          "diff_pp": 31.25,
+          "ci95_pp": [
+            14.58,
+            52.08
+          ],
+          "n_onset_blocks": 8
+        },
+        "neon_cam_v4_single_vs_neon_cam_v3_v2_mid": {
+          "n": 48,
+          "cand_pass": 25,
+          "ref_pass": 28,
+          "rescued": 10,
+          "lost": 13,
+          "net": -3,
+          "diff_pp": -6.25,
+          "ci95_pp": [
+            -33.33,
+            18.75
+          ],
+          "n_onset_blocks": 8
+        },
+        "neon_cam_v4_ens_vs_frozen_residual_v2": {
+          "n": 96,
+          "cand_pass": 44,
+          "ref_pass": 0,
+          "rescued": 44,
+          "lost": 0,
+          "net": 44,
+          "diff_pp": 45.83,
+          "ci95_pp": [
+            32.29,
+            60.42
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_cam_v4_ens_vs_neon_cam_v3_v2": {
+          "n": 96,
+          "cand_pass": 44,
+          "ref_pass": 32,
+          "rescued": 25,
+          "lost": 13,
+          "net": 12,
+          "diff_pp": 12.5,
+          "ci95_pp": [
+            -1.04,
+            25.0
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_cam_v4_ens_vs_neon_cam_v3_v2_lane": {
+          "n": 96,
+          "cand_pass": 23,
+          "ref_pass": 28,
+          "rescued": 11,
+          "lost": 16,
+          "net": -5,
+          "diff_pp": -5.21,
+          "ci95_pp": [
+            -17.71,
+            5.21
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_cam_v4_ens_vs_neon_cam_v3_v2_early": {
+          "n": 48,
+          "cand_pass": 11,
+          "ref_pass": 4,
+          "rescued": 11,
+          "lost": 4,
+          "net": 7,
+          "diff_pp": 14.58,
+          "ci95_pp": [
+            6.25,
+            22.92
+          ],
+          "n_onset_blocks": 8
+        },
+        "neon_cam_v4_ens_vs_neon_cam_v3_v2_mid": {
+          "n": 48,
+          "cand_pass": 33,
+          "ref_pass": 28,
+          "rescued": 14,
+          "lost": 9,
+          "net": 5,
+          "diff_pp": 10.42,
+          "ci95_pp": [
+            -14.58,
+            35.42
+          ],
+          "n_onset_blocks": 8
+        }
+      }
+    },
+    "multi_axis_holdout_96": {
+      "arms": {
+        "fixed": {
+          "n": 96,
+          "v2": 0,
+          "v2_pct": 0.0,
+          "v2_lane": 0,
+          "v2_lane_pct": 0.0,
+          "v1": 0,
+          "v1_pct": 0.0,
+          "no_fall": 0,
+          "no_fall_pct": 0.0,
+          "poles_2plus": 9,
+          "poles_3": 0,
+          "by_stage": {
+            "early": {
+              "n": 48,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 0,
+              "med_switches": 121.0
+            },
+            "mid": {
+              "n": 48,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 0,
+              "med_switches": 146.0
+            }
+          },
+          "by_scale": {
+            "0.125x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            },
+            "0.25x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            },
+            "0.5x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            }
+          },
+          "by_azimuth": {
+            "-135deg": {
+              "n": 24,
+              "v2": 0,
+              "no_fall": 0
+            },
+            "-45deg": {
+              "n": 24,
+              "v2": 0,
+              "no_fall": 0
+            },
+            "45deg": {
+              "n": 24,
+              "v2": 0,
+              "no_fall": 0
+            },
+            "135deg": {
+              "n": 24,
+              "v2": 0,
+              "no_fall": 0
+            }
+          }
+        },
+        "old": {
+          "n": 96,
+          "v2": 0,
+          "v2_pct": 0.0,
+          "v2_lane": 0,
+          "v2_lane_pct": 0.0,
+          "v1": 0,
+          "v1_pct": 0.0,
+          "no_fall": 0,
+          "no_fall_pct": 0.0,
+          "poles_2plus": 19,
+          "poles_3": 0,
+          "by_stage": {
+            "early": {
+              "n": 48,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 0,
+              "med_switches": 164.5
+            },
+            "mid": {
+              "n": 48,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 0,
+              "med_switches": 158.0
+            }
+          },
+          "by_scale": {
+            "0.125x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            },
+            "0.25x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            },
+            "0.5x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            }
+          },
+          "by_azimuth": {
+            "-135deg": {
+              "n": 24,
+              "v2": 0,
+              "no_fall": 0
+            },
+            "-45deg": {
+              "n": 24,
+              "v2": 0,
+              "no_fall": 0
+            },
+            "45deg": {
+              "n": 24,
+              "v2": 0,
+              "no_fall": 0
+            },
+            "135deg": {
+              "n": 24,
+              "v2": 0,
+              "no_fall": 0
+            }
+          }
+        },
+        "frozen_residual": {
+          "n": 96,
+          "v2": 0,
+          "v2_pct": 0.0,
+          "v2_lane": 0,
+          "v2_lane_pct": 0.0,
+          "v1": 0,
+          "v1_pct": 0.0,
+          "no_fall": 0,
+          "no_fall_pct": 0.0,
+          "poles_2plus": 8,
+          "poles_3": 0,
+          "by_stage": {
+            "early": {
+              "n": 48,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 0,
+              "med_switches": 138.0
+            },
+            "mid": {
+              "n": 48,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 0,
+              "med_switches": 137.5
+            }
+          },
+          "by_scale": {
+            "0.125x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            },
+            "0.25x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            },
+            "0.5x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            }
+          },
+          "by_azimuth": {
+            "-135deg": {
+              "n": 24,
+              "v2": 0,
+              "no_fall": 0
+            },
+            "-45deg": {
+              "n": 24,
+              "v2": 0,
+              "no_fall": 0
+            },
+            "45deg": {
+              "n": 24,
+              "v2": 0,
+              "no_fall": 0
+            },
+            "135deg": {
+              "n": 24,
+              "v2": 0,
+              "no_fall": 0
+            }
+          }
+        },
+        "neon_proprio_v3": {
+          "n": 96,
+          "v2": 8,
+          "v2_pct": 8.33,
+          "v2_lane": 1,
+          "v2_lane_pct": 1.04,
+          "v1": 0,
+          "v1_pct": 0.0,
+          "no_fall": 16,
+          "no_fall_pct": 16.67,
+          "poles_2plus": 55,
+          "poles_3": 19,
+          "by_stage": {
+            "early": {
+              "n": 48,
+              "v2": 2,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 3,
+              "med_switches": 522.5
+            },
+            "mid": {
+              "n": 48,
+              "v2": 6,
+              "v2_lane": 1,
+              "v1": 0,
+              "no_fall": 13,
+              "med_switches": 392.5
+            }
+          },
+          "by_scale": {
+            "0.125x": {
+              "n": 32,
+              "v2": 2,
+              "v2_lane": 0,
+              "v1": 0
+            },
+            "0.25x": {
+              "n": 32,
+              "v2": 6,
+              "v2_lane": 1,
+              "v1": 0
+            },
+            "0.5x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            }
+          },
+          "by_azimuth": {
+            "-135deg": {
+              "n": 24,
+              "v2": 2,
+              "no_fall": 2
+            },
+            "-45deg": {
+              "n": 24,
+              "v2": 4,
+              "no_fall": 5
+            },
+            "45deg": {
+              "n": 24,
+              "v2": 2,
+              "no_fall": 5
+            },
+            "135deg": {
+              "n": 24,
+              "v2": 0,
+              "no_fall": 4
+            }
+          }
+        },
+        "neon_cam_v3": {
+          "n": 96,
+          "v2": 30,
+          "v2_pct": 31.25,
+          "v2_lane": 26,
+          "v2_lane_pct": 27.08,
+          "v1": 10,
+          "v1_pct": 10.42,
+          "no_fall": 43,
+          "no_fall_pct": 44.79,
+          "poles_2plus": 79,
+          "poles_3": 50,
+          "by_stage": {
+            "early": {
+              "n": 48,
+              "v2": 7,
+              "v2_lane": 6,
+              "v1": 2,
+              "no_fall": 13,
+              "med_switches": 573.5
+            },
+            "mid": {
+              "n": 48,
+              "v2": 23,
+              "v2_lane": 20,
+              "v1": 8,
+              "no_fall": 30,
+              "med_switches": 401.5
+            }
+          },
+          "by_scale": {
+            "0.125x": {
+              "n": 32,
+              "v2": 10,
+              "v2_lane": 7,
+              "v1": 3
+            },
+            "0.25x": {
+              "n": 32,
+              "v2": 9,
+              "v2_lane": 9,
+              "v1": 3
+            },
+            "0.5x": {
+              "n": 32,
+              "v2": 11,
+              "v2_lane": 10,
+              "v1": 4
+            }
+          },
+          "by_azimuth": {
+            "-135deg": {
+              "n": 24,
+              "v2": 9,
+              "no_fall": 10
+            },
+            "-45deg": {
+              "n": 24,
+              "v2": 6,
+              "no_fall": 11
+            },
+            "45deg": {
+              "n": 24,
+              "v2": 9,
+              "no_fall": 14
+            },
+            "135deg": {
+              "n": 24,
+              "v2": 6,
+              "no_fall": 8
+            }
+          }
+        },
+        "neon_proprio_v4": {
+          "n": 96,
+          "v2": 25,
+          "v2_pct": 26.04,
+          "v2_lane": 9,
+          "v2_lane_pct": 9.38,
+          "v1": 1,
+          "v1_pct": 1.04,
+          "no_fall": 52,
+          "no_fall_pct": 54.17,
+          "poles_2plus": 60,
+          "poles_3": 34,
+          "by_stage": {
+            "early": {
+              "n": 48,
+              "v2": 1,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 16,
+              "med_switches": 623.0
+            },
+            "mid": {
+              "n": 48,
+              "v2": 24,
+              "v2_lane": 9,
+              "v1": 1,
+              "no_fall": 36,
+              "med_switches": 485.5
+            }
+          },
+          "by_scale": {
+            "0.125x": {
+              "n": 32,
+              "v2": 9,
+              "v2_lane": 4,
+              "v1": 0
+            },
+            "0.25x": {
+              "n": 32,
+              "v2": 12,
+              "v2_lane": 4,
+              "v1": 0
+            },
+            "0.5x": {
+              "n": 32,
+              "v2": 4,
+              "v2_lane": 1,
+              "v1": 1
+            }
+          },
+          "by_azimuth": {
+            "-135deg": {
+              "n": 24,
+              "v2": 6,
+              "no_fall": 16
+            },
+            "-45deg": {
+              "n": 24,
+              "v2": 8,
+              "no_fall": 14
+            },
+            "45deg": {
+              "n": 24,
+              "v2": 6,
+              "no_fall": 12
+            },
+            "135deg": {
+              "n": 24,
+              "v2": 5,
+              "no_fall": 10
+            }
+          }
+        },
+        "neon_cam_v4_single": {
+          "n": 96,
+          "v2": 48,
+          "v2_pct": 50.0,
+          "v2_lane": 27,
+          "v2_lane_pct": 28.12,
+          "v1": 10,
+          "v1_pct": 10.42,
+          "no_fall": 73,
+          "no_fall_pct": 76.04,
+          "poles_2plus": 83,
+          "poles_3": 56,
+          "by_stage": {
+            "early": {
+              "n": 48,
+              "v2": 16,
+              "v2_lane": 6,
+              "v1": 1,
+              "no_fall": 28,
+              "med_switches": 662.5
+            },
+            "mid": {
+              "n": 48,
+              "v2": 32,
+              "v2_lane": 21,
+              "v1": 9,
+              "no_fall": 45,
+              "med_switches": 508.0
+            }
+          },
+          "by_scale": {
+            "0.125x": {
+              "n": 32,
+              "v2": 15,
+              "v2_lane": 9,
+              "v1": 2
+            },
+            "0.25x": {
+              "n": 32,
+              "v2": 18,
+              "v2_lane": 13,
+              "v1": 6
+            },
+            "0.5x": {
+              "n": 32,
+              "v2": 15,
+              "v2_lane": 5,
+              "v1": 2
+            }
+          },
+          "by_azimuth": {
+            "-135deg": {
+              "n": 24,
+              "v2": 10,
+              "no_fall": 19
+            },
+            "-45deg": {
+              "n": 24,
+              "v2": 12,
+              "no_fall": 17
+            },
+            "45deg": {
+              "n": 24,
+              "v2": 14,
+              "no_fall": 17
+            },
+            "135deg": {
+              "n": 24,
+              "v2": 12,
+              "no_fall": 20
+            }
+          }
+        },
+        "neon_cam_v4_ens": {
+          "n": 96,
+          "v2": 49,
+          "v2_pct": 51.04,
+          "v2_lane": 26,
+          "v2_lane_pct": 27.08,
+          "v1": 4,
+          "v1_pct": 4.17,
+          "no_fall": 76,
+          "no_fall_pct": 79.17,
+          "poles_2plus": 86,
+          "poles_3": 58,
+          "by_stage": {
+            "early": {
+              "n": 48,
+              "v2": 16,
+              "v2_lane": 7,
+              "v1": 4,
+              "no_fall": 32,
+              "med_switches": 663.0
+            },
+            "mid": {
+              "n": 48,
+              "v2": 33,
+              "v2_lane": 19,
+              "v1": 0,
+              "no_fall": 44,
+              "med_switches": 503.5
+            }
+          },
+          "by_scale": {
+            "0.125x": {
+              "n": 32,
+              "v2": 12,
+              "v2_lane": 5,
+              "v1": 2
+            },
+            "0.25x": {
+              "n": 32,
+              "v2": 15,
+              "v2_lane": 8,
+              "v1": 2
+            },
+            "0.5x": {
+              "n": 32,
+              "v2": 22,
+              "v2_lane": 13,
+              "v1": 0
+            }
+          },
+          "by_azimuth": {
+            "-135deg": {
+              "n": 24,
+              "v2": 13,
+              "no_fall": 18
+            },
+            "-45deg": {
+              "n": 24,
+              "v2": 11,
+              "no_fall": 20
+            },
+            "45deg": {
+              "n": 24,
+              "v2": 14,
+              "no_fall": 19
+            },
+            "135deg": {
+              "n": 24,
+              "v2": 11,
+              "no_fall": 19
+            }
+          }
+        }
+      },
+      "paired": {
+        "neon_proprio_v4_vs_frozen_residual_v2": {
+          "n": 96,
+          "cand_pass": 25,
+          "ref_pass": 0,
+          "rescued": 25,
+          "lost": 0,
+          "net": 25,
+          "diff_pp": 26.04,
+          "ci95_pp": [
+            8.33,
+            44.79
+          ],
+          "n_onset_blocks": 8
+        },
+        "neon_proprio_v4_vs_neon_cam_v3_v2": {
+          "n": 96,
+          "cand_pass": 25,
+          "ref_pass": 30,
+          "rescued": 15,
+          "lost": 20,
+          "net": -5,
+          "diff_pp": -5.21,
+          "ci95_pp": [
+            -15.62,
+            4.17
+          ],
+          "n_onset_blocks": 8
+        },
+        "neon_proprio_v4_vs_neon_cam_v3_v2_lane": {
+          "n": 96,
+          "cand_pass": 9,
+          "ref_pass": 26,
+          "rescued": 6,
+          "lost": 23,
+          "net": -17,
+          "diff_pp": -17.71,
+          "ci95_pp": [
+            -23.96,
+            -9.38
+          ],
+          "n_onset_blocks": 8
+        },
+        "neon_proprio_v4_vs_neon_proprio_v3_v2": {
+          "n": 96,
+          "cand_pass": 25,
+          "ref_pass": 8,
+          "rescued": 20,
+          "lost": 3,
+          "net": 17,
+          "diff_pp": 17.71,
+          "ci95_pp": [
+            3.12,
+            34.38
+          ],
+          "n_onset_blocks": 8
+        },
+        "neon_proprio_v4_vs_neon_cam_v3_v2_early": {
+          "n": 48,
+          "cand_pass": 1,
+          "ref_pass": 7,
+          "rescued": 1,
+          "lost": 7,
+          "net": -6,
+          "diff_pp": -12.5,
+          "ci95_pp": [
+            -25.0,
+            0.0
+          ],
+          "n_onset_blocks": 4
+        },
+        "neon_proprio_v4_vs_neon_cam_v3_v2_mid": {
+          "n": 48,
+          "cand_pass": 24,
+          "ref_pass": 23,
+          "rescued": 14,
+          "lost": 13,
+          "net": 1,
+          "diff_pp": 2.08,
+          "ci95_pp": [
+            -6.25,
+            12.5
+          ],
+          "n_onset_blocks": 4
+        },
+        "neon_cam_v4_single_vs_frozen_residual_v2": {
+          "n": 96,
+          "cand_pass": 48,
+          "ref_pass": 0,
+          "rescued": 48,
+          "lost": 0,
+          "net": 48,
+          "diff_pp": 50.0,
+          "ci95_pp": [
+            35.42,
+            64.58
+          ],
+          "n_onset_blocks": 8
+        },
+        "neon_cam_v4_single_vs_neon_cam_v3_v2": {
+          "n": 96,
+          "cand_pass": 48,
+          "ref_pass": 30,
+          "rescued": 29,
+          "lost": 11,
+          "net": 18,
+          "diff_pp": 18.75,
+          "ci95_pp": [
+            8.33,
+            30.21
+          ],
+          "n_onset_blocks": 8
+        },
+        "neon_cam_v4_single_vs_neon_cam_v3_v2_lane": {
+          "n": 96,
+          "cand_pass": 27,
+          "ref_pass": 26,
+          "rescued": 17,
+          "lost": 16,
+          "net": 1,
+          "diff_pp": 1.04,
+          "ci95_pp": [
+            -6.25,
+            9.38
+          ],
+          "n_onset_blocks": 8
+        },
+        "neon_cam_v4_single_vs_neon_cam_v3_v2_early": {
+          "n": 48,
+          "cand_pass": 16,
+          "ref_pass": 7,
+          "rescued": 13,
+          "lost": 4,
+          "net": 9,
+          "diff_pp": 18.75,
+          "ci95_pp": [
+            4.17,
+            39.58
+          ],
+          "n_onset_blocks": 4
+        },
+        "neon_cam_v4_single_vs_neon_cam_v3_v2_mid": {
+          "n": 48,
+          "cand_pass": 32,
+          "ref_pass": 23,
+          "rescued": 16,
+          "lost": 7,
+          "net": 9,
+          "diff_pp": 18.75,
+          "ci95_pp": [
+            6.25,
+            29.17
+          ],
+          "n_onset_blocks": 4
+        },
+        "neon_cam_v4_ens_vs_frozen_residual_v2": {
+          "n": 96,
+          "cand_pass": 49,
+          "ref_pass": 0,
+          "rescued": 49,
+          "lost": 0,
+          "net": 49,
+          "diff_pp": 51.04,
+          "ci95_pp": [
+            36.46,
+            65.62
+          ],
+          "n_onset_blocks": 8
+        },
+        "neon_cam_v4_ens_vs_neon_cam_v3_v2": {
+          "n": 96,
+          "cand_pass": 49,
+          "ref_pass": 30,
+          "rescued": 29,
+          "lost": 10,
+          "net": 19,
+          "diff_pp": 19.79,
+          "ci95_pp": [
+            7.29,
+            30.21
+          ],
+          "n_onset_blocks": 8
+        },
+        "neon_cam_v4_ens_vs_neon_cam_v3_v2_lane": {
+          "n": 96,
+          "cand_pass": 26,
+          "ref_pass": 26,
+          "rescued": 15,
+          "lost": 15,
+          "net": 0,
+          "diff_pp": 0.0,
+          "ci95_pp": [
+            -11.46,
+            11.46
+          ],
+          "n_onset_blocks": 8
+        },
+        "neon_cam_v4_ens_vs_neon_cam_v3_v2_early": {
+          "n": 48,
+          "cand_pass": 16,
+          "ref_pass": 7,
+          "rescued": 13,
+          "lost": 4,
+          "net": 9,
+          "diff_pp": 18.75,
+          "ci95_pp": [
+            -4.17,
+            37.5
+          ],
+          "n_onset_blocks": 4
+        },
+        "neon_cam_v4_ens_vs_neon_cam_v3_v2_mid": {
+          "n": 48,
+          "cand_pass": 33,
+          "ref_pass": 23,
+          "rescued": 16,
+          "lost": 6,
+          "net": 10,
+          "diff_pp": 20.83,
+          "ci95_pp": [
+            12.5,
+            25.0
+          ],
+          "n_onset_blocks": 4
+        }
+      }
+    },
+    "high_impulse_holdout_32": {
+      "arms": {
+        "fixed": {
+          "n": 32,
+          "v2": 0,
+          "v2_pct": 0.0,
+          "v2_lane": 0,
+          "v2_lane_pct": 0.0,
+          "v1": 0,
+          "v1_pct": 0.0,
+          "no_fall": 0,
+          "no_fall_pct": 0.0,
+          "poles_2plus": 1,
+          "poles_3": 0,
+          "by_stage": {
+            "early": {
+              "n": 16,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 0,
+              "med_switches": 127.5
+            },
+            "mid": {
+              "n": 16,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 0,
+              "med_switches": 142.5
+            }
+          },
+          "by_scale": {
+            "0.75x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 16,
+              "v2": 0,
+              "no_fall": 0
+            },
+            "180deg": {
+              "n": 16,
+              "v2": 0,
+              "no_fall": 0
+            }
+          }
+        },
+        "old": {
+          "n": 32,
+          "v2": 0,
+          "v2_pct": 0.0,
+          "v2_lane": 0,
+          "v2_lane_pct": 0.0,
+          "v1": 0,
+          "v1_pct": 0.0,
+          "no_fall": 0,
+          "no_fall_pct": 0.0,
+          "poles_2plus": 5,
+          "poles_3": 0,
+          "by_stage": {
+            "early": {
+              "n": 16,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 0,
+              "med_switches": 137.5
+            },
+            "mid": {
+              "n": 16,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 0,
+              "med_switches": 146.5
+            }
+          },
+          "by_scale": {
+            "0.75x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 16,
+              "v2": 0,
+              "no_fall": 0
+            },
+            "180deg": {
+              "n": 16,
+              "v2": 0,
+              "no_fall": 0
+            }
+          }
+        },
+        "frozen_residual": {
+          "n": 32,
+          "v2": 0,
+          "v2_pct": 0.0,
+          "v2_lane": 0,
+          "v2_lane_pct": 0.0,
+          "v1": 0,
+          "v1_pct": 0.0,
+          "no_fall": 0,
+          "no_fall_pct": 0.0,
+          "poles_2plus": 3,
+          "poles_3": 0,
+          "by_stage": {
+            "early": {
+              "n": 16,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 0,
+              "med_switches": 137.0
+            },
+            "mid": {
+              "n": 16,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 0,
+              "med_switches": 147.0
+            }
+          },
+          "by_scale": {
+            "0.75x": {
+              "n": 32,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 16,
+              "v2": 0,
+              "no_fall": 0
+            },
+            "180deg": {
+              "n": 16,
+              "v2": 0,
+              "no_fall": 0
+            }
+          }
+        },
+        "neon_proprio_v3": {
+          "n": 32,
+          "v2": 2,
+          "v2_pct": 6.25,
+          "v2_lane": 0,
+          "v2_lane_pct": 0.0,
+          "v1": 0,
+          "v1_pct": 0.0,
+          "no_fall": 4,
+          "no_fall_pct": 12.5,
+          "poles_2plus": 18,
+          "poles_3": 8,
+          "by_stage": {
+            "early": {
+              "n": 16,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 0,
+              "med_switches": 510.0
+            },
+            "mid": {
+              "n": 16,
+              "v2": 2,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 4,
+              "med_switches": 397.0
+            }
+          },
+          "by_scale": {
+            "0.75x": {
+              "n": 32,
+              "v2": 2,
+              "v2_lane": 0,
+              "v1": 0
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 16,
+              "v2": 1,
+              "no_fall": 2
+            },
+            "180deg": {
+              "n": 16,
+              "v2": 1,
+              "no_fall": 2
+            }
+          }
+        },
+        "neon_cam_v3": {
+          "n": 32,
+          "v2": 8,
+          "v2_pct": 25.0,
+          "v2_lane": 7,
+          "v2_lane_pct": 21.88,
+          "v1": 3,
+          "v1_pct": 9.38,
+          "no_fall": 11,
+          "no_fall_pct": 34.38,
+          "poles_2plus": 26,
+          "poles_3": 16,
+          "by_stage": {
+            "early": {
+              "n": 16,
+              "v2": 1,
+              "v2_lane": 1,
+              "v1": 1,
+              "no_fall": 2,
+              "med_switches": 556.5
+            },
+            "mid": {
+              "n": 16,
+              "v2": 7,
+              "v2_lane": 6,
+              "v1": 2,
+              "no_fall": 9,
+              "med_switches": 435.5
+            }
+          },
+          "by_scale": {
+            "0.75x": {
+              "n": 32,
+              "v2": 8,
+              "v2_lane": 7,
+              "v1": 3
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 16,
+              "v2": 4,
+              "no_fall": 5
+            },
+            "180deg": {
+              "n": 16,
+              "v2": 4,
+              "no_fall": 6
+            }
+          }
+        },
+        "neon_proprio_v4": {
+          "n": 32,
+          "v2": 4,
+          "v2_pct": 12.5,
+          "v2_lane": 0,
+          "v2_lane_pct": 0.0,
+          "v1": 0,
+          "v1_pct": 0.0,
+          "no_fall": 18,
+          "no_fall_pct": 56.25,
+          "poles_2plus": 16,
+          "poles_3": 8,
+          "by_stage": {
+            "early": {
+              "n": 16,
+              "v2": 0,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 8,
+              "med_switches": 622.5
+            },
+            "mid": {
+              "n": 16,
+              "v2": 4,
+              "v2_lane": 0,
+              "v1": 0,
+              "no_fall": 10,
+              "med_switches": 461.0
+            }
+          },
+          "by_scale": {
+            "0.75x": {
+              "n": 32,
+              "v2": 4,
+              "v2_lane": 0,
+              "v1": 0
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 16,
+              "v2": 3,
+              "no_fall": 10
+            },
+            "180deg": {
+              "n": 16,
+              "v2": 1,
+              "no_fall": 8
+            }
+          }
+        },
+        "neon_cam_v4_single": {
+          "n": 32,
+          "v2": 10,
+          "v2_pct": 31.25,
+          "v2_lane": 5,
+          "v2_lane_pct": 15.62,
+          "v1": 1,
+          "v1_pct": 3.12,
+          "no_fall": 20,
+          "no_fall_pct": 62.5,
+          "poles_2plus": 24,
+          "poles_3": 12,
+          "by_stage": {
+            "early": {
+              "n": 16,
+              "v2": 3,
+              "v2_lane": 1,
+              "v1": 0,
+              "no_fall": 5,
+              "med_switches": 575.5
+            },
+            "mid": {
+              "n": 16,
+              "v2": 7,
+              "v2_lane": 4,
+              "v1": 1,
+              "no_fall": 15,
+              "med_switches": 527.0
+            }
+          },
+          "by_scale": {
+            "0.75x": {
+              "n": 32,
+              "v2": 10,
+              "v2_lane": 5,
+              "v1": 1
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 16,
+              "v2": 6,
+              "no_fall": 10
+            },
+            "180deg": {
+              "n": 16,
+              "v2": 4,
+              "no_fall": 10
+            }
+          }
+        },
+        "neon_cam_v4_ens": {
+          "n": 32,
+          "v2": 16,
+          "v2_pct": 50.0,
+          "v2_lane": 6,
+          "v2_lane_pct": 18.75,
+          "v1": 1,
+          "v1_pct": 3.12,
+          "no_fall": 25,
+          "no_fall_pct": 78.12,
+          "poles_2plus": 27,
+          "poles_3": 18,
+          "by_stage": {
+            "early": {
+              "n": 16,
+              "v2": 7,
+              "v2_lane": 1,
+              "v1": 0,
+              "no_fall": 11,
+              "med_switches": 665.5
+            },
+            "mid": {
+              "n": 16,
+              "v2": 9,
+              "v2_lane": 5,
+              "v1": 1,
+              "no_fall": 14,
+              "med_switches": 518.5
+            }
+          },
+          "by_scale": {
+            "0.75x": {
+              "n": 32,
+              "v2": 16,
+              "v2_lane": 6,
+              "v1": 1
+            }
+          },
+          "by_azimuth": {
+            "0deg": {
+              "n": 16,
+              "v2": 9,
+              "no_fall": 12
+            },
+            "180deg": {
+              "n": 16,
+              "v2": 7,
+              "no_fall": 13
+            }
+          }
+        }
+      },
+      "paired": {
+        "neon_proprio_v4_vs_frozen_residual_v2": {
+          "n": 32,
+          "cand_pass": 4,
+          "ref_pass": 0,
+          "rescued": 4,
+          "lost": 0,
+          "net": 4,
+          "diff_pp": 12.5,
+          "ci95_pp": [
+            0.0,
+            28.12
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_proprio_v4_vs_neon_cam_v3_v2": {
+          "n": 32,
+          "cand_pass": 4,
+          "ref_pass": 8,
+          "rescued": 3,
+          "lost": 7,
+          "net": -4,
+          "diff_pp": -12.5,
+          "ci95_pp": [
+            -34.38,
+            6.25
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_proprio_v4_vs_neon_cam_v3_v2_lane": {
+          "n": 32,
+          "cand_pass": 0,
+          "ref_pass": 7,
+          "rescued": 0,
+          "lost": 7,
+          "net": -7,
+          "diff_pp": -21.88,
+          "ci95_pp": [
+            -37.5,
+            -9.38
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_proprio_v4_vs_neon_proprio_v3_v2": {
+          "n": 32,
+          "cand_pass": 4,
+          "ref_pass": 2,
+          "rescued": 3,
+          "lost": 1,
+          "net": 2,
+          "diff_pp": 6.25,
+          "ci95_pp": [
+            -6.25,
+            18.75
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_proprio_v4_vs_neon_cam_v3_v2_early": {
+          "n": 16,
+          "cand_pass": 0,
+          "ref_pass": 1,
+          "rescued": 0,
+          "lost": 1,
+          "net": -1,
+          "diff_pp": -6.25,
+          "ci95_pp": [
+            -18.75,
+            0.0
+          ],
+          "n_onset_blocks": 8
+        },
+        "neon_proprio_v4_vs_neon_cam_v3_v2_mid": {
+          "n": 16,
+          "cand_pass": 4,
+          "ref_pass": 7,
+          "rescued": 3,
+          "lost": 6,
+          "net": -3,
+          "diff_pp": -18.75,
+          "ci95_pp": [
+            -56.25,
+            18.75
+          ],
+          "n_onset_blocks": 8
+        },
+        "neon_cam_v4_single_vs_frozen_residual_v2": {
+          "n": 32,
+          "cand_pass": 10,
+          "ref_pass": 0,
+          "rescued": 10,
+          "lost": 0,
+          "net": 10,
+          "diff_pp": 31.25,
+          "ci95_pp": [
+            12.5,
+            50.0
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_cam_v4_single_vs_neon_cam_v3_v2": {
+          "n": 32,
+          "cand_pass": 10,
+          "ref_pass": 8,
+          "rescued": 5,
+          "lost": 3,
+          "net": 2,
+          "diff_pp": 6.25,
+          "ci95_pp": [
+            -12.5,
+            25.0
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_cam_v4_single_vs_neon_cam_v3_v2_lane": {
+          "n": 32,
+          "cand_pass": 5,
+          "ref_pass": 7,
+          "rescued": 2,
+          "lost": 4,
+          "net": -2,
+          "diff_pp": -6.25,
+          "ci95_pp": [
+            -21.88,
+            9.38
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_cam_v4_single_vs_neon_cam_v3_v2_early": {
+          "n": 16,
+          "cand_pass": 3,
+          "ref_pass": 1,
+          "rescued": 2,
+          "lost": 0,
+          "net": 2,
+          "diff_pp": 12.5,
+          "ci95_pp": [
+            0.0,
+            31.25
+          ],
+          "n_onset_blocks": 8
+        },
+        "neon_cam_v4_single_vs_neon_cam_v3_v2_mid": {
+          "n": 16,
+          "cand_pass": 7,
+          "ref_pass": 7,
+          "rescued": 3,
+          "lost": 3,
+          "net": 0,
+          "diff_pp": 0.0,
+          "ci95_pp": [
+            -31.25,
+            37.5
+          ],
+          "n_onset_blocks": 8
+        },
+        "neon_cam_v4_ens_vs_frozen_residual_v2": {
+          "n": 32,
+          "cand_pass": 16,
+          "ref_pass": 0,
+          "rescued": 16,
+          "lost": 0,
+          "net": 16,
+          "diff_pp": 50.0,
+          "ci95_pp": [
+            31.25,
+            68.75
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_cam_v4_ens_vs_neon_cam_v3_v2": {
+          "n": 32,
+          "cand_pass": 16,
+          "ref_pass": 8,
+          "rescued": 12,
+          "lost": 4,
+          "net": 8,
+          "diff_pp": 25.0,
+          "ci95_pp": [
+            3.12,
+            50.0
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_cam_v4_ens_vs_neon_cam_v3_v2_lane": {
+          "n": 32,
+          "cand_pass": 6,
+          "ref_pass": 7,
+          "rescued": 6,
+          "lost": 7,
+          "net": -1,
+          "diff_pp": -3.12,
+          "ci95_pp": [
+            -25.0,
+            18.75
+          ],
+          "n_onset_blocks": 16
+        },
+        "neon_cam_v4_ens_vs_neon_cam_v3_v2_early": {
+          "n": 16,
+          "cand_pass": 7,
+          "ref_pass": 1,
+          "rescued": 7,
+          "lost": 1,
+          "net": 6,
+          "diff_pp": 37.5,
+          "ci95_pp": [
+            6.25,
+            68.75
+          ],
+          "n_onset_blocks": 8
+        },
+        "neon_cam_v4_ens_vs_neon_cam_v3_v2_mid": {
+          "n": 16,
+          "cand_pass": 9,
+          "ref_pass": 7,
+          "rescued": 5,
+          "lost": 3,
+          "net": 2,
+          "diff_pp": 12.5,
+          "ci95_pp": [
+            -12.5,
+            43.75
+          ],
+          "n_onset_blocks": 8
+        }
+      }
+    }
+  }
+}

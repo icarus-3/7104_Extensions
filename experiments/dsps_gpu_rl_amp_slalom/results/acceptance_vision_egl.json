@@ -1,0 +1,83 @@
+{
+  "checkpoint": "experiments/dsps_gpu_rl_amp_slalom/vision_student_run2/student_vision_gold.pt",
+  "checkpoint_sha256": "b89f8c5c70718914bc7d66590e65fdf96c7aee9bf1d55d57f6458e0388e3aeb0",
+  "renderer": "nvidia_egl_hw",
+  "round": 2,
+  "param_count": 4168823,
+  "cpu_1thread_latency": {
+    "even_cam_tick_ms_mean": 1.779,
+    "even_cam_tick_ms_p95": 2.095,
+    "odd_cached_tick_ms_mean": 0.833,
+    "odd_cached_tick_ms_p95": 1.025,
+    "overall_ms_mean": 1.306,
+    "budget_ms": 20.0
+  },
+  "unseen_generalized_128": {
+    "n": 128,
+    "pass_cnt": 124,
+    "pass_lane_cnt": 124,
+    "no_fall_cnt": 124,
+    "no_pole_cnt": 128,
+    "mean_poles_ball": 2.922,
+    "mean_finish_s": 8.961
+  },
+  "extreme_stress_64": {
+    "n": 64,
+    "pass_cnt": 62,
+    "pass_lane_cnt": 62,
+    "no_fall_cnt": 62,
+    "no_pole_cnt": 64,
+    "mean_poles_ball": 2.953,
+    "mean_finish_s": 9.069
+  },
+  "regression": {
+    "n": 7,
+    "pass_v2": 7,
+    "pass_v2_lane": 7,
+    "no_fall": 7,
+    "paired_3": 7,
+    "fail_hist": {}
+  },
+  "holdout_96": {
+    "n": 96,
+    "pass_v2": 96,
+    "pass_v2_lane": 96,
+    "no_fall": 96,
+    "paired_3": 96,
+    "fail_hist": {}
+  },
+  "historical_holdout_96": {
+    "n": 96,
+    "pass_v2": 96,
+    "pass_v2_lane": 96,
+    "no_fall": 96,
+    "paired_3": 96,
+    "fail_hist": {}
+  },
+  "multi_axis_holdout_96": {
+    "n": 96,
+    "pass_v2": 94,
+    "pass_v2_lane": 94,
+    "no_fall": 96,
+    "paired_3": 96,
+    "fail_hist": {
+      "no_pole_contact": 2
+    }
+  },
+  "high_impulse_holdout_32": {
+    "n": 32,
+    "pass_v2": 32,
+    "pass_v2_lane": 32,
+    "no_fall": 32,
+    "paired_3": 32,
+    "fail_hist": {}
+  },
+  "official_320_total": {
+    "n": 320,
+    "pass_v2": 318,
+    "pass_v2_pct": 99.38,
+    "pass_v2_lane": 318,
+    "no_fall": 320
+  },
+  "elapsed_s": 45.43
+}

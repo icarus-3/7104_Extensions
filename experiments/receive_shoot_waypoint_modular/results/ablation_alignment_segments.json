@@ -1,0 +1,272 @@
+{
+  "baseline": {
+    "episodes": 5,
+    "arrived_and_served": 5,
+    "controlled": 5,
+    "aligned_for_shot": 2,
+    "confirmed_shots": 2,
+    "confirmed_release_count": 3,
+    "mean_release_speed_m_s": 2.4604284208891567,
+    "mean_first_release_speed_m_s": 3.0761953441860292,
+    "falls": 0,
+    "stood_after_confirmed_shot": 0,
+    "goals_before_stand": 2,
+    "sequence_goals": 2,
+    "entered_recovery": 1,
+    "stood": 0,
+    "fell_after_shot": 0,
+    "termination": {
+      "collector_limit": 2,
+      "goal": 3
+    },
+    "touched": 5
+  },
+  "segmented": {
+    "episodes": 5,
+    "arrived_and_served": 5,
+    "controlled": 5,
+    "aligned_for_shot": 2,
+    "confirmed_shots": 2,
+    "confirmed_release_count": 3,
+    "mean_release_speed_m_s": 2.6894926628392555,
+    "mean_first_release_speed_m_s": 3.4197917071111776,
+    "falls": 0,
+    "stood_after_confirmed_shot": 0,
+    "goals_before_stand": 2,
+    "sequence_goals": 2,
+    "entered_recovery": 1,
+    "stood": 0,
+    "fell_after_shot": 0,
+    "termination": {
+      "collector_limit": 2,
+      "goal": 3
+    }
+  },
+  "paired_seeds": [
+    {
+      "seed": 1921101,
+      "baseline": {
+        "phases": {
+          "RUN": 0.0,
+          "RECEIVE": 3.5599999999998295,
+          "ALIGN": 4.999999999999671,
+          "INTERCEPT": 7.019999999999449
+        },
+        "termination": "collector_limit",
+        "sequence_goal": false,
+        "shot_release_speed_m_s": null,
+        "intercepts": [
+          {
+            "start_s": 7.019999999999449,
+            "distance_m": 0.8291071414215312,
+            "ball_speed_m_s": 0.3865702124159058,
+            "peak_robot_speed_m_s": 0.8381979308312719,
+            "peak_robot_toward_ball_m_s": 0.581808701032737
+          }
+        ],
+        "orbit_stats": null
+      },
+      "segmented": {
+        "phases": {
+          "RUN": 0.0,
+          "RECEIVE": 3.5599999999998295,
+          "ALIGN": 4.999999999999671,
+          "INTERCEPT": 6.619999999999493
+        },
+        "termination": "collector_limit",
+        "sequence_goal": false,
+        "shot_release_speed_m_s": null,
+        "intercepts": [
+          {
+            "start_s": 6.619999999999493,
+            "distance_m": 0.6652353273652383,
+            "ball_speed_m_s": 0.3865702124159141,
+            "peak_robot_speed_m_s": 1.0657701904438488,
+            "min_distance_m": 0.6652353273652383,
+            "max_distance_m": 3.276528884452526,
+            "final_distance_m": 3.276528884452526,
+            "max_distance_closed_m": 0.14564672588572325,
+            "predicted_distance_m": 0.8190350958685532,
+            "peak_robot_toward_ball_m_s": 0.8428048335225515
+          }
+        ],
+        "orbit_stats": {
+          "first_angle_deg": 118.80642068098531,
+          "minimum_angle_deg": 118.80642068098531,
+          "min_radius_m": 0.6422861050810996,
+          "max_radius_m": 0.657509063670911,
+          "frames_in_band": 0,
+          "frames": 3,
+          "last_angle_deg": 119.32326976240502
+        }
+      }
+    },
+    {
+      "seed": 1921102,
+      "baseline": {
+        "phases": {
+          "RUN": 0.0,
+          "RECEIVE": 3.5599999999998295,
+          "ALIGN": 4.539999999999722,
+          "SHOOT": 4.859999999999687,
+          "POST_KICK_RECOVER": 5.759999999999588
+        },
+        "termination": "goal",
+        "sequence_goal": true,
+        "shot_release_speed_m_s": 1.6944975353081744,
+        "intercepts": [],
+        "orbit_stats": null
+      },
+      "segmented": {
+        "phases": {
+          "RUN": 0.0,
+          "RECEIVE": 3.5599999999998295,
+          "ALIGN": 4.539999999999722,
+          "SHOOT": 4.859999999999687,
+          "POST_KICK_RECOVER": 5.759999999999588
+        },
+        "termination": "goal",
+        "sequence_goal": true,
+        "shot_release_speed_m_s": 1.6944975353081744,
+        "intercepts": [],
+        "orbit_stats": null
+      }
+    },
+    {
+      "seed": 1921103,
+      "baseline": {
+        "phases": {
+          "RUN": 0.0,
+          "RECEIVE": 3.9399999999997877,
+          "ALIGN": 5.4799999999996185,
+          "SHOOT": 13.040000000001024
+        },
+        "termination": "goal",
+        "sequence_goal": true,
+        "shot_release_speed_m_s": 4.457893153063884,
+        "intercepts": [],
+        "orbit_stats": null
+      },
+      "segmented": {
+        "phases": {
+          "RUN": 0.0,
+          "RECEIVE": 3.9399999999997877,
+          "ALIGN": 5.4799999999996185,
+          "SHOOT": 12.960000000000997
+        },
+        "termination": "goal",
+        "sequence_goal": true,
+        "shot_release_speed_m_s": 5.1450858789141805,
+        "intercepts": [],
+        "orbit_stats": {
+          "first_angle_deg": 82.66098475205557,
+          "minimum_angle_deg": 11.277184986211775,
+          "min_radius_m": 0.6428173320129819,
+          "max_radius_m": 2.0520803096154183,
+          "frames_in_band": 27,
+          "frames": 237,
+          "last_angle_deg": 11.277184986211775
+        }
+      }
+    },
+    {
+      "seed": 1921104,
+      "baseline": {
+        "phases": {
+          "RUN": 0.0,
+          "RECEIVE": 4.499999999999726,
+          "ALIGN": 5.859999999999577
+        },
+        "termination": "collector_limit",
+        "sequence_goal": false,
+        "shot_release_speed_m_s": null,
+        "intercepts": [],
+        "orbit_stats": null
+      },
+      "segmented": {
+        "phases": {
+          "RUN": 0.0,
+          "RECEIVE": 4.499999999999726,
+          "ALIGN": 5.859999999999577
+        },
+        "termination": "collector_limit",
+        "sequence_goal": false,
+        "shot_release_speed_m_s": null,
+        "intercepts": [],
+        "orbit_stats": {
+          "first_angle_deg": 91.95735565835594,
+          "minimum_angle_deg": 31.657903919400926,
+          "min_radius_m": 0.6553219428753092,
+          "max_radius_m": 2.5200608154389474,
+          "frames_in_band": 81,
+          "frames": 440,
+          "last_angle_deg": 31.657903919400926
+        }
+      }
+    },
+    {
+      "seed": 1921105,
+      "baseline": {
+        "phases": {
+          "RUN": 0.0,
+          "RECEIVE": 3.699999999999814,
+          "ALIGN": 5.239999999999645,
+          "INTERCEPT": 6.899999999999462
+        },
+        "termination": "goal",
+        "sequence_goal": false,
+        "shot_release_speed_m_s": null,
+        "intercepts": [
+          {
+            "start_s": 6.899999999999462,
+            "distance_m": 0.8551056016411448,
+            "ball_speed_m_s": 0.6899265264411183,
+            "peak_robot_speed_m_s": 0.5802430811076092,
+            "peak_robot_toward_ball_m_s": 0.2723746195057463
+          }
+        ],
+        "orbit_stats": null
+      },
+      "segmented": {
+        "phases": {
+          "RUN": 0.0,
+          "RECEIVE": 3.699999999999814,
+          "ALIGN": 5.239999999999645,
+          "INTERCEPT": 6.879999999999464
+        },
+        "termination": "goal",
+        "sequence_goal": false,
+        "shot_release_speed_m_s": null,
+        "intercepts": [
+          {
+            "start_s": 6.879999999999464,
+            "distance_m": 0.843021893013091,
+            "ball_speed_m_s": 0.6899265264421627,
+            "peak_robot_speed_m_s": 0.5863523554229825,
+            "min_distance_m": 0.843021893013091,
+            "max_distance_m": 1.2472758266975252,
+            "final_distance_m": 1.2472758266975252,
+            "max_distance_closed_m": 0.0,
+            "predicted_distance_m": 1.0886565864135522,
+            "peak_robot_toward_ball_m_s": 0.2909554990169068
+          }
+        ],
+        "orbit_stats": {
+          "first_angle_deg": 25.334398609273467,
+          "minimum_angle_deg": 24.87081411370311,
+          "min_radius_m": 0.6488544007326212,
+          "max_radius_m": 0.8305506171653708,
+          "frames_in_band": 11,
+          "frames": 14,
+          "last_angle_deg": 24.87081411370311
+        }
+      }
+    }
+  ],
+  "baseline_report": "/home/jerry/\u684c\u9762/Final Project/q1_soccer_v1/logs/waypoint-receive-ppo-wsl-short-paired-20261206-005400/comparison.json",
+  "segmented_report": "/home/jerry/\u684c\u9762/Final Project/q1_soccer_v1/logs/waypoint-segments-20261206-011201/comparison.json",
+  "sources": {
+    "q1_task/shot_alignment.py": "6fd1f3a621e7a844b626b6ce6f3e5e6d21e8a797eefd7d307aaec4d2b5d2e457",
+    "tools/run_receive_at_point.py": "f301aa9088102dfdca33d607bd4b9eee6c2ae87688491dc234d1b36774281520"
+  }
+}

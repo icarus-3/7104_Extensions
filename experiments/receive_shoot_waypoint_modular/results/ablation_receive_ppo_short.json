@@ -1,0 +1,66 @@
+{
+  "results": {
+    "original": {
+      "episodes": 5,
+      "arrived_and_served": 5,
+      "controlled": 5,
+      "aligned_for_shot": 2,
+      "confirmed_shots": 2,
+      "confirmed_release_count": 3,
+      "mean_release_speed_m_s": 2.4604284208891567,
+      "mean_first_release_speed_m_s": 3.0761953441860292,
+      "falls": 0,
+      "stood_after_confirmed_shot": 0,
+      "goals_before_stand": 2,
+      "sequence_goals": 2,
+      "entered_recovery": 1,
+      "stood": 0,
+      "fell_after_shot": 0,
+      "termination": {
+        "collector_limit": 2,
+        "goal": 3
+      },
+      "touched": 5
+    },
+    "short_trial": {
+      "episodes": 5,
+      "arrived_and_served": 5,
+      "controlled": 5,
+      "aligned_for_shot": 2,
+      "confirmed_shots": 2,
+      "confirmed_release_count": 2,
+      "mean_release_speed_m_s": 2.134631826669878,
+      "mean_first_release_speed_m_s": 2.134631826669878,
+      "falls": 0,
+      "stood_after_confirmed_shot": 0,
+      "goals_before_stand": 1,
+      "sequence_goals": 2,
+      "entered_recovery": 2,
+      "stood": 1,
+      "fell_after_shot": 0,
+      "termination": {
+        "collector_limit": 2,
+        "goal": 3
+      },
+      "touched": 5
+    }
+  },
+  "seeds": [
+    1921101,
+    1921102,
+    1921103,
+    1921104,
+    1921105
+  ],
+  "shot_transition_seconds": 0.2,
+  "residual_scale": 0.18,
+  "ddpg_sha256": "ff908918f66300de4803c9ef41aea3ad4369dbb92f5168b396eda09e3dc4ac9d",
+  "original_receive_sha256": "b6faaa435148d620ad4943286d7ca097dd2503a39368ff1b38aec15e297282d9",
+  "candidate_receive_sha256": "61c87be6cdfcf67a4a7c9ecb0090a0a703737844fcf40cffe4072e962557d1d5",
+  "candidate_iteration": 5,
+  "kick_envelope_sha256": "4d9cb4cc6c1206c0cfe4a69e743c2a9a1da33fae558817d06da204ce8a23c213",
+  "waypoint_xy_m": [
+    4.6,
+    0.0
+  ]
+}

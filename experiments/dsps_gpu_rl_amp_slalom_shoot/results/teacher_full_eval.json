@@ -1,0 +1,27 @@
+[motion-cache] decoding 5 clips, 2145 frames into shared CPU storage
+[motion-cache] 5/5 clips
+{
+  "gen_shoot": {
+    "n": 128,
+    "full_pass": 124,
+    "slalom_ok": 124,
+    "chains_p12_ok": 89,
+    "goal_scored": 128,
+    "stand_ok": 128,
+    "no_fall": 128,
+    "mean_goal_s": 8.28,
+    "mean_shot_mps": 3.19
+  },
+  "official_shoot": {
+    "n": 103,
+    "full_pass": 103,
+    "slalom_ok": 103,
+    "chains_p12_ok": 103,
+    "goal_scored": 103,
+    "stand_ok": 103,
+    "no_fall": 103,
+    "mean_goal_s": 7.2,
+    "mean_shot_mps": 3.26
+  },
+  "elapsed_s": 8.85
+}

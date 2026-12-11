@@ -1,0 +1,82 @@
+{
+  "source": "/mnt/c/Users/32487/Downloads/q1-wsl-tranfser-20261208/q1_soccer_v1/logs/vision-student-zone-gpu-v2-20261209/ppo-00700.pt",
+  "sha256": "8e01735f0286e6602e6ddfdb4c2c9750d31818d48406c982516b9ed0e3294af1",
+  "base_sha256": "db72406553b37da63de91c27c3e2e04e3531c9062237efa982c9a2e2c96b553d",
+  "development_seeds": [
+    1892000,
+    1892001,
+    1892002,
+    1892003,
+    1892004,
+    1892005,
+    1892006,
+    1892007,
+    1892008,
+    1892009,
+    1892010,
+    1892011,
+    1892012,
+    1892013,
+    1892014,
+    1892015,
+    1892016,
+    1892017,
+    1892018,
+    1892019
+  ],
+  "order": [
+    "standard zone goals",
+    "fewest falls",
+    "in-zone first kicks",
+    "controlled entries",
+    "smallest in-zone heading error",
+    "later update"
+  ],
+  "screens": {
+    "ppo-00600.pt": {
+      "episodes": 20,
+      "zone_reached": 20,
+      "kicked_in_zone": 8,
+      "zone_goals": 9,
+      "falls": 1,
+      "median_zone_entry_speed_m_s": 0.5104416446208508,
+      "median_first_kick_goalward_speed_m_s": 0.9043081393625851,
+      "median_last_kick_goalward_speed_m_s": 1.0188390749298597,
+      "median_first_in_zone_heading_deg": 4.484609783505804,
+      "median_last_in_zone_heading_deg": 3.410533364290353,
+      "median_pre_entry_heading_deg": 1.9338457075136153,
+      "median_pre_entry_abs_hip_roll_deg": 9.030059469159063,
+      "median_first_in_zone_speed_m_s": 0.8740765879306867,
+      "median_scoring_kick_goalward_speed_m_s": 1.1580344974555365,
+      "frontal_zone_goals": 9,
+      "any_confirmed_in_zone_kick": 12,
+      "standing_after_goal": 19,
+      "termination": {
+        "goal": 19,
+        "fall": 1
+      }
+    },
+    "ppo-00700.pt": {
+      "episodes": 20,
+      "zone_reached": 18,
+      "kicked_in_zone": 11,
+      "zone_goals": 13,
+      "falls": 0,
+      "median_zone_entry_speed_m_s": 0.5225562116467439,
+      "median_first_kick_goalward_speed_m_s": 0.7328384601018876,
+      "median_last_kick_goalward_speed_m_s": 1.1426363629304173,
+      "median_first_in_zone_heading_deg": 3.8929115781939245,
+      "median_last_in_zone_heading_deg": 6.410272821379945,
+      "median_pre_entry_heading_deg": 2.064063586765182,
+      "median_pre_entry_abs_hip_roll_deg": 8.526166962894917,
+      "median_first_in_zone_speed_m_s": 0.8843895751325398,
+      "median_scoring_kick_goalward_speed_m_s": 1.2076437550506807,
+      "frontal_zone_goals": 13,
+      "any_confirmed_in_zone_kick": 16,
+      "standing_after_goal": 20,
+      "termination": {
+        "goal": 20
+      }
+    }
+  }
+}

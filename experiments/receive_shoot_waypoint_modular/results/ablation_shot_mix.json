@@ -1,0 +1,180 @@
+{
+  "waypoint_xy_m": [
+    4.6,
+    0.0
+  ],
+  "seed": 1921100,
+  "results": {
+    "expert_shot_200ms": {
+      "episodes": 5,
+      "arrived_and_served": 5,
+      "controlled": 5,
+      "aligned_for_shot": 3,
+      "confirmed_shots": 2,
+      "confirmed_release_count": 2,
+      "mean_release_speed_m_s": 1.3544050731963613,
+      "mean_first_release_speed_m_s": 1.3544050731963613,
+      "falls": 1,
+      "stood_after_confirmed_shot": 1,
+      "goals_before_stand": 1,
+      "sequence_goals": 2,
+      "entered_recovery": 3,
+      "stood": 2,
+      "fell_after_shot": 0,
+      "termination": {
+        "fall": 1,
+        "collector_limit": 2,
+        "goal": 2
+      }
+    },
+    "ddpg_shot_200ms": {
+      "episodes": 5,
+      "arrived_and_served": 5,
+      "controlled": 5,
+      "aligned_for_shot": 3,
+      "confirmed_shots": 2,
+      "confirmed_release_count": 3,
+      "mean_release_speed_m_s": 1.219466836844956,
+      "mean_first_release_speed_m_s": 1.214752968119728,
+      "falls": 1,
+      "stood_after_confirmed_shot": 0,
+      "goals_before_stand": 2,
+      "sequence_goals": 2,
+      "entered_recovery": 3,
+      "stood": 0,
+      "fell_after_shot": 0,
+      "termination": {
+        "fall": 1,
+        "collector_limit": 2,
+        "goal": 2
+      }
+    },
+    "expert_shot_080ms": {
+      "episodes": 5,
+      "arrived_and_served": 5,
+      "controlled": 5,
+      "aligned_for_shot": 3,
+      "confirmed_shots": 1,
+      "confirmed_release_count": 1,
+      "mean_release_speed_m_s": 1.7007107953769538,
+      "mean_first_release_speed_m_s": 1.7007107953769538,
+      "falls": 1,
+      "stood_after_confirmed_shot": 1,
+      "goals_before_stand": 0,
+      "sequence_goals": 1,
+      "entered_recovery": 3,
+      "stood": 2,
+      "fell_after_shot": 0,
+      "termination": {
+        "fall": 1,
+        "collector_limit": 2,
+        "goal": 2
+      }
+    },
+    "ddpg_shot_080ms": {
+      "episodes": 5,
+      "arrived_and_served": 5,
+      "controlled": 5,
+      "aligned_for_shot": 3,
+      "confirmed_shots": 1,
+      "confirmed_release_count": 1,
+      "mean_release_speed_m_s": 1.7462007726012163,
+      "mean_first_release_speed_m_s": 1.7462007726012163,
+      "falls": 1,
+      "stood_after_confirmed_shot": 0,
+      "goals_before_stand": 1,
+      "sequence_goals": 1,
+      "entered_recovery": 3,
+      "stood": 0,
+      "fell_after_shot": 0,
+      "termination": {
+        "fall": 1,
+        "collector_limit": 2,
+        "goal": 2
+      }
+    }
+  },
+  "kick_envelope_path": "/home/jerry/桌面/Final Project/q1_soccer_official_linux/logs/course-evaluation/expert-kick-envelope-20261205/envelope.json",
+  "kick_envelope_sha256": "4d9cb4cc6c1206c0cfe4a69e743c2a9a1da33fae558817d06da204ce8a23c213",
+  "expert_handoff_parameters": {
+    "geometry_padding": {
+      "dx": 0.025,
+      "dy": 0.025,
+      "distance": 0.025
+    },
+    "absolute_state_caps": {
+      "vx": 1.1572476516916488,
+      "vy": 0.8214552580664337,
+      "wx": 2.8345817548845615,
+      "wy": 4.0246193123257745,
+      "wz": 4.051405178042507,
+      "pitch": 0.639838721993611,
+      "roll": 0.30751379363838316,
+      "heading_error": 0.6326277949690943,
+      "speed": 1.2079981996364133,
+      "angular_speed": 4.202103699079605
+    },
+    "target_dx": 0.39584500288189095,
+    "target_dy": -0.05588489731270464,
+    "ball_speed_limit": 0.6,
+    "hold_seconds": 0.06,
+    "shot_timeout_seconds": 0.7240000000002493,
+    "relative_vx_range": [
+      -1.25,
+      0.65
+    ],
+    "maximum_lateral_relative_speed": 0.85,
+    "prediction_lead_seconds": 0.22,
+    "maximum_radial_opening_speed": 0.26,
+    "alignment_safe_radius_m": 0.58,
+    "alignment_orbit_radius_m": 0.68
+  },
+  "recovery": {
+    "expert_shot_200ms": "active_brake",
+    "ddpg_shot_200ms": "active_brake",
+    "expert_shot_080ms": "active_brake",
+    "ddpg_shot_080ms": "active_brake"
+  },
+  "shot_leg_blend_seconds": {
+    "expert_shot_200ms": 0.2,
+    "ddpg_shot_200ms": 0.2,
+    "expert_shot_080ms": 0.08,
+    "ddpg_shot_080ms": 0.08
+  },
+  "navigation_command_goal_tracks_waypoint": true,
+  "start_at_waypoint": false,
+  "comparison": "expert-handoff",
+  "shot_transition_seconds": {
+    "expert_shot_200ms": 0.2,
+    "ddpg_shot_200ms": 0.2,
+    "expert_shot_080ms": 0.08,
+    "ddpg_shot_080ms": 0.08
+  },
+  "shot_gates": {
+    "expert_shot_200ms": {
+      "minimum_ball_front_m": -0.05,
+      "maximum_root_speed_m_s": null
+    },
+    "ddpg_shot_200ms": {
+      "minimum_ball_front_m": -0.05,
+      "maximum_root_speed_m_s": null
+    },
+    "expert_shot_080ms": {
+      "minimum_ball_front_m": -0.05,
+      "maximum_root_speed_m_s": null
+    },
+    "ddpg_shot_080ms": {
+      "minimum_ball_front_m": -0.05,
+      "maximum_root_speed_m_s": null
+    }
+  },
+  "arrival_radius_m": 0.25,
+  "arrival_speed_limit_m_s": 0.35,
+  "arrival_hold_s": 0.06,
+  "alignment_min_ball_front_m": -0.05,
+  "scope": "MuJoCo paired waypoint drill; true-state gates and one externally scripted rolling pass per arrived episode",
+  "receive_sha256": "b6faaa435148d620ad4943286d7ca097dd2503a39368ff1b38aec15e297282d9",
+  "carry_sha256": "3cedd3ed097c072c1cc99a9467c91cb76f9ee029648c4ad50bc769b9158a4f01",
+  "shot_ddpg_sha256": "ff908918f66300de4803c9ef41aea3ad4369dbb92f5168b396eda09e3dc4ac9d",
+  "base_shot_sha256": "fcd2d815579edbc76341d5fad7bbda271157c586bb42455bf6bc00240b5806d1"
+}

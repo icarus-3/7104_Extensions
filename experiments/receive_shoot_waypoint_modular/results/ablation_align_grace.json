@@ -1,0 +1,39 @@
+{
+  "guard_failure": null,
+  "results": {
+    "episodes": 5,
+    "arrived_and_served": 5,
+    "controlled": 5,
+    "aligned_for_shot": 2,
+    "confirmed_shots": 2,
+    "confirmed_release_count": 3,
+    "mean_release_speed_m_s": 2.6894926628392555,
+    "mean_first_release_speed_m_s": 3.4197917071111776,
+    "falls": 0,
+    "stood_after_confirmed_shot": 0,
+    "goals_before_stand": 2,
+    "sequence_goals": 2,
+    "entered_recovery": 1,
+    "stood": 0,
+    "fell_after_shot": 0,
+    "termination": {
+      "goal": 3,
+      "goal_kick": 1,
+      "collector_limit": 1
+    }
+  },
+  "completed_seeds": [
+    1921102,
+    1921103,
+    1921104,
+    1921101,
+    1921105
+  ],
+  "baseline": "/home/jerry/桌面/Final Project/q1_soccer_v1/logs/waypoint-outer-recovery-20261206-012049-618033",
+  "deadline_s": 16.0,
+  "align_grace_s": 2.0,
+  "original_receive_sha256": "b6faaa435148d620ad4943286d7ca097dd2503a39368ff1b38aec15e297282d9",
+  "ddpg_sha256": "ff908918f66300de4803c9ef41aea3ad4369dbb92f5168b396eda09e3dc4ac9d",
+  "residual_scale": 0.18,
+  "shot_transition_seconds": 0.2
+}
