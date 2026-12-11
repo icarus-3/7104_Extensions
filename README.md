@@ -1,5 +1,9 @@
 # Humanoid Q1 Soccer — Beyond-Curriculum Extensions Showcase
 
+<p align="center">
+  <strong>English</strong> &nbsp;|&nbsp; <strong><a href="README_zh.md">简体中文</a></strong>
+</p>
+
 > **Interactive Showcase Page (GitHub Pages):** **[`https://icarus-3.github.io/7104_Extensions/`](https://icarus-3.github.io/7104_Extensions/)**  
 > **Full Reproduction Guide (Native Linux & Windows WSL2):** **[`REPRODUCTION_GUIDE.md`](REPRODUCTION_GUIDE.md)**
 
@@ -11,8 +15,8 @@ This repository presents two independent beyond-curriculum humanoid robotics ext
 
 | Extension | Author | Core Challenge | Deployed Onboard Policy | Headline Verified Performance | Technical Report |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1. DSPS** *(Dribble around poles and take a shot)* | **Long Yongtu** (`MC64648`) | Acquire free ball from arbitrary `360°` poses, S-weave 3 poles under mid-course physical pushes, cut into penalty box, score high-speed goal, and hold `2.50 s` calm upright stance | Single phase-free visual-inertial GRU (`4.17M` params, `25 Hz` `32×32` RGB + `50 Hz` proprio/IMU, `1.47 ms/tick` CPU, zero fixed phase clock) | **98.1%** (`314/320`, CI `[96.0%, 99.1%]`) official 320 holdout (`99.7%` goals + `2.5s` stand, `3.19 m/s` shot); **86.7%** (`111/128`) unseen `360°` init+push; **79.7%** (`51/64`) multi-push stress | **[DSPS Report (PDF)](reports/DSPS_Technical_Report_Long_Yongtu_MC64648.pdf)** |
-| **2. Receive & Shoot** *(Target-Zone Control & Frontal Shooting)* | **Zhu Ruijie** (`MC65809`) | Controlled ball reception/delivery into `[5.5, 0.0] ± 0.35 m` target zone under unmodified near-zero rolling friction and `0.75 m` fixed `25°` camera blind zone, followed by confirmed frontal in-zone shot & post-goal balance | Single finite-window MLP (`RouteStudent`, `401K` params, `1.61 MB`, `<0.3 ms/tick` CPU, `16×79` native `25°` camera history, zero state machine, unmodified `q1_soccer.xml`) | **40/40 (100%)** legal goals (`60/60` all seeds); **34/40 (85.0%)** controlled entries; **20/40 (50.0%)** strict frontal in-zone goals (`33/60` all); **0/60 falls**; `4.47°` frontal heading error; `124` passing tests | **[Receive & Shoot Report (PDF)](reports/Receive_and_Shoot_Technical_Report_Zhu_Ruijie_MC65809.pdf)** |
+| **1. DSPS** *(Dribble around poles and take a shot)* | **Long Yongtu** (`MC64648`) | Acquire free ball from arbitrary `360°` poses, S-weave 3 poles under mid-course physical pushes, cut into penalty box, score high-speed goal, and hold `2.50 s` calm upright stance | Single phase-free visual-inertial GRU (`4.17M` params, `25 Hz` `32×32` RGB + `50 Hz` proprio/IMU, `1.47 ms/tick` CPU, zero fixed phase clock) | **98.1%** (`314/320`, CI `[96.0%, 99.1%]`) official 320 holdout (`99.7%` goals + `2.5s` stand, `3.19 m/s` shot); **86.7%** (`111/128`) unseen `360°` init+push; **79.7%** (`51/64`) multi-push stress | **[English (PDF)](reports/DSPS_Technical_Report_Long_Yongtu_MC64648.pdf)** · **[简体中文 (PDF)](reports/DSPS_Technical_Report_Long_Yongtu_MC64648_zh.pdf)** |
+| **2. Receive & Shoot** *(Target-Zone Control & Frontal Shooting)* | **Zhu Ruijie** (`MC65809`) | Controlled ball reception/delivery into `[5.5, 0.0] ± 0.35 m` target zone under unmodified near-zero rolling friction and `0.75 m` fixed `25°` camera blind zone, followed by confirmed frontal in-zone shot & post-goal balance | Single finite-window MLP (`RouteStudent`, `401K` params, `1.61 MB`, `<0.3 ms/tick` CPU, `16×79` native `25°` camera history, zero state machine, unmodified `q1_soccer.xml`) | **40/40 (100%)** legal goals (`60/60` all seeds); **34/40 (85.0%)** controlled entries; **20/40 (50.0%)** strict frontal in-zone goals (`33/60` all); **0/60 falls**; `4.47°` frontal heading error; `124` passing tests | **[English (PDF)](reports/Receive_and_Shoot_Technical_Report_Zhu_Ruijie_MC65809.pdf)** · **[简体中文 (PDF)](reports/Receive_and_Shoot_Technical_Report_Zhu_Ruijie_MC65809_zh.pdf)** |
 
 ---
 
@@ -76,18 +80,21 @@ Controlled roll-out diagnostics on unmodified `q1_soccer.xml` identified two phy
 
 ```text
 7104_Extensions/
-├── README.md                                        # Project overview & showcase landing page
+├── README.md                                        # Project overview & showcase landing page (English)
+├── README_zh.md                                     # Simplified Chinese README (简体中文说明)
 ├── REPRODUCTION_GUIDE.md                            # Complete Native Linux & Windows WSL2 guide
 ├── SHA256SUMS.txt                                   # Checksums for reports, checkpoints, and demo videos
 ├── scripts/
 │   └── setup_upstream_assets.sh                     # Symlinks Q1 STL meshes from official course repo
 ├── docs/                                            # GitHub Pages interactive showcase site
 │   ├── index.html                                   # Self-contained responsive web showcase (HTML5 videos + PDFs)
-│   └── assets/                                      # Figures, PDFs, and h264 MP4 clips for web viewing
+│   └── assets/                                      # Figures, EN/ZH PDFs, and h264 MP4 clips for web viewing
 ├── reports/
 │   ├── DSPS_Technical_Report_Long_Yongtu_MC64648.pdf
+│   ├── DSPS_Technical_Report_Long_Yongtu_MC64648_zh.pdf
 │   ├── Receive_and_Shoot_Technical_Report_Zhu_Ruijie_MC65809.pdf
-│   └── src/                                         # Typst report sources, matplotlib figure scripts, compile_reports.sh
+│   ├── Receive_and_Shoot_Technical_Report_Zhu_Ruijie_MC65809_zh.pdf
+│   └── src/                                         # Typst EN/ZH report sources, figure scripts, compile_reports.sh
 └── experiments/
     ├── dsps_multistep_tvlqr_dagger/                 # DSPS baseline: 320-case manifest, TV-LQR & optical-flow DAgger (49.7%)
     ├── dsps_gpu_rl_amp_slalom/                      # DSPS milestone: phase-free GPU RL+AMP 3-pole slalom (99.4%) + scene XMLs

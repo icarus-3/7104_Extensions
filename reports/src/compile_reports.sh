@@ -18,23 +18,35 @@ compile_typst() {
   fi
 }
 
-echo "[1/4] Generating DSPS figures..."
+echo "[1/6] Generating DSPS figures..."
 "${PYTHON_BIN}" "${SCRIPT_DIR}/make_dsps_figures.py"
 
-echo "[2/4] Generating Receive & Shoot figures..."
+echo "[2/6] Generating Receive & Shoot figures..."
 "${PYTHON_BIN}" "${SCRIPT_DIR}/make_receive_shoot_figures.py"
 
-echo "[3/4] Compiling DSPS Technical Report..."
+echo "[3/6] Compiling DSPS Technical Report (English)..."
 compile_typst "${SCRIPT_DIR}/DSPS_Technical_Report.typ" \
   "${REPO_ROOT}/reports/DSPS_Technical_Report_Long_Yongtu_MC64648.pdf"
 cp "${REPO_ROOT}/reports/DSPS_Technical_Report_Long_Yongtu_MC64648.pdf" \
   "${REPO_ROOT}/docs/assets/dsps/DSPS_Technical_Report_Long_Yongtu_MC64648.pdf"
 
-echo "[4/4] Compiling Receive & Shoot Technical Report..."
+echo "[4/6] Compiling DSPS Technical Report (Simplified Chinese)..."
+compile_typst "${SCRIPT_DIR}/DSPS_Technical_Report_zh.typ" \
+  "${REPO_ROOT}/reports/DSPS_Technical_Report_Long_Yongtu_MC64648_zh.pdf"
+cp "${REPO_ROOT}/reports/DSPS_Technical_Report_Long_Yongtu_MC64648_zh.pdf" \
+  "${REPO_ROOT}/docs/assets/dsps/DSPS_Technical_Report_Long_Yongtu_MC64648_zh.pdf"
+
+echo "[5/6] Compiling Receive & Shoot Technical Report (English)..."
 compile_typst "${SCRIPT_DIR}/Receive_and_Shoot_Technical_Report.typ" \
   "${REPO_ROOT}/reports/Receive_and_Shoot_Technical_Report_Zhu_Ruijie_MC65809.pdf"
 cp "${REPO_ROOT}/reports/Receive_and_Shoot_Technical_Report_Zhu_Ruijie_MC65809.pdf" \
   "${REPO_ROOT}/docs/assets/receive_and_shoot/Receive_and_Shoot_Technical_Report_Zhu_Ruijie_MC65809.pdf"
 
-echo "Done! PDFs built and synced to docs/assets/."
+echo "[6/6] Compiling Receive & Shoot Technical Report (Simplified Chinese)..."
+compile_typst "${SCRIPT_DIR}/Receive_and_Shoot_Technical_Report_zh.typ" \
+  "${REPO_ROOT}/reports/Receive_and_Shoot_Technical_Report_Zhu_Ruijie_MC65809_zh.pdf"
+cp "${REPO_ROOT}/reports/Receive_and_Shoot_Technical_Report_Zhu_Ruijie_MC65809_zh.pdf" \
+  "${REPO_ROOT}/docs/assets/receive_and_shoot/Receive_and_Shoot_Technical_Report_Zhu_Ruijie_MC65809_zh.pdf"
+
+echo "Done! All 4 EN/ZH PDFs built and synced to docs/assets/."
 ls -lh "${REPO_ROOT}/reports/"*.pdf
