@@ -76,7 +76,7 @@ Controlled roll-out diagnostics on unmodified `q1_soccer.xml` identified two phy
 
 ---
 
-## Repository Structure (Method-Based Organization)
+## Repository Structure
 
 ```text
 7104_Extensions/
