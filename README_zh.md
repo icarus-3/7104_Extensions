@@ -4,9 +4,6 @@
   <strong><a href="README.md">English</a></strong> &nbsp;|&nbsp; <strong>简体中文</strong>
 </p>
 
-> **交互式网页展示页（GitHub Pages）：** **[`https://icarus-3.github.io/7104_Extensions/`](https://icarus-3.github.io/7104_Extensions/)**（开启仓库 Public 与 Pages `main /docs` 后生效，本地亦可直接打开 [`docs/index.html`](docs/index.html) 浏览）  
-> **完整复现指南（原生 Linux 与 Windows WSL2）：** **[`REPRODUCTION_GUIDE.md`](REPRODUCTION_GUIDE.md)**
-
 本仓库汇总展示了基于 22 自由度 **启元 Q1（Humanoid Q1）** 人形机器人与 MuJoCo 物理引擎（`50 Hz` 策略控制 / `500 Hz` 扭矩受限物理仿真）完成的两项独立课外拓展研究，涵盖完整独立技术报告（中英双语 PDF + Typst 源码）、演示视频、冻结可部署权重、控制变量消融基准，以及原生 Linux 与 Windows WSL2 一键复现流程。
 
 ---
