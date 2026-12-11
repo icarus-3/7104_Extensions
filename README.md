@@ -4,9 +4,6 @@
   <strong>English</strong> &nbsp;|&nbsp; <strong><a href="README_zh.md">简体中文</a></strong>
 </p>
 
-> **Interactive Showcase Page (GitHub Pages):** **[`https://icarus-3.github.io/7104_Extensions/`](https://icarus-3.github.io/7104_Extensions/)**  
-> **Full Reproduction Guide (Native Linux & Windows WSL2):** **[`REPRODUCTION_GUIDE.md`](REPRODUCTION_GUIDE.md)**
-
 This repository presents two independent beyond-curriculum humanoid robotics extensions developed on the 22-DoF **Q1** robot in MuJoCo (`50 Hz` policy control over `500 Hz` torque-bounded dynamics), complete with independent 5-page technical reports, demonstration videos, frozen deployable checkpoints, ablation benchmarks, and Native Linux / Windows WSL2 reproduction guides.
 
 ---
