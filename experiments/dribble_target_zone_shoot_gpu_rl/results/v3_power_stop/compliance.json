@@ -1,0 +1,83 @@
+{
+  "base_sha256": "8e01735f0286e6602e6ddfdb4c2c9750d31818d48406c982516b9ed0e3294af1",
+  "best_sha256": "bed32aafe4c04a5a7b91e436371a251a6fcd34a39a813ed75dbe97534780d7a8",
+  "actor": "RouteStudent",
+  "history": [
+    50,
+    79
+  ],
+  "actions": 22,
+  "vision_assistance": 0,
+  "camera_degrees": 25,
+  "native_driver": "StudentControl",
+  "formal_seeds": [
+    1890000,
+    1891000
+  ],
+  "episodes_per_split": 20,
+  "protected_count": 88,
+  "pytest": "124 passed, 8 subtests passed in 24.79s",
+  "clips": [
+    {
+      "path": "/mnt/c/Users/32487/Desktop/Dr Qingbiao Li/Final_project/02_assets_and_data/media/student_route2_gpu_v3_power_stop/original-1890019.mp4",
+      "seed": 1890019,
+      "split": "original",
+      "sha256": "c101135633b88f0cc5958aa34c756ea53aa96c2bb5dcb4872f81bf2cb259280b",
+      "frames": 169,
+      "fps": 25,
+      "speed_m_s": 2.1169987989946315,
+      "heading_deg": 1.4805947956836123,
+      "zone_goal": true,
+      "stopped": true,
+      "end_speed": 0.004579431880622998,
+      "goal": 5.199999999999649
+    },
+    {
+      "path": "/mnt/c/Users/32487/Desktop/Dr Qingbiao Li/Final_project/02_assets_and_data/media/student_route2_gpu_v3_power_stop/original-1890016.mp4",
+      "seed": 1890016,
+      "split": "original",
+      "sha256": "b51951af782b783eff2e475bddfc24133cada33d15b67d9ecf661d218c0c1e18",
+      "frames": 183,
+      "fps": 25,
+      "speed_m_s": 1.6772691511150095,
+      "heading_deg": 0.15644521291612923,
+      "zone_goal": true,
+      "stopped": true,
+      "end_speed": 0.0008197673008844305,
+      "goal": 5.793999999999584
+    },
+    {
+      "path": "/mnt/c/Users/32487/Desktop/Dr Qingbiao Li/Final_project/02_assets_and_data/media/student_route2_gpu_v3_power_stop/held-1891007.mp4",
+      "seed": 1891007,
+      "split": "held",
+      "sha256": "81a8b8a7b71a8deb0184e07acc1ac167a8e95d2799173c30fdc44f09b1186f9f",
+      "frames": 168,
+      "fps": 25,
+      "speed_m_s": 2.240656041333619,
+      "heading_deg": 1.5295740531233812,
+      "zone_goal": true,
+      "stopped": true,
+      "end_speed": 0.0018989384832483918,
+      "goal": 5.181999999999651
+    },
+    {
+      "path": "/mnt/c/Users/32487/Desktop/Dr Qingbiao Li/Final_project/02_assets_and_data/media/student_route2_gpu_v3_power_stop/held-1891001.mp4",
+      "seed": 1891001,
+      "split": "held",
+      "sha256": "712eeffbd481a9f6db52a90d188f726d3186d33780f987a42feded9ea64cc469",
+      "frames": 188,
+      "fps": 25,
+      "speed_m_s": 1.4947997639939594,
+      "heading_deg": 0.5081896971363095,
+      "zone_goal": true,
+      "stopped": true,
+      "end_speed": 0.0010190779929493384,
+      "goal": 5.981999999999563
+    }
+  ],
+  "scripts": {
+    "evaluate_vision_student_zone_gpu_v3.py": "58ca0bf0bd293ca98804a2ddf15e7b862493453c436cf06ba230e6ba7f2430c5",
+    "train_vision_student_zone_gpu_v3.py": "7987ffee2e487b7b3c60f06f7e5645bd9b6b2992756f6c0218aba2eb91a0f33f",
+    "continue_v3.py": "978aa37a34e14fd05f32caa8c44c4b5bd8dfa70d89a9edfdfca1766d1fd0238b"
+  }
+}

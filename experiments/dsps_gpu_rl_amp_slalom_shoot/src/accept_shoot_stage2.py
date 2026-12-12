@@ -81,6 +81,9 @@ def probe_renderer(software):
     os.environ.update(MUJOCO_GL="egl", LIBGL_ALWAYS_SOFTWARE="1" if software else "0")
     if software:
         os.environ["GALLIUM_DRIVER"] = "llvmpipe"
+        mesa_icd = "/usr/share/glvnd/egl_vendor.d/50_mesa.json"
+        if Path(mesa_icd).is_file():
+            os.environ["__EGL_VENDOR_LIBRARY_FILENAMES"] = mesa_icd
     code = """
 import json, mujoco
 from OpenGL import GL

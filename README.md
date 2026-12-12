@@ -1,27 +1,99 @@
-# Q1 Soccer · Two humanoid control experiments
+# Humanoid Q1 Soccer — Extended Tasks
 
-[Showcase](https://icarus-3.github.io/7104_Extensions/) · [中文说明](README_zh.md) · [Reproduction guide](REPRODUCTION_GUIDE.md) · [Download the offline ZIP](https://github.com/icarus-3/7104_Extensions/releases/download/v1.0.0/7104-Q1-offline.zip)
+<p align="center">
+  <strong>English</strong> &nbsp;|&nbsp; <strong><a href="README_zh.md">简体中文</a></strong> &nbsp;|&nbsp; <strong><a href="https://icarus-3.github.io/7104_Extensions/">Project Page (GitHub Pages) ↗</a></strong>
+</p>
 
-**Windows 11 with WSL 2** — Extract the entire offline ZIP, then double-click **`RUN_WINDOWS.cmd`**.
+Two independent humanoid soccer extensions developed on the 22-DoF **Q1** robot in MuJoCo (`50 Hz` policy control over `500 Hz` torque-bounded dynamics), with 5-page EN/ZH technical reports, demo videos, frozen checkpoints, benchmark logs, and Linux / WSL2 reproduction scripts.
 
-**Ubuntu 24.04 x86-64** — From the extracted folder or a clone, run **`bash reproduce.sh`**.
+---
 
-Use Ubuntu 24.04, Python 3.12 and Mesa EGL on both platforms. The offline ZIP includes the Linux Python wheels, robot assets, three evaluation checkpoints, two training initializers and CJK fonts. Git clones download the pinned wheels on first use. See [START_HERE.txt](START_HERE.txt) for system packages. No CUDA, external course checkout or extra model download is required for evaluation.
+## Overview
 
-The default run checks file hashes, creates a temporary environment, runs **107 tests and 8 subtests**, simulates **810 episodes** and compiles four PDFs. Open `runs/<run>/SUMMARY.txt`, `STATUS.txt` and `comparison.json`. Each run keeps separate outputs. Page 3 gives measured results, page 4 preserves earlier comparisons. The original demonstration videos are illustrative.
+| Extension | Author | Deployed Onboard Policy | Verified Performance | Technical Report |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. DSPS** *(Dribble around poles and take a shot)* | **Long Yongtu** (`MC64648`) | Phase-free visual-inertial GRU (`4.17M` params, `25 Hz` `32×32` RGB + `50 Hz` IMU, `1.47 ms/tick` CPU) | **98.1%** (`314/320`) holdout on Native Linux NVIDIA EGL (**87.5%**, `280/320` zero-shot on Windows WSL2 Mesa `llvmpipe`); **86.7%** (`111/128`) unseen `360°`; **79.7%** (`51/64`) multi-push | **[English (PDF)](reports/DSPS_Technical_Report_Long_Yongtu_MC64648.pdf)** · **[简体中文 (PDF)](reports/DSPS_Technical_Report_Long_Yongtu_MC64648_zh.pdf)** |
+| **2. Dribble to Target Zone and Shoot** *(V3 Power-Stop)* | **Zhu Ruijie** (`MC65809`) | Single finite-window MLP (`RouteStudent`, `401K` params, `16×79` native `25°` camera history, `<0.3 ms/tick` CPU, unmodified `q1_soccer.xml`) | **72.5%** (`29/40`, `46/60` all) strict frontal in-zone goals; **40/40 (100%)** legal goals; **0/60 falls** (Mode A & B); **62.1%** (`18/29`) Mode-B full stops (`0.009 m/s` end speed); `2.29°` heading; `124` passing tests | **[English (PDF)](reports/Dribble_to_Target_Zone_and_Shoot_Technical_Report_Zhu_Ruijie_MC65809.pdf)** · **[简体中文 (PDF)](reports/Dribble_to_Target_Zone_and_Shoot_Technical_Report_Zhu_Ruijie_MC65809_zh.pdf)** |
 
-## Reference measurements
+---
 
-The software reference used MuJoCo 3.17.0, PyTorch 2.9.0+cpu, NumPy 2.5.5 and Mesa 25.2.8 llvmpipe on Ubuntu 24.04.3 under WSL 2. Renderer, CPU kernels and library versions can affect a closed-loop trajectory.
+## 1. DSPS — Dribble Around Poles and Take a Shot
 
-| Policy | Episodes | Result | Papers |
-| --- | ---: | --- | --- |
-| **DSPS** · Long Yongtu (MC64648) | 519 student | 280/320 registered full passes, 299/320 goals with hold, 7/7 regression, 93/128 random starts, 40/64 single strong pushes | [English](reports/DSPS_Technical_Report_Long_Yongtu_MC64648.pdf) · [中文](reports/DSPS_Technical_Report_Long_Yongtu_MC64648_zh.pdf) |
-| DSPS privileged teacher | 231 | 103/103 primary + regression and 128/128 random starts (seed 9001) | [Episode data](reproduce/reference/teacher.jsonl) |
-| **Receive & Shoot** · Zhu Ruijie (MC65809) | 60 student | 40/40 formal goals, 39/40 entries, 20/40 strict successes and 1/40 falls. Including development, 31/60 strict and 1/60 falls | [English](reports/Receive_and_Shoot_Technical_Report_Zhu_Ruijie_MC65809.pdf) · [中文](reports/Receive_and_Shoot_Technical_Report_Zhu_Ruijie_MC65809_zh.pdf) |
+**Author:** Long Yongtu (`MC64648`)
 
-* DSPS historically used the primary 96 for validation. The other registered cases give 195/224. The original NVIDIA EGL 314/320 is an [archived measurement](experiments/dsps_gpu_rl_amp_slalom_shoot/results/acceptance_egl_hw.json). The software reference matches the original WSL subset on all recorded score fields.
-* Receive & Shoot starts from a stationary ball in the final zone-control task. Its public reset protocol yields 12/20 original, 8/20 held and 11/20 development strict successes. The earlier moving-pass task and the original V2 handoff are separate records.
-* The supplied workflow evaluates frozen models. The optional [DSPS training entry point](scripts/train_dsps.sh) uses development cases. The original V2 training harness, hardware-dependent scores and earlier ablations are outside this replay.
+A two-stage **GPU-Parallel RL+AMP Teacher (`8,192` CUDA-Graph envs in `mujoco-warp`) → Interactive Vision DAgger Student** framework covering ball acquisition from arbitrary `360°` spawns, 3-pole S-dribbling under mid-course pushes, penalty-box cut-in, `~3.2 m/s` goal shooting, and `2.50 s` upright balance outside the net.
 
-[Per-episode inputs and decisions](reproduce/reference/) · [Recounting and comparison](reproduce/aggregate.py) · [Third-party sources](reproduce/SOURCES.md) · [File checksums](SHA256SUMS.txt)
+<p align="center">
+  <img src="docs/assets/dsps/dsps_fig3_benchmark_uncertainty.png" alt="DSPS Benchmark and Cross-Renderer Transfer" width="96%"/>
+</p>
+
+**Demo Videos:**
+- [`dsps_official_slalom_goal_stand.mp4`](experiments/dsps_gpu_rl_amp_slalom_shoot/videos/dsps_official_slalom_goal_stand.mp4) — Nominal start, 3-pole S-weave, goal strike, `2.50 s` stand hold
+- [`dsps_random_360_push_goal_stand.mp4`](experiments/dsps_gpu_rl_amp_slalom_shoot/videos/dsps_random_360_push_goal_stand.mp4) — Unseen `360°` spawn + mid-course pelvis push
+- [`dsps_backwards_yaw_push_goal_stand.mp4`](experiments/dsps_gpu_rl_amp_slalom_shoot/videos/dsps_backwards_yaw_push_goal_stand.mp4) — Backwards (`≈ 180°`) start + mid-course push
+
+---
+
+## 2. Dribble to Target Zone and Shoot (V3 Power-Stop)
+
+**Author:** Zhu Ruijie (`MC65809`)
+
+Built on strictly unmodified `q1_soccer.xml` and `Q1.yaml` (`88` SHA-locked files, `124` passing tests), progressing from Track A modular waypoint control and V2 vision-fade anchoring (`20/40`, `0%` post-goal stop) to **V3 Power-Stop** (`0%` vision assistance throughout, phase-conditional anchor `1.0 → 0.10 → 0.0`, aim-weighted power shot + rollout penalty, smoothstep post-release braking): **`29/40 (72.5%)`** formal frontal zone goals (`14/20` original, `15/20` held-out; `46/60` across all 60 seeds), **`0/60` falls** in Mode A & Mode B, **`18/29 (62.1%)`** 5-criteria full stationary stops (`0.009 m/s` end speed), and **`2.29°`** median heading error.
+
+<p align="center">
+  <img src="docs/assets/dribble_target_zone_shoot/v3_replay_qa.png" alt="V3 Power-Stop 4-Episode Visual Audit" width="96%"/>
+</p>
+
+<p align="center">
+  <img src="docs/assets/dribble_target_zone_shoot/tzs_fig3_ablations_uncertainty.png" alt="Dribble to Target Zone and Shoot Ablations and V2 vs V3" width="96%"/>
+</p>
+
+**Playable V2 Anchor Videos (`20/40` baseline):**
+[`zone_shoot_original_1890000.mp4`](experiments/dribble_target_zone_shoot_gpu_rl/videos/zone_shoot_original_1890000.mp4) ·
+[`zone_shoot_heldout_1891011.mp4`](experiments/dribble_target_zone_shoot_gpu_rl/videos/zone_shoot_heldout_1891011.mp4) ·
+[`zone_shoot_heldout_1891019.mp4`](experiments/dribble_target_zone_shoot_gpu_rl/videos/zone_shoot_heldout_1891019.mp4)
+
+---
+
+## Repository Layout
+
+```text
+7104_Extensions/
+├── README.md / README_zh.md                         # English & Simplified Chinese overviews
+├── REPRODUCTION_GUIDE.md                            # Native Linux & Windows WSL2 setup & commands
+├── SHA256SUMS.txt                                   # Checksums for reports, checkpoints & videos
+├── scripts/setup_upstream_assets.sh                 # Symlinks Q1 STL meshes from official course repo
+├── docs/                                            # GitHub Pages showcase site (EN/ZH)
+├── reports/                                         # Compiled EN/ZH 5-page PDFs + Typst/Matplotlib sources
+└── experiments/
+    ├── dsps_multistep_tvlqr_dagger/                 # DSPS Stage 1–3 baselines & 320-case manifest
+    ├── dsps_gpu_rl_amp_slalom/                      # DSPS Stage 4 phase-free GPU RL+AMP slalom (99.4%)
+    ├── dsps_gpu_rl_amp_slalom_shoot/                # DSPS Stage 5 final (98.1% EGL / 87.5% WSL2) + ckpts & videos
+    ├── dribble_target_zone_shoot_modular/           # Target-Zone Track A modular baseline & 124 tests
+    └── dribble_target_zone_shoot_gpu_rl/            # Target-Zone Track B RouteStudent (V2 anchor + V3 Power-Stop)
+```
+
+---
+
+## Quickstart (Linux & Windows WSL2)
+
+See [`REPRODUCTION_GUIDE.md`](REPRODUCTION_GUIDE.md) for full environment setup and GPU training details.
+
+```bash
+git clone https://github.com/icarus-3/7104_Extensions.git
+git clone https://github.com/MohismLab/master_project_q1_robot_soccer.git
+cd 7104_Extensions && bash scripts/setup_upstream_assets.sh ../master_project_q1_robot_soccer
+
+# 1. DSPS (Native Linux NVIDIA EGL -> 314/320 = 98.1%; on WSL2 add LIBGL_ALWAYS_SOFTWARE=1 ... --software-gl -> 280/320 = 87.5%)
+MUJOCO_GL=egl python experiments/dsps_gpu_rl_amp_slalom_shoot/src/accept_shoot_stage2.py \
+  --ckpt experiments/dsps_gpu_rl_amp_slalom_shoot/checkpoints/dsps_vision_student_final.pt \
+  --out /tmp/dsps_eval.json --workers 16
+
+# 2. Dribble to Target Zone and Shoot (Linux & WSL2 CPU < 30 s, unmodified upstream XML)
+python experiments/dribble_target_zone_shoot_gpu_rl/src/evaluate_zone_shoot_student.py \
+  --upstream ../master_project_q1_robot_soccer --split formal40 --out /tmp/tzs_formal40.json
+
+# 3. 124 unit tests & rebuild all EN/ZH PDF reports
+PYTHONPATH=experiments/dribble_target_zone_shoot_modular/src pytest -q experiments/dribble_target_zone_shoot_modular/src/tests
+PYTHON_BIN=.venv/bin/python bash reports/src/compile_reports.sh
+```

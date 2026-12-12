@@ -15,9 +15,9 @@ import urllib.request
 import venv
 
 ROOT = Path(__file__).resolve().parents[1]
-MOD = "experiments/receive_shoot_waypoint_modular/src"
+MOD = "experiments/dribble_target_zone_shoot_modular/src"
 DS = "experiments/dsps_gpu_rl_amp_slalom_shoot"
-RS = "experiments/receive_shoot_onboard_dagger_gpu_rl"
+RS = "experiments/dribble_target_zone_shoot_gpu_rl"
 
 
 def digest(path):
@@ -150,7 +150,7 @@ def main():
                 if args.check:
                     emit("CHECK ONLY. Tests and EGL preflight passed. No scores generated.")
                     return 0
-                emit("[4/6] Receive & Shoot. Evaluating 40 formal and 20 development episodes")
+                emit("[4/6] Dribble to Target Zone and Shoot. Evaluating 40 formal and 20 development episodes")
                 run(py, RS + "/src/evaluate_zone_shoot_student.py", "--split", "all60", "--output", dst/"receive.json")
                 emit(f"[5/6] DSPS. Evaluating 231 teacher and 519 vision episodes with {args.workers} workers")
                 run(py, DS + "/src/eval_shoot_official.py", DS + "/checkpoints/dsps_rl_amp_teacher_final.pt",

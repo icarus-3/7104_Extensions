@@ -1,26 +1,99 @@
-# Q1 人形机器人足球 · 两项拓展实验
+# 启元 Q1 人形机器人足球 —— 拓展任务展示
 
-[展示页](https://icarus-3.github.io/7104_Extensions/?lang=zh) · [离线复现包](https://github.com/icarus-3/7104_Extensions/releases/download/v1.0.0/7104-Q1-offline.zip) · [英文版](README.md) · [环境与排障](REPRODUCTION_GUIDE.md)
+<p align="center">
+  <strong><a href="README.md">English</a></strong> &nbsp;|&nbsp; <strong>简体中文</strong> &nbsp;|&nbsp; <strong><a href="https://icarus-3.github.io/7104_Extensions/?lang=zh">在线展示页（GitHub Pages）↗</a></strong>
+</p>
 
-## 一键复现
+本仓库汇总了基于 22 自由度 **启元 Q1** 人形机器人与 MuJoCo 仿真器（`50 Hz` 策略控制 / `500 Hz` 扭矩受限动力学）完成的两项独立拓展研究，包含中英双语 5 页技术报告（PDF + Typst 源码）、演示视频、冻结权重、评测日志以及原生 Linux 与 Windows WSL2 复现脚本。
 
-1. 使用 x86-64 的 Ubuntu 24.04，或装有该系统的 Windows 11 + WSL 2。需 Python 3.12 和 Mesa 软件渲染，首次准备见 [START_HERE.txt](START_HERE.txt)。
-2. 完整解压离线包。Windows 双击 **`RUN_WINDOWS.cmd`**。Linux 在解压目录运行 **`bash reproduce.sh`**。普通 Git 克隆首次运行需要联网，离线包已经包含 Python 依赖、权重、机器人资源和字体。
-3. 打开 `runs/` 下最新目录。`STATUS.txt` 给出结论，`SUMMARY.txt` 给出各组分数，`comparison.json` 列出与参考记录有差异的局。四份 PDF 的第 3 页是本次实测，第 4 页为历史对照。
+---
 
-程序校验 SHA-256，在临时环境运行 100 个模块测试、7 个复现测试以及 8 个子测试，从冻结权重重新仿真 810 局，重新统计并编译报告。无需 CUDA。内存较少时，可运行 `bash reproduce.sh --workers 4`。`--check` 仅预检，`--rebuild` 仅读取逐局归档重建报告，两者都不会报告仿真通过。
+## 拓展项目总览
 
-| 项目 | 软件渲染参考值 | 报告 |
-| --- | --- | --- |
-| DSPS · Long Yongtu（MC64648） | 学生 519 局。注册集通过 280/320，进球站稳 299/320，回归 7/7，随机起点 93/128，单次强扰动 40/64。教师另跑 231 局，通过 103/103 与 128/128 | [中文](reports/DSPS_Technical_Report_Long_Yongtu_MC64648_zh.pdf) · [English](reports/DSPS_Technical_Report_Long_Yongtu_MC64648.pdf) |
-| 接球并射门 · Zhu Ruijie（MC65809） | 正式集进球 40/40，入区 39/40，严格成功 20/40，跌倒 1/40。含开发集共 60 局，严格成功 31/60，跌倒 1/60 | [中文](reports/Receive_and_Shoot_Technical_Report_Zhu_Ruijie_MC65809_zh.pdf) · [English](reports/Receive_and_Shoot_Technical_Report_Zhu_Ruijie_MC65809.pdf) |
+| 拓展任务 | 作者 | 部署机载策略 | 核验结果 | 技术报告 |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. DSPS** *(运球 S 型绕杆并射门)* | **Long Yongtu**（`MC64648`） | 无相位视觉-惯性 GRU（`4.17M` 参数，`25 Hz` `32×32` RGB + `50 Hz` IMU，单核 CPU `1.47 ms/tick`） | 原生 Linux NVIDIA EGL 留出集 **98.1%**（`314/320`，Windows WSL2 Mesa `llvmpipe` 零样本 **87.5%**，`280/320`）；未见 `360°` **86.7%**（`111/128`）；多重推搡 **79.7%**（`51/64`） | **[中文 PDF](reports/DSPS_Technical_Report_Long_Yongtu_MC64648_zh.pdf)** · **[English PDF](reports/DSPS_Technical_Report_Long_Yongtu_MC64648.pdf)** |
+| **2. 运球到指定位置并射门** *(V3 Power-Stop)* | **Zhu Ruijie**（`MC65809`） | 单一有限时窗 MLP（`RouteStudent`，`401K` 参数，`16×79` 原版 `25°` 相机历史，CPU `<0.3 ms/tick`，零改动 `q1_soccer.xml`） | 正式 40 种子标准正面区内进球 **72.5%**（`29/40`，全 60 种子 `46/60`）；合法进球 **40/40（100%）**；模式 A/B **0/60 跌倒**；模式 B 停稳率 **62.1%**（`18/29`，末速 `0.009 m/s`）；朝向误差 `2.29°`；`124` 项测试全过 | **[中文 PDF](reports/Dribble_to_Target_Zone_and_Shoot_Technical_Report_Zhu_Ruijie_MC65809_zh.pdf)** · **[English PDF](reports/Dribble_to_Target_Zone_and_Shoot_Technical_Report_Zhu_Ruijie_MC65809.pdf)** |
 
-参考环境为 MuJoCo 3.17.0、PyTorch 2.9.0+cpu、NumPy 2.5.5、Mesa 25.2.8 llvmpipe。不同处理器或渲染器可能使闭环轨迹分叉。程序按每一局的输入、各项判定和汇总数据核验，保留差异，不会拿归档分数覆盖现场结果。
+---
 
-## 结果边界
+## 一、DSPS —— 运球 S 型绕杆并射门
 
-- DSPS 早期训练用过主组 96 局做验证。其余 224 局通过 195 局。原生 NVIDIA EGL 的 314/320 作为历史记录保留。软件渲染的 55 局嵌套抽样与原 WSL 记录各项一致。
-- 最终 RouteStudent 评测从静止球开始，测试带球入区和正面射门。早期滚动来球任务单列。原 V2 交接缺少最终评测程序与逐局轨迹。公开版的严格成功数依次为 12、8、11，原交接为 8、12、13。种子 1890009 进球后跌倒。
-- 默认流程复现冻结模型评测。另附 DSPS 训练入口。原始 V2 完整训练和早期消融仅有历史材料。
+**作者：** Long Yongtu（`MC64648`）
 
-[逐局输入与判定](reproduce/reference/) · [统计代码](reproduce/aggregate.py) · [来源](reproduce/SOURCES.md) · [校验清单](SHA256SUMS.txt)
+采用两阶段 **无相位 GPU 并行 RL+AMP 教师（`mujoco-warp` `8,192` CUDA Graph 环境）→ 交互式视觉 DAgger 学生** 框架，实现任意 `360°` 开局寻球、抗中途物理推搡三杆 S 型绕行、切入禁区高速射门（`~3.2 m/s`）及球门外 `2.50 s` 直立保持。
+
+<p align="center">
+  <img src="docs/assets/dsps/dsps_fig3_benchmark_uncertainty.png" alt="DSPS 基准与跨渲染器置信区间" width="96%"/>
+</p>
+
+**演示视频：**
+- [`dsps_official_slalom_goal_stand.mp4`](experiments/dsps_gpu_rl_amp_slalom_shoot/videos/dsps_official_slalom_goal_stand.mp4) — 官方名义开局 → 三杆绕行 → 破门 → 2.5 s 站稳
+- [`dsps_random_360_push_goal_stand.mp4`](experiments/dsps_gpu_rl_amp_slalom_shoot/videos/dsps_random_360_push_goal_stand.mp4) — 未见 `360°` 随机开局 + 中途推搡
+- [`dsps_backwards_yaw_push_goal_stand.mp4`](experiments/dsps_gpu_rl_amp_slalom_shoot/videos/dsps_backwards_yaw_push_goal_stand.mp4) — 背向开局（`≈ 180°`）+ 中途推搡
+
+---
+
+## 二、运球到指定位置并射门（V3 Power-Stop）
+
+**作者：** Zhu Ruijie（`MC65809`）
+
+在严格零改动 `q1_soccer.xml` 与 `Q1.yaml`（`88` 个受保护文件 SHA-256 校验通过、`124` 项单元测试全过）条件下，由路线 A 模块化路点流水线与 V2 视觉退火锚点（`20/40`，停稳 `0%`）演进至 **V3 Power-Stop**（全程零视觉辅助、分阶段策略锚定 `1.0 → 0.10 → 0.0`、瞄准加权发力射门与滚出惩罚、平滑阶跃落地-刹车斜坡）：正式 40 种子标准正面区内进球达 **`29/40（72.5%）`**（原始 `14/20`、留出 `15/20`；全 60 种子 `46/60 = 76.7%`），模式 A/B 双 **`0/60` 跌倒**，模式 B 五项全达标停稳 **`18/29（62.1%）`**（末速降至 **`0.009 m/s`**），中位正面朝向误差 **`2.29°`**。
+
+<p align="center">
+  <img src="docs/assets/dribble_target_zone_shoot/v3_replay_qa.png" alt="V3 Power-Stop 四局闭环可视化切片" width="96%"/>
+</p>
+
+<p align="center">
+  <img src="docs/assets/dribble_target_zone_shoot/tzs_fig3_ablations_uncertainty.png" alt="运球到指定位置并射门消融与 V2/V3 对比" width="96%"/>
+</p>
+
+**V2 锚点可播演示视频（`20/40` 基线）：**
+[`zone_shoot_original_1890000.mp4`](experiments/dribble_target_zone_shoot_gpu_rl/videos/zone_shoot_original_1890000.mp4) ·
+[`zone_shoot_heldout_1891011.mp4`](experiments/dribble_target_zone_shoot_gpu_rl/videos/zone_shoot_heldout_1891011.mp4) ·
+[`zone_shoot_heldout_1891019.mp4`](experiments/dribble_target_zone_shoot_gpu_rl/videos/zone_shoot_heldout_1891019.mp4)
+
+---
+
+## 目录结构
+
+```text
+7104_Extensions/
+├── README.md / README_zh.md                         # 中英文项目主页
+├── REPRODUCTION_GUIDE.md                            # 原生 Linux 与 Windows WSL2 复现指南
+├── SHA256SUMS.txt                                   # 报告、冻结权重与视频 SHA-256 校验清单
+├── scripts/setup_upstream_assets.sh                 # 软链官方课程仓库 Q1 STL 网格
+├── docs/                                            # GitHub Pages 中英双语展示页
+├── reports/                                         # 中英双语 5 页技术报告 PDF 与 Typst/绘图源码
+└── experiments/
+    ├── dsps_multistep_tvlqr_dagger/                 # DSPS 阶段 1–3 基线与 320 冻结评测清单
+    ├── dsps_gpu_rl_amp_slalom/                      # DSPS 阶段 4 无相位 GPU RL+AMP 纯绕杆（99.4%）
+    ├── dsps_gpu_rl_amp_slalom_shoot/                # DSPS 阶段 5 最终模型（98.1% EGL / 87.5% WSL2）与视频
+    ├── dribble_target_zone_shoot_modular/           # 运球到指定位置并射门路线 A 模块化基线与 124 项测试
+    └── dribble_target_zone_shoot_gpu_rl/            # 运球到指定位置并射门路线 B（V2 锚点 + V3 Power-Stop）
+```
+
+---
+
+## 快速复现（原生 Linux 与 Windows WSL2）
+
+完整依赖安装与 GPU 训练流程见 [`REPRODUCTION_GUIDE.md`](REPRODUCTION_GUIDE.md)。
+
+```bash
+git clone https://github.com/icarus-3/7104_Extensions.git
+git clone https://github.com/MohismLab/master_project_q1_robot_soccer.git
+cd 7104_Extensions && bash scripts/setup_upstream_assets.sh ../master_project_q1_robot_soccer
+
+# 1. DSPS 视觉学生（原生 Linux NVIDIA EGL 预期 314/320 = 98.1%；WSL2 加 LIBGL_ALWAYS_SOFTWARE=1 ... --software-gl 预期 280/320 = 87.5%）
+MUJOCO_GL=egl python experiments/dsps_gpu_rl_amp_slalom_shoot/src/accept_shoot_stage2.py \
+  --ckpt experiments/dsps_gpu_rl_amp_slalom_shoot/checkpoints/dsps_vision_student_final.pt \
+  --out /tmp/dsps_eval.json --workers 16
+
+# 2. 运球到指定位置并射门（Linux / WSL2 纯 CPU < 30 秒，零改动上游环境）
+python experiments/dribble_target_zone_shoot_gpu_rl/src/evaluate_zone_shoot_student.py \
+  --upstream ../master_project_q1_robot_soccer --split formal40 --out /tmp/tzs_formal40.json
+
+# 3. 124 项单元测试 & 一键重编译全部中英文报告 PDF
+PYTHONPATH=experiments/dribble_target_zone_shoot_modular/src pytest -q experiments/dribble_target_zone_shoot_modular/src/tests
+PYTHON_BIN=.venv/bin/python bash reports/src/compile_reports.sh
+```

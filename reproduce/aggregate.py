@@ -142,7 +142,7 @@ def main(src, out):
         lines.append(f"  {k:26} {v['full_pass']:3}/{v['n']:<3}     {v['goal_scored']:3}      {v['stand_ok']:3}")
     for k,v in t.items():
         lines.append(f"  Teacher {k:18} {v['full_pass']:3}/{v['n']:<3}     {v['goal_scored']:3}      {v['stand_ok']:3}")
-    lines.extend(["", "Receive & Shoot           Strict     Entry     Goal    Falls"])
+    lines.extend(["", "Target-Zone Shoot         Strict     Entry     Goal    Falls"])
     for k,v in r.items():
         lines.append(f"  {k:24}{v['frontal_zone_goal']:2}/{v['n']}        {v['controlled_entry']:2}       {v['legal_goal']:2}       {v['fell']:2}")
     lines += ["", "Formal = original + held. All = formal + dev.",

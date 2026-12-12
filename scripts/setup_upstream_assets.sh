@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd -- "$(dirname -- "$0")/.."
-src="$PWD/experiments/receive_shoot_waypoint_modular/src"
+src="$PWD/experiments/dribble_target_zone_shoot_modular/src"
 expert="$src/vendor/expert"
 models="$expert/resources/q1_description"
 if [[ -n "${1:-}" ]]; then

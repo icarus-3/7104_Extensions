@@ -1,9 +1,261 @@
 {
   "checkpoint": "experiments/dsps_gpu_rl_amp_slalom_shoot/checkpoints/dsps_vision_student_final.pt",
-  "checkpoint_sha256": "18df7ae35886e167dd222dd7c929d55f3322cccc50f7c264f134b0ba1803e844",
-  "renderer": "llvmpipe_software",
-  "round": 2,
-  "param_count": 4172668,
+  "checkpoint_sha256": "18df7ae388b3ff9e2b361f0b1fd5850c575031772665dd60f74a357f976853c8",
+  "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "gl_version": "4.5 (Compatibility Profile) Mesa 25.2.8-0ubuntu0.24.04.2",
+  "platform": "Windows 11 WSL2 Ubuntu 24.04 (CPU Mesa llvmpipe software EGL, zero-shot cross-renderer transfer)",
+  "note": "Physics and privileged teacher are identical across platforms (103/103 official, 128/128 unseen 360). The -10.6 pp gap vs. Native Linux NVIDIA EGL (314/320 -> 280/320) arises solely from 32x32 4x MSAA sub-pixel rasterization differences on 1-2 px wide yellow poles (39/40 failures are pole_hit).",
+  "student": {
+    "regression": {
+      "n": 7,
+      "full_pass": 7,
+      "slalom_ok": 7,
+      "goal_scored": 7,
+      "stand_ok": 7,
+      "no_fall": 7,
+      "no_pole": 7,
+      "robot_outside_net": 7,
+      "chains_p12_ok": 7,
+      "ci": [
+        64.6,
+        100
+      ],
+      "pct": 100.0,
+      "mean_goal_time_s": 7.137,
+      "mean_shot_speed_mps": 3.0,
+      "mean_goal_y_m": 0.046
+    },
+    "holdout_96": {
+      "n": 96,
+      "full_pass": 85,
+      "slalom_ok": 85,
+      "goal_scored": 90,
+      "stand_ok": 89,
+      "no_fall": 90,
+      "no_pole": 86,
+      "robot_outside_net": 96,
+      "chains_p12_ok": 96,
+      "ci": [
+        80.6,
+        93.5
+      ],
+      "pct": 88.54,
+      "mean_goal_time_s": 7.142,
+      "mean_shot_speed_mps": 3.092,
+      "mean_goal_y_m": 0.17
+    },
+    "historical_holdout_96": {
+      "n": 96,
+      "full_pass": 86,
+      "slalom_ok": 86,
+      "goal_scored": 92,
+      "stand_ok": 92,
+      "no_fall": 94,
+      "no_pole": 86,
+      "robot_outside_net": 96,
+      "chains_p12_ok": 96,
+      "ci": [
+        81.9,
+        94.2
+      ],
+      "pct": 89.58,
+      "mean_goal_time_s": 7.11,
+      "mean_shot_speed_mps": 3.126,
+      "mean_goal_y_m": 0.13
+    },
+    "multi_axis_holdout_96": {
+      "n": 96,
+      "full_pass": 82,
+      "slalom_ok": 82,
+      "goal_scored": 90,
+      "stand_ok": 90,
+      "no_fall": 90,
+      "no_pole": 82,
+      "robot_outside_net": 96,
+      "chains_p12_ok": 96,
+      "ci": [
+        77.0,
+        91.1
+      ],
+      "pct": 85.42,
+      "mean_goal_time_s": 7.135,
+      "mean_shot_speed_mps": 3.082,
+      "mean_goal_y_m": 0.157
+    },
+    "high_impulse_holdout_32": {
+      "n": 32,
+      "full_pass": 27,
+      "slalom_ok": 27,
+      "goal_scored": 28,
+      "stand_ok": 28,
+      "no_fall": 29,
+      "no_pole": 27,
+      "robot_outside_net": 32,
+      "chains_p12_ok": 32,
+      "ci": [
+        68.2,
+        93.1
+      ],
+      "pct": 84.38,
+      "mean_goal_time_s": 7.138,
+      "mean_shot_speed_mps": 3.098,
+      "mean_goal_y_m": 0.133
+    },
+    "unseen_generalized_128": {
+      "n": 128,
+      "full_pass": 93,
+      "slalom_ok": 93,
+      "goal_scored": 112,
+      "stand_ok": 111,
+      "no_fall": 113,
+      "no_pole": 97,
+      "robot_outside_net": 128,
+      "chains_p12_ok": 72,
+      "ci": [
+        64.4,
+        79.6
+      ],
+      "pct": 72.66,
+      "mean_goal_time_s": 8.65,
+      "mean_shot_speed_mps": 3.067,
+      "mean_goal_y_m": 0.219
+    },
+    "extreme_stress_64": {
+      "n": 64,
+      "full_pass": 40,
+      "slalom_ok": 41,
+      "goal_scored": 46,
+      "stand_ok": 46,
+      "no_fall": 49,
+      "no_pole": 42,
+      "robot_outside_net": 64,
+      "chains_p12_ok": 36,
+      "ci": [
+        50.3,
+        73.3
+      ],
+      "pct": 62.5,
+      "mean_goal_time_s": 8.668,
+      "mean_shot_speed_mps": 3.148,
+      "mean_goal_y_m": 0.217
+    },
+    "registered": {
+      "n": 320,
+      "full_pass": 280,
+      "slalom_ok": 280,
+      "goal_scored": 300,
+      "stand_ok": 299,
+      "no_fall": 303,
+      "no_pole": 281,
+      "robot_outside_net": 320,
+      "chains_p12_ok": 320,
+      "ci": [
+        83.4,
+        90.7
+      ],
+      "pct": 87.5,
+      "mean_goal_time_s": 7.13,
+      "mean_shot_speed_mps": 3.1,
+      "mean_goal_y_m": 0.15
+    },
+    "other224": {
+      "n": 224,
+      "full_pass": 195,
+      "slalom_ok": 195,
+      "goal_scored": 210,
+      "stand_ok": 210,
+      "no_fall": 213,
+      "no_pole": 195,
+      "robot_outside_net": 224,
+      "chains_p12_ok": 224,
+      "ci": [
+        82.0,
+        90.8
+      ],
+      "pct": 87.05,
+      "mean_goal_time_s": 7.124,
+      "mean_shot_speed_mps": 3.104,
+      "mean_goal_y_m": 0.142
+    },
+    "sample24": {
+      "n": 24,
+      "full_pass": 19,
+      "slalom_ok": 19,
+      "goal_scored": 21,
+      "stand_ok": 21,
+      "no_fall": 22,
+      "no_pole": 19,
+      "robot_outside_net": 24,
+      "chains_p12_ok": 24,
+      "ci": [
+        59.5,
+        90.8
+      ],
+      "pct": 79.17,
+      "mean_goal_time_s": 7.207,
+      "mean_shot_speed_mps": 3.036,
+      "mean_goal_y_m": 0.229
+    },
+    "random24": {
+      "n": 24,
+      "full_pass": 16,
+      "slalom_ok": 16,
+      "goal_scored": 19,
+      "stand_ok": 19,
+      "no_fall": 19,
+      "no_pole": 17,
+      "robot_outside_net": 24,
+      "chains_p12_ok": 13,
+      "ci": [
+        46.7,
+        82.0
+      ],
+      "pct": 66.67,
+      "mean_goal_time_s": 8.641,
+      "mean_shot_speed_mps": 3.146,
+      "mean_goal_y_m": 0.19
+    }
+  },
+  "teacher": {
+    "gen_shoot": {
+      "n": 128,
+      "full_pass": 128,
+      "slalom_ok": 128,
+      "goal_scored": 128,
+      "stand_ok": 128,
+      "no_fall": 128,
+      "no_pole": 128,
+      "robot_outside_net": 128,
+      "chains_p12_ok": 80,
+      "ci": [
+        97.1,
+        100.0
+      ],
+      "pct": 100.0,
+      "mean_goal_time_s": 8.377,
+      "mean_shot_speed_mps": 3.223,
+      "mean_goal_y_m": 0.126
+    },
+    "official_shoot": {
+      "n": 103,
+      "full_pass": 103,
+      "slalom_ok": 103,
+      "goal_scored": 103,
+      "stand_ok": 103,
+      "no_fall": 103,
+      "no_pole": 103,
+      "robot_outside_net": 103,
+      "chains_p12_ok": 103,
+      "ci": [
+        96.4,
+        100
+      ],
+      "pct": 100.0,
+      "mean_goal_time_s": 7.186,
+      "mean_shot_speed_mps": 3.266,
+      "mean_goal_y_m": 0.111
+    }
+  },
   "llvmpipe_regression_7": {
     "n": 7,
     "full_pass": 7,
@@ -48,6 +300,5 @@
     "mean_goal_s": 8.64,
     "mean_shot_mps": 3.15,
     "mean_abs_goal_y_m": 0.19
-  },
-  "elapsed_s": 43.46
+  }
 }

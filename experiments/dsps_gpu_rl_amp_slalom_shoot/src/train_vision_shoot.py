@@ -49,6 +49,11 @@ def _worker_init(student_sd, sw_gl=False):
     global _W_SENSORS, _W_STUDENT
     os.environ["LIBGL_ALWAYS_SOFTWARE"] = "1" if sw_gl else "0"
     os.environ["MUJOCO_GL"] = "egl"
+    if sw_gl:
+        os.environ["GALLIUM_DRIVER"] = "llvmpipe"
+        mesa_icd = "/usr/share/glvnd/egl_vendor.d/50_mesa.json"
+        if Path(mesa_icd).is_file():
+            os.environ["__EGL_VENDOR_LIBRARY_FILENAMES"] = mesa_icd
     torch.set_num_threads(1)
     _W_SENSORS = Sensors(_W_RUNNER)
     if student_sd is not None:
