@@ -1,7 +1,7 @@
 # Humanoid Q1 Soccer — Showcase of Custom Extended Tasks
 
 <p align="center">
-  <strong>English</strong> &nbsp;|&nbsp; <strong><a href="README_zh.md">简体中文</a></strong>
+  <strong>English</strong> &nbsp;|&nbsp; <strong><a href="README_zh.md">简体中文</a></strong> &nbsp;|&nbsp; <strong><a href="https://icarus-3.github.io/7104_Extensions/">Live Project Page (GitHub Pages) ↗</a></strong>
 </p>
 
 This repository presents two independent humanoid robotics extensions developed on the 22-DoF **Q1** robot in MuJoCo (`50 Hz` policy control over `500 Hz` torque-bounded dynamics), complete with independent 5-page technical reports, demonstration videos, frozen deployable checkpoints, ablation benchmarks, and Native Linux / Windows WSL2 reproduction guides.
