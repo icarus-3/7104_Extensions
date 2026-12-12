@@ -25,7 +25,7 @@ from sim import Pulse, episode
 from referee_v2 import score_v2_from_trace, GATES, END, END_HALF_WIDTH, CONTROL_RADIUS, TIME_LIMIT, TOL, crossing
 from amp_bank import DEFAULT_DOF_POS
 from teacher_model import TeacherActorCritic
-from slalom_env import GATES_XY, GATE_SIGNS, END_XY, BALL_RADIUS, ACTION_SCALE, HISTORY_LEN, PELVIS_MASS, DT_CTRL
+from course_constants import GATES_XY, GATE_SIGNS, END_XY, BALL_RADIUS, ACTION_SCALE, HISTORY_LEN, PELVIS_MASS, DT_CTRL
 
 C_DEFAULT = (2.0 * DEFAULT_DOF_POS).astype(np.float64)
 APEX_XY = np.array([

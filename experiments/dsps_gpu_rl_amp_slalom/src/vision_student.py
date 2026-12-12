@@ -19,7 +19,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from amp_bank import DEFAULT_DOF_POS
-from slalom_env import ACTION_SCALE, HISTORY_LEN
+from course_constants import ACTION_SCALE, HISTORY_LEN
 
 C_DEFAULT = (2.0 * DEFAULT_DOF_POS).astype(np.float64)
 

@@ -20,7 +20,7 @@ REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "experiments/dsps_gpu_rl_amp_slalom/src"))
 
 from amp_bank import DEFAULT_DOF_POS
-from slalom_env import ACTION_SCALE, HISTORY_LEN
+from course_constants import ACTION_SCALE, HISTORY_LEN
 from vision_student import CoordFlowVisionEncoder, body_history_to_proprio, C_DEFAULT
 
 

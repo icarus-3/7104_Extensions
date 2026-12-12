@@ -1,20 +1,9 @@
-# Receive & Shoot Track A: Modular Waypoint Receive–Align–Shoot & Recovery
+# Receive & Shoot · Modular waypoint experiments
 
-- **Extension:** Receive & Shoot (Controlled Target-Zone Reception & Frontal Shooting)
-- **Author:** Zhu Ruijie (`MC65809`)
-- **Role in Progression:** Root-cause physical diagnosis of unmodified `q1_soccer.xml` (near-zero rolling friction `-4×10⁻⁶` to `-9×10⁻⁶ m/s²`), modular `RUN → RECEIVE → ALIGN → SHOOT → POST_KICK_RECOVER` pipeline, landing-aware post-kick braking (`1/5–2/5 → 4/5` standing goals), and `124` automated unit tests.
+Zhu Ruijie (MC65809)
 
-## Contents
+This earlier experiment serves a rolling ball, then controls reception, alignment, shooting and landing. The final [RouteStudent](../receive_shoot_onboard_dagger_gpu_rl/) evaluates zone control from a stationary ball. These two experiments use separate initial conditions and endpoints.
 
-- `src/q1_task/` — Modular task gates, `ReceivePolicy` (PPO 12D leg residual), `ShotAlignment` (segmented radial orbit `0.68–0.90 m`), `ShotDDPG` (2D rolling-shot residual), and `LandingGate` post-kick recovery.
-- `src/q1_train/` — PPO and DDPG training entrypoints for modular reception and rolling-ball shooting.
-- `src/tools/` — Evaluation runners, `stage_drill.py` (5-seed paired waypoint drill), rolling-friction diagnostics, and kick-envelope measurement tools.
-- `src/tests/` — Complete automated test suite (`124 passed`).
-- `results/` — All modular ablation JSONs (`isolated_landing_ablation.json`, `ablation_shot_mix.json`, `ablation_alignment_segments.json`, `expert_kick_envelope.json`, `final_comparison.json`, `bc_baseline.md`).
+Run `bash reproduce.sh --check` at the repository root for the 100 modular tests, seven release checks and eight subtests. The controller parity tests use [recorded control inputs](../../reproduce/SOURCES.md). The original 124-test log was produced in another workspace.
 
-## Quick Verification (Linux & WSL2)
-
-```bash
-PYTHONPATH=experiments/receive_shoot_waypoint_modular/src \
-pytest -q experiments/receive_shoot_waypoint_modular/src/tests
-```
+The modular source includes `q1_task`, `q1_train`, `q1_demo`, helper tools and the course runtime in `vendor/expert`. The historical ablations in `results/` are supplied for interpretation. Some exploratory scripts require additional research checkpoints and are outside the frozen evaluation.

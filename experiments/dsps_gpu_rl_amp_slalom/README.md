@@ -1,3 +1,5 @@
+> This page documents the earlier slalom experiment. See [the current DSPS evaluation](../dsps_gpu_rl_amp_slalom_shoot/README.md). The two slalom initializers are supplied in `checkpoints/`.
+
 # DSPS Intermediate Milestone: Phase-Free GPU RL+AMP Slalom
 
 - **Extension:** DSPS (Dribble around poles and take a shot)

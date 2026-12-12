@@ -1,0 +1,384 @@
+{
+  "repository": "https://github.com/MohismLab/master_project_q1_robot_soccer",
+  "commit": "b82c437be745d0d6a5f32d641461e6eb9be1b394",
+  "files": [
+    {
+      "source": "shared/supermimic/expert/__init__.py",
+      "local": "vendor/expert/__init__.py",
+      "sha": "6fe7eafaa3b28b67fa6926a8d480592c891ecb47",
+      "size": 79
+    },
+    {
+      "source": "shared/supermimic/expert/collect.py",
+      "local": "vendor/expert/collect.py",
+      "sha": "976bf4d99a99c3aeaeb6ef994e464c89868ceef9",
+      "size": 15243
+    },
+    {
+      "source": "shared/supermimic/expert/control.py",
+      "local": "vendor/expert/control.py",
+      "sha": "6cb5fbd595699140f1cbc2ad9b73ffbd4af02071",
+      "size": 735
+    },
+    {
+      "source": "shared/supermimic/expert/dataset.py",
+      "local": "vendor/expert/dataset.py",
+      "sha": "2e1fff5f53af391da952d62a7bc346231da1e1f9",
+      "size": 3936
+    },
+    {
+      "source": "shared/supermimic/expert/kinematics.py",
+      "local": "vendor/expert/kinematics.py",
+      "sha": "958c555c066c3b7cc02ec2678a36c2ac1dc64c93",
+      "size": 3581
+    },
+    {
+      "source": "shared/supermimic/expert/motion.py",
+      "local": "vendor/expert/motion.py",
+      "sha": "6aa5d454c0b26791ce20a453c1e85c3bb27b9a17",
+      "size": 7257
+    },
+    {
+      "source": "shared/supermimic/expert/play.py",
+      "local": "vendor/expert/play.py",
+      "sha": "e3fb7185d60d162c2281588cbcac3a067e41a4e6",
+      "size": 4946
+    },
+    {
+      "source": "shared/supermimic/expert/policy.py",
+      "local": "vendor/expert/policy.py",
+      "sha": "2f749dd5ae8315c3d41f024dd103320b8a546ea8",
+      "size": 3067
+    },
+    {
+      "source": "shared/supermimic/expert/runtime.py",
+      "local": "vendor/expert/runtime.py",
+      "sha": "73e8ad559aec3fe5e4b8fb3fccd6ffe8fe633aef",
+      "size": 20859
+    },
+    {
+      "source": "shared/supermimic/expert/termination.py",
+      "local": "vendor/expert/termination.py",
+      "sha": "be659402a4938ba5d688f62cbdc71670ecdc3c04",
+      "size": 282
+    },
+    {
+      "source": "shared/supermimic/expert/torch_math.py",
+      "local": "vendor/expert/torch_math.py",
+      "sha": "09e0a31083c54c8e08d93b5ae59d5cfc013887dd",
+      "size": 1404
+    },
+    {
+      "source": "shared/supermimic/expert/configs/Q1.yaml",
+      "local": "vendor/expert/configs/Q1.yaml",
+      "sha": "c7ab56df21ae7d92a25c12d90a9f2a89b0792808",
+      "size": 9507
+    },
+    {
+      "source": "shared/supermimic/expert/LICENSE",
+      "local": "vendor/expert/LICENSE",
+      "sha": "da1983b4df56b5c468bfa98c4c97fc82a6ac8d8e",
+      "size": 1655
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/meshes/head_link.STL",
+      "local": "vendor/expert/resources/q1_description/meshes/head_link.STL",
+      "sha": "e231239d3afa197363f0053a85231ac1664213cd",
+      "size": 2474734
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/meshes/left_ankle_pitch_link.STL",
+      "local": "vendor/expert/resources/q1_description/meshes/left_ankle_pitch_link.STL",
+      "sha": "7e25e71b9455f5794c630bb6c424c81fa61b6c6c",
+      "size": 149084
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/meshes/left_ankle_roll_link.STL",
+      "local": "vendor/expert/resources/q1_description/meshes/left_ankle_roll_link.STL",
+      "sha": "ddfb67c1614a163cee2745c4eee47fd92a7f1c08",
+      "size": 1341584
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/meshes/left_elbow_link.STL",
+      "local": "vendor/expert/resources/q1_description/meshes/left_elbow_link.STL",
+      "sha": "477d60313d35b8b1d980a0ba4a31550b72d68adf",
+      "size": 3036434
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/meshes/left_hip_pitch_link.STL",
+      "local": "vendor/expert/resources/q1_description/meshes/left_hip_pitch_link.STL",
+      "sha": "ebf35eb1c5a01b612e8ec5d0c009739b72002418",
+      "size": 361834
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/meshes/left_hip_roll_link.STL",
+      "local": "vendor/expert/resources/q1_description/meshes/left_hip_roll_link.STL",
+      "sha": "c6f9c6f47b1afa0875c975abb7941fa09a87e24c",
+      "size": 564384
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/meshes/left_hip_yaw_link.STL",
+      "local": "vendor/expert/resources/q1_description/meshes/left_hip_yaw_link.STL",
+      "sha": "73ef89ef151ba8d3c5a5774e96f0eb1027e333df",
+      "size": 553784
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/meshes/left_knee_link.STL",
+      "local": "vendor/expert/resources/q1_description/meshes/left_knee_link.STL",
+      "sha": "e7d6933b59b16c70a12eb49838fdf21552b51e96",
+      "size": 548334
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/meshes/left_shoulder_pitch_link.STL",
+      "local": "vendor/expert/resources/q1_description/meshes/left_shoulder_pitch_link.STL",
+      "sha": "0e3a2a9f4d22fb14f21a435c67eee1285b6e81d5",
+      "size": 555284
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/meshes/left_shoulder_roll_link.STL",
+      "local": "vendor/expert/resources/q1_description/meshes/left_shoulder_roll_link.STL",
+      "sha": "23f853bd1d19138d9b979c893b55b202f43ac96d",
+      "size": 777184
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/meshes/left_shoulder_yaw_link.STL",
+      "local": "vendor/expert/resources/q1_description/meshes/left_shoulder_yaw_link.STL",
+      "sha": "a135a5bf1e15407d80977c2df9e4f5995d7e5863",
+      "size": 681884
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/meshes/pelvis.STL",
+      "local": "vendor/expert/resources/q1_description/meshes/pelvis.STL",
+      "sha": "b36e008fc32fa9842405eaf6477c4a68ade9c2cc",
+      "size": 1136884
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/meshes/right_ankle_pitch_link.STL",
+      "local": "vendor/expert/resources/q1_description/meshes/right_ankle_pitch_link.STL",
+      "sha": "853c1ac6e8d349f045df3b37f32ab7bbc0d36dc1",
+      "size": 95984
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/meshes/right_ankle_roll_link.STL",
+      "local": "vendor/expert/resources/q1_description/meshes/right_ankle_roll_link.STL",
+      "sha": "5862b4e32ed44728e1a0a34835cae05616bf4423",
+      "size": 1341584
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/meshes/right_elbow_link.STL",
+      "local": "vendor/expert/resources/q1_description/meshes/right_elbow_link.STL",
+      "sha": "2edb400197ec67a26f12d6728f4c8e811d7af3be",
+      "size": 3018684
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/meshes/right_hip_pitch_link.STL",
+      "local": "vendor/expert/resources/q1_description/meshes/right_hip_pitch_link.STL",
+      "sha": "3f3731e6a3a9612724a1aa825e670c4f2cb9b09c",
+      "size": 286334
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/meshes/right_hip_roll_link.STL",
+      "local": "vendor/expert/resources/q1_description/meshes/right_hip_roll_link.STL",
+      "sha": "1d4c78d093b3e0a9be50c6ff177a3c83f87f94ae",
+      "size": 564384
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/meshes/right_hip_yaw_link.STL",
+      "local": "vendor/expert/resources/q1_description/meshes/right_hip_yaw_link.STL",
+      "sha": "875aae9329c04aa606c6ba5615addfa7a1674120",
+      "size": 553784
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/meshes/right_knee_link.STL",
+      "local": "vendor/expert/resources/q1_description/meshes/right_knee_link.STL",
+      "sha": "f8b682ba2ad182717dc16410f1958f1039616731",
+      "size": 595434
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/meshes/right_shoulder_pitch_link.STL",
+      "local": "vendor/expert/resources/q1_description/meshes/right_shoulder_pitch_link.STL",
+      "sha": "a8b68c00b02c9a396e963beaafc75b9fdd9f3c2a",
+      "size": 561884
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/meshes/right_shoulder_roll_link.STL",
+      "local": "vendor/expert/resources/q1_description/meshes/right_shoulder_roll_link.STL",
+      "sha": "899d3c50130dde178ec79a573d9a4f2737841a60",
+      "size": 790784
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/meshes/right_shoulder_yaw_link.STL",
+      "local": "vendor/expert/resources/q1_description/meshes/right_shoulder_yaw_link.STL",
+      "sha": "3654e6019be8ccc44532e3ff00e92d5a75c768c7",
+      "size": 681884
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/meshes/torso_link.STL",
+      "local": "vendor/expert/resources/q1_description/meshes/torso_link.STL",
+      "sha": "680bfc274fac688a7f01a4a30cae9a48ad8774e4",
+      "size": 4780584
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/meshes/waist_roll_link.STL",
+      "local": "vendor/expert/resources/q1_description/meshes/waist_roll_link.STL",
+      "sha": "30aa81d9a2bbc4bcacab845a367d81d5b713128c",
+      "size": 8684
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/q1_soccer.xml",
+      "local": "vendor/expert/resources/q1_description/q1_soccer.xml",
+      "sha": "449ecb08873339eb51e066e1906b7f0dc0329513",
+      "size": 55342
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/textures/soccer.png",
+      "local": "vendor/expert/resources/q1_description/textures/soccer.png",
+      "sha": "aaeb591a9b86e807e3dc4834343358e3dab511cb",
+      "size": 395585
+    },
+    {
+      "source": "shared/q1-mujoco/resources/q1_description/urdf/q1_v3.urdf",
+      "local": "vendor/expert/resources/q1_description/urdf/q1_v3.urdf",
+      "sha": "acba9e75bc1ed73d981a69259ada4d9f90d1983b",
+      "size": 28314
+    },
+    {
+      "source": "shared/supermimic/expert/data/q1/left_kick_1.csv",
+      "local": "vendor/expert/data/q1/left_kick_1.csv",
+      "sha": "3487bdb40bcb701818ef45dfef6d23333e7a7313",
+      "size": 74841
+    },
+    {
+      "source": "shared/supermimic/expert/data/q1/left_kick_2.csv",
+      "local": "vendor/expert/data/q1/left_kick_2.csv",
+      "sha": "feb755060ad1f1aacd18c587a8ef678cddd31edf",
+      "size": 74546
+    },
+    {
+      "source": "shared/supermimic/expert/data/q1/left_kick_3.csv",
+      "local": "vendor/expert/data/q1/left_kick_3.csv",
+      "sha": "2c5f669af9e6f3d54bce20d0d488798773fa8673",
+      "size": 74401
+    },
+    {
+      "source": "shared/supermimic/expert/data/q1/left_kick_4.csv",
+      "local": "vendor/expert/data/q1/left_kick_4.csv",
+      "sha": "fe0aa200a202b5f47aed34a14159ced7137db259",
+      "size": 74472
+    },
+    {
+      "source": "shared/supermimic/expert/data/q1/left_kick_5.csv",
+      "local": "vendor/expert/data/q1/left_kick_5.csv",
+      "sha": "2daef768abc5c7240494f75cef9cd2f01cb0a7ba",
+      "size": 74392
+    },
+    {
+      "source": "shared/supermimic/expert/data/q1/left_kick_6.csv",
+      "local": "vendor/expert/data/q1/left_kick_6.csv",
+      "sha": "87c3a15cdf6e0f9d787c1b25b69d141b24b46849",
+      "size": 74380
+    },
+    {
+      "source": "shared/supermimic/expert/data/q1/male1_side_step_left.csv",
+      "local": "vendor/expert/data/q1/male1_side_step_left.csv",
+      "sha": "c7b04912ec5bc68cc998e33904ab4ff6bcf61347",
+      "size": 109203
+    },
+    {
+      "source": "shared/supermimic/expert/data/q1/male1_side_step_right.csv",
+      "local": "vendor/expert/data/q1/male1_side_step_right.csv",
+      "sha": "a8c8bd0c4c508fba38c80fb17d4ce340ade984f8",
+      "size": 83415
+    },
+    {
+      "source": "shared/supermimic/expert/data/q1/male1_walk_back.csv",
+      "local": "vendor/expert/data/q1/male1_walk_back.csv",
+      "sha": "ac5be58e3e0a1a58875b84161bc608ed7ad5fd33",
+      "size": 309361
+    },
+    {
+      "source": "shared/supermimic/expert/data/q1/male1_walk_turn_around.csv",
+      "local": "vendor/expert/data/q1/male1_walk_turn_around.csv",
+      "sha": "16508fe4b8ce353340003f5a242173eeeec9eba4",
+      "size": 273709
+    },
+    {
+      "source": "shared/supermimic/expert/data/q1/male1_walk_turn_change.csv",
+      "local": "vendor/expert/data/q1/male1_walk_turn_change.csv",
+      "sha": "c6bf2ad2bdf006b5d0cccf238d32c40fe3f0de07",
+      "size": 291257
+    },
+    {
+      "source": "shared/supermimic/expert/data/q1/male1_walk_turn_left_45.csv",
+      "local": "vendor/expert/data/q1/male1_walk_turn_left_45.csv",
+      "sha": "6126a20fdccfdd9f7446b28c2fa2c748d457455e",
+      "size": 201306
+    },
+    {
+      "source": "shared/supermimic/expert/data/q1/male1_walk_turn_right_45.csv",
+      "local": "vendor/expert/data/q1/male1_walk_turn_right_45.csv",
+      "sha": "54d664072dc58d1076f90cdbfaabb4eb2d639b91",
+      "size": 221868
+    },
+    {
+      "source": "shared/supermimic/expert/data/q1/male2_walk_turn_left_135.csv",
+      "local": "vendor/expert/data/q1/male2_walk_turn_left_135.csv",
+      "sha": "f061247857eb5a7a734eb594c111100b0dccf448",
+      "size": 159593
+    },
+    {
+      "source": "shared/supermimic/expert/data/q1/male2_walk_turn_left_45.csv",
+      "local": "vendor/expert/data/q1/male2_walk_turn_left_45.csv",
+      "sha": "44083f605200141cc6d3be30f7618b5a41efec39",
+      "size": 147089
+    },
+    {
+      "source": "shared/supermimic/expert/data/q1/male2_walk_turn_right_45.csv",
+      "local": "vendor/expert/data/q1/male2_walk_turn_right_45.csv",
+      "sha": "8c2ac8918962c8a1032daa9a1c51e9ecd70e6986",
+      "size": 142356
+    },
+    {
+      "source": "shared/supermimic/expert/data/q1/retarget_manifest.json",
+      "local": "vendor/expert/data/q1/retarget_manifest.json",
+      "sha": "a1227ba8b6b504d2486f575ffa236c074456880d",
+      "size": 10318
+    },
+    {
+      "source": "shared/supermimic/expert/data/q1/right_kick_1.csv",
+      "local": "vendor/expert/data/q1/right_kick_1.csv",
+      "sha": "60f01355392dd236d48092a7109134a3d440e120",
+      "size": 74411
+    },
+    {
+      "source": "shared/supermimic/expert/data/q1/right_kick_2.csv",
+      "local": "vendor/expert/data/q1/right_kick_2.csv",
+      "sha": "82314b5d6d717179b82e464a73e384bac97252fe",
+      "size": 74802
+    },
+    {
+      "source": "shared/supermimic/expert/data/q1/right_kick_3.csv",
+      "local": "vendor/expert/data/q1/right_kick_3.csv",
+      "sha": "f48f4cd2b16f37af68393f4bfa7c5997b6487c61",
+      "size": 74833
+    },
+    {
+      "source": "shared/supermimic/expert/data/q1/right_kick_4.csv",
+      "local": "vendor/expert/data/q1/right_kick_4.csv",
+      "sha": "463989143622f819a719499376898b63386da572",
+      "size": 74874
+    },
+    {
+      "source": "shared/supermimic/expert/data/q1/right_kick_5.csv",
+      "local": "vendor/expert/data/q1/right_kick_5.csv",
+      "sha": "3f7a39030eb5bdc789823135e123156a3cb562ad",
+      "size": 74872
+    },
+    {
+      "source": "shared/supermimic/expert/data/q1/right_kick_6.csv",
+      "local": "vendor/expert/data/q1/right_kick_6.csv",
+      "sha": "4ac779792e3372aa47c47d3f5f965a4ca8b1ee44",
+      "size": 75146
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "gen_shoot": {
+    "n": 128,
+    "full_pass": 128,
+    "slalom_ok": 128,
+    "chains_p12_ok": 80,
+    "goal_scored": 128,
+    "stand_ok": 128,
+    "no_fall": 128,
+    "mean_goal_s": 8.38,
+    "mean_shot_mps": 3.22
+  },
+  "official_shoot": {
+    "n": 103,
+    "full_pass": 103,
+    "slalom_ok": 103,
+    "chains_p12_ok": 103,
+    "goal_scored": 103,
+    "stand_ok": 103,
+    "no_fall": 103,
+    "mean_goal_s": 7.19,
+    "mean_shot_mps": 3.27
+  },
+  "elapsed_s": 21.39
+}

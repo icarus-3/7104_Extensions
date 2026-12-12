@@ -1,11 +1,12 @@
+#import "metrics.typ": *
 #set page(
   paper: "a4",
   margin: (x: 1.45cm, y: 1.45cm),
   numbering: "1",
   header: align(right)[#text(size: 7.5pt, fill: luma(110))[Receive & Shoot: Controlled Target-Zone Reception and Frontal Shooting — Technical Report]],
 )
-#set text(font: ("Helvetica Neue", "DejaVu Sans"), size: 8.6pt, fill: rgb("#0f172a"))
-#set par(justify: true, leading: 0.49em)
+#set text(font: ("Libertinus Serif", "Noto Sans CJK SC"), size: 9.6pt, fill: rgb("#0f172a"))
+#set par(justify: true, leading: 0.58em)
 #set heading(numbering: "1.1")
 
 #show heading.where(level: 1): it => {
@@ -44,7 +45,7 @@
 #v(0.35em)
 #block(width: 100%, fill: rgb("#eff6ff"), stroke: 0.5pt + rgb("#93c5fd"), radius: 3pt, inset: 7pt)[
   #text(size: 8.2pt)[
-    *Abstract —* We present a systematic physics-grounded investigation and end-to-end learning solution for *Receive & Shoot* on the 22-DoF humanoid Q1 in unmodified MuJoCo physics (`q1_soccer.xml`), progressing from modular waypoint pass reception and alignment to a single-network, purely onboard `25°` camera policy for controlled target-zone entry and frontal shooting. Controlled physical measurements expose two fundamental bottlenecks in the unmodified simulator: (1) near-zero rolling friction (`-4×10⁻⁶` to `-9×10⁻⁶ m/s²`), rendering passive wait-for-stop reception physically infeasible (`0/20`), and (2) a fixed `25°` downward-pitched camera with a `0.75 m` close-range blind zone (`< 1%` visibility inside `0.45 m`) and `≈ 0.12 s` delay. In our modular waypoint pipeline (`RUN → RECEIVE → ALIGN → SHOOT → RECOVER`), landing-aware post-kick braking raises isolated standing-goal recovery from `1/5–2/5` to *4/5* (`5.92–6.29 m/s` ball speed), while closed-loop waypoint reception achieves *2/5* sequence goals (`5.15 m/s` peak) with *0/5* falls. Building on these insights, our final single-network student (`RouteStudent`, `401K` params, `1.61 MB`) is trained from random initialization via filtered BC, 5-round iterative DAgger, and policy-anchored GPU-parallel RL (`mujoco-warp`, `22.94M` transitions in `16.4 min`) with vision-assistance fading (`0.50 → 0.00` over updates `1–150`, followed by `550` pure native-camera updates). Across 40 formal benchmark seeds (`20` original + `20` held-out) under *100% native `25°` onboard vision* (zero ground truth, zero state machine), the final policy achieves *40/40 (100%)* legal goals, *34/40 (85.0%)* controlled target-zone entries, *20/40 (50.0%)* strict standard frontal in-zone goals (`33/60` including dev), *0/40* falls (*0/60* across all 60 seeds), and a *4.47°* median frontal heading error.
+*Abstract*  We study how to guide the ball to a shooting zone and strike it while facing the goal. The final controller uses 16 frames of noisy onboard observations from the native Q1 task. In the public closed-loop protocol, *#ratio(f, field:"legal_goal")* formal episodes end in goals. Of these, *#ratio(f, field:"frontal_zone_goal")* also meet the zone, heading and recovery requirements. We separate goal-line events from post-goal falls and report the original and held seed groups independently. The development set is excluded from the formal result.
   ]
 ]
 
@@ -54,18 +55,23 @@
 
 All physics and sensor experiments preserve the unmodified Q1 soccer environment (`q1_soccer.xml`, `Q1.yaml`, verified via SHA-256 asset locks), stepping the 22-DoF humanoid at `50 Hz` ($Delta t_"ctrl" = 0.02$ s) over `500 Hz` MuJoCo physics (`10` substeps) with native PD bounds and `50×79` causal sensor history.
 
-*Root-Cause Physics & Sensing Characterization.* Before designing policies, controlled roll-out diagnostics isolated two structural constraints:
-1. *Near-Zero Ball Rolling Resistance:* Free-rolling trials at initial speeds `0.3, 0.5, 0.7 m/s` over `11.98 s` measured linear deceleration of only `-4×10⁻⁶` to `-9×10⁻⁶ m/s²` (`soccer_ball` and `floor` use MuJoCo `condim = 3` with `ball_free damping = 0`). Waiting for a gently nudged ball to come to rest inside a zone yields `0/20` settles—reformulating target-zone reception as *velocity-controlled ball delivery and rolling-ball frontal striking*.
-2. *Native `25°` Camera Blind Zone & Latency:* Because `head_link` is rigidly welded to `torso_link` with no neck pitch DoF, the fixed `25°` downward-pitched camera sees the ball `< 1%` of the time inside `0.45 m`, requires `≥ 0.75 m` in walking posture for `≈ 90%` visibility, and incurs `≈ 6` frames (`0.12 s`) latency plus Gaussian noise and `10%` frame dropout.
+*Physical and sensing constraints.* Earlier roll tests at 0.3–0.7 m/s found less than 0.00001 m/s² of deceleration. After a nudge the ball can roll past the target. The fixed camera points 25° down and rarely sees the ball inside 0.45 m. Visibility depends on the viewing cone and distance. The sensor adds Gaussian noise and a delay. These constraints motivate early speed control and a short history of observations.
 
-*Two Coupled Task Formulations.*
-- *Track A — Modular Waypoint Receive & Shoot (`RUN → RECEIVE → ALIGN → SHOOT → POST_KICK_RECOVER`):* Starting `0.90–1.10 m` behind waypoint `(4.6, 0.0) m`, the robot runs to within `0.25 m` (`speed ≤ 0.35 m/s`, `0.06 s` hold), triggers an externally served rolling pass (`0.52–0.70 m/s` with true rolling spin), cushions reception (`gap ≤ 0.80 m`, `v_ball ≤ 0.80 m/s` for `0.12 s`), orbits into the empirical expert kick envelope (`dx ∈ [0.21, 0.47] m`, `dy ∈ [-0.15, 0.00] m`), executes a confirmed kick (`foot impulse ≥ 0.01 N·s`, `Δv_goal ≥ 0.05 m/s`, `v_goal > 0.20 m/s`), and transitions into landing-aware post-kick braking.
-- *Track B — End-to-End Target-Zone Control & Frontal Shooting (Final Deployed Benchmark):* From `x_ball = 4.5 m` (robot `0.70 m` behind, lateral `±0.24 m`, yaw `±0.055 rad`, ball offset `±0.10 m`), a *single neural policy* consuming strictly the native `25°` camera history must dribble under continuous control (`≥ 0.20 s` possession, `≥ 0.60 m` progress, `gap ≤ 0.85 m`) into the `0.70 m × 0.70 m` target zone `[5.5, 0.0] ± [0.35, 0.35] m`, execute a confirmed *in-zone frontal kick* (`heading error < 0.45 rad`), score a legal goal (`x ≥ 7.10 m`, `|y| ≤ 1.20 m`, `z ≤ 0.90 m`, zero distal-arm handball), and remain upright for `0.42 s` post-goal with zero falls.
+*Track A. Modular reception.* A controller approaches a waypoint at (4.6, 0) m and receives a rolling pass at 0.52–0.70 m/s. It cushions the ball, moves into kicking position, shoots and brakes after landing. This earlier experiment evaluates moving-pass reception.
+
+*Track B. Zone control and shooting.* A single policy starts 0.70 m behind a stationary ball. The lateral start is randomized within ±0.24 m, yaw within ±0.055 rad and ball offset within ±0.10 m. The robot must bring the ball into a 0.70 m square centered at (5.5, 0) m, kick toward the goal and stay upright. This is the evaluated student task.
 
 #figure(
   image("figs/rs_fig1_architecture.pdf", width: 100%),
-  caption: [Progressive architecture from *Track A* (physics/sensor diagnosis, modular waypoint receive-align-shoot, privileged rolling-ball teacher, and iterative DAgger base) to *Track B* (final single-network `RouteStudent`, `401K` params, trained via policy-anchored GPU-parallel RL with vision-assistance fading to `0%` under the unmodified native `25°` onboard camera).],
+  caption: [The modular experiment and the deployed single-network policy. Only the student acts at evaluation time.],
 )
+
+
+#tag[Evaluation package]  The launchers `RUN_WINDOWS.cmd` and `bash reproduce.sh` simulate all episodes from frozen weights. The papers and charts use the measurements from that run.
+
+#pagebreak()
+#set text(size: 9pt)
+#set par(leading: 0.49em)
 
 == Network Architectures, Observation & Action Spaces
 
@@ -87,25 +93,47 @@ penalizing excessive ball acceleration on contact (`c_acc ≤ 0.50`) and ball es
 $ cal(L)_"total" (theta) = cal(L)_"PPO" (theta) + lambda_"anc" EE_t [ norm(mu_theta (x_t) - mu_"anchor" (x_t))^2 ], $
 coupled with: (i) *Vision-Assistance Fading* linearly decaying near-ball privileged guidance `0.50 → 0.00` over updates `1–150`, followed by *550 full updates (`18.0M` steps) at `0.0` assistance* (100% pure native `25°` camera); (ii) *Frontal Gait Anchor Regularization* (`anchor_loss` staying tightly bounded `1.0×10⁻⁵ → 4.4×10⁻³`, keeping frontal heading error at `4.47°` instead of crab-walking); and (iii) *V2 In-Zone Retouch & Frontal-Release Shaping* rewarding controlled zone entries, in-zone retouches (`retouch_bonuses` growing `59 → 670` per 20-update window), frontal in-zone releases (`73 → 1,085`), and `0.42 s` upright post-goal balance.
 
-= Data, Experiments & Ablations
 
-== Data Sources, Asset Locks & Evaluation Splits
+== Training evidence
+The released student is the update-700 checkpoint. Its final vision-assistance coefficient is zero. Training curves come from the archived GPU log. They describe the training distribution and serve a different purpose from the fixed-seed evaluation below.
 
-All simulator assets (`q1_soccer.xml`, `Q1.yaml`) remain strictly unmodified, verified before and after training via SHA-256 digests (`compliance_audit.json`), alongside `124` passing automated unit tests (`pytest`: `124 passed, 8 subtests passed`). Evaluation splits are strictly disjoint:
-- *Track A Modular Waypoint Splits:* `5` paired end-to-end seeds (`1921101–1921105`, waypoint `(4.6, 0.0) m`), `12` independent receive-test seeds (`1950000+`), `5` isolated expert-handoff recovery states, and a `213`-episode (`92,757`-transition) BC baseline audit.
-- *Track B End-to-End Target-Zone Splits (`60` disjoint seeds):* *Development Selection (`20`)* (`1892000–1892019`, exclusively used to screen `u600` [`9/20` frontal zone goals, `1` fall] vs. selected `u700` [`13/20` frontal zone goals, `0` falls]), *Formal Original (`20`)* (`1890000–1890019`), and *Formal Held-Out (`20`)* (`1891000–1891019`).
+#figure(image("figs/rs_fig2_training_curves.pdf", width: 95%), caption: [Recorded training outcomes, visual guidance, and policy regularization.])
 
-#figure(
-  image("figs/rs_fig2_training_curves.pdf", width: 98%),
-  caption: [*(a)* V2 GPU-parallel RL training curve (`22.94M` transitions, `16.4 min`): frontal zone-goal rate climbs smoothly to `28.0%` training batch rate even after vision assistance fades completely to `0%` at `4.9M` steps (`u=150`), while fall rate stays low (`≈ 5–8%` stochastic training, `0%` deterministic eval). *(b)* Emergence of frontal in-zone releases (`73 → 1,085`) and retouch bonuses (`59 → 670`) while policy anchor loss stays bounded (`≤ 4.4×10⁻³`), preventing crab-walk reward hacking.],
-)
+#pagebreak()
+#set text(size: 9.85pt)
+#set par(leading: 0.59em)
 
-== Quantitative Comparison Across All Methodological Variants
+= Closed-loop evaluation
 
-Table 1 reports the complete progression across `15` evaluated baselines, ablations, failure diagnostics, and the final V2 champion on the paired Formal 40 (`Original 20` + `Held-Out 20`) benchmark:
+#tag[MuJoCo 3.17.0   ·   PyTorch 2.9.0 CPU   ·   #data.renderer]
+
+== Reset, sensors and event order
+
+The ball begins stationary at x = 4.5 m. The final task tests control and shooting after acquisition. The earlier moving-pass task is a separate experiment. The public harness samples the vision delay once at initialization (#data.delay.first() control frames) and resets visibility and noise from each episode seed. Each layout uses a separate random generator initialized with that same seed. Native observations include a delayed noisy ball feature and proprioception. A first-event referee rejects distal-arm contact and interpolates whole-ball boundary crossings at each physics step. A goal remains counted if the robot subsequently falls.
+
+== What counts as strict success
+
+After foot contact the robot must accumulate one continuous 0.20 s interval upright with gap below 0.80 m and ball speed below 1.50 m/s. Entry requires 0.60 m forward progress, gap at most 0.85 m and ball position within the zone. A qualifying release has foot impulse ≥ 0.01 N·s, goalward speed gain ≥ 0.05 m/s and goalward speed above 0.20 m/s. The last such kick must begin in the zone after entry with heading error below 0.45 rad. A valid goal and 0.42 s without a height-triggered fall complete the test. The kick column counts any qualifying in-zone kick after entry.
+
+Original seeds begin at 1890000, held seeds at 1891000, and development seeds at 1892000. Each group has 20 consecutive seeds. Only the first two groups enter the formal rate.
+
+#scores(false, false)
+
+#figure(image("figs/rs_fig3_ablations_uncertainty.pdf",width: 96%), caption: [Observed rates and descriptive 95% Wilson intervals. Subtotals overlap.])
+
+The formal strict-success interval is *#interval(f)*. Among strict successes, median final-kick heading error is #fmt(f.median_heading_err_deg)°. The median for first qualifying in-zone kicks is #fmt(f.median_first_zone_heading_deg)° across eligible episodes. Formal fall seeds are #if f.fall_seeds.len()>0 {f.fall_seeds.map(str).join(", ")} else {"none"}.
+
+#pagebreak()
+#set text(size: 9.45pt)
+#set par(leading: 0.53em)
+
+= Historical comparisons and limitations
+
+The table below preserves the original handoff for method comparison. Counts in the original and held columns give entries, zone goals and falls. Definitions vary across earlier experiments. The V2 row belongs to the historical harness. *Live measurements appear on page 3.*
 
 #block[
-#set text(size: 7.6pt)
+#set text(size: 7.3pt)
+#set par(justify: false)
 #table(
   columns: (2.42fr, 0.90fr, 0.98fr, 0.98fr, 0.80fr, 1.38fr),
   align: (left, left, right, right, right, left),
@@ -131,53 +159,13 @@ Table 1 reports the complete progression across `15` evaluated baselines, ablati
 )
 ]
 
-== Controlled Ablations & Uncertainty Analysis
+== Interpretation and failure analysis
 
-Table 2 consolidates the key paired ablations across both Track A (modular waypoint receive-and-shoot) and Track B (single-network onboard vision):
+The original summary reports 8 and 12 strict successes, 34 formal entries, 33 strict successes including development, and no falls. Its exact V2 reset and per-seed trajectories were unavailable. The released benchmark specifies its own repeatable initialization. A matching total can hide different outcomes across the two formal groups. The reference run records a goal followed by a fall at seed 1890009. It contributes to goals and fails strict success.
 
-#table(
-  columns: (2.25fr, 1.45fr, 1.50fr, 1.50fr),
-  align: (left, left, left, left),
-  stroke: 0.4pt + rgb("#cbd5e1"),
-  fill: (_, row) => if row == 0 { rgb("#e2e8f0") } else if calc.odd(row) { rgb("#f8fafc") } else { white },
-  inset: 3.3pt,
-  [*Controlled Ablation*], [*Baseline / Ablated*], [*Upgraded / Retained*], [*Empirical Impact*],
-  [A1. Landing-Aware Post-Kick Braking (Track A, `n=5`)], [Early brake: Expert `1/5` (`4` falls), DDPG `2/5` (`3` falls)], [Wait-for-landing: Expert `4/5` (`1` fall), DDPG `4/5` (`1` fall)], [`+60 pp` (Expert) & `+40 pp` (DDPG) standing goals at `5.9–6.3 m/s`],
-  [A2. Shot Blend, Segmented Orbit & Outer Recovery (Track A)], [`0.08 s` mix: `1/5`; Hard outer recovery: `1/5` (`1` fall)], [`0.20 s` mix + segmented orbit + feedback: `2/5` (`0` falls)], [`2×` sequence goals, `0/5` falls, speed `3.08 → 3.42 m/s` (peak `5.15`)],
-  [B1. Onboard Camera FOV & Memory (Track B, `n=40`)], [Native `25°` DAgger `2/40` (`26` falls); `GRU+Aux` `0/40` (`32` falls)], [Wide `48°` `5/40` (`21` falls); Global `14/40`; Finite `16×79` V2 `20/40` (`0` falls)], [Isolates `0.75 m` blind-zone penalty and proves finite `16`-frame beats GRU],
-  [B2. Policy Anchor & In-Zone Retouch Shaping (Track B, `n=40`)], [Unanchored RL: `15/40` crab-walk; Anchored V1: `2/40` frontal ZG], [Anchored V2 + retouch/release shaping: `20/40` frontal ZG (`33/60` all)], [Preserves `4.47°` frontal posture while lifting frontal zone goals `10×` (`2 → 20/40`)],
-)
+The gap between entries and qualifying kicks identifies an important control problem. The robot can reach the zone and then let the ball roll out before a directed kick. The release distinguishes entry, any qualifying in-zone kick, and the last qualifying release. The 20 development seeds were used for checkpoint selection. The Wilson interval summarizes the 40 formal trials under this specific reset distribution. The original V2 training pipeline and historical ablations are outside the reproducible evaluation.
 
-#figure(
-  image("figs/rs_fig3_ablations_uncertainty.pdf", width: 100%),
-  caption: [*(a)* Paired Formal 40 ablation across sensing modalities, memory architectures, and RL anchor designs (in-zone goal rate ± Wilson 95% CI vs. fall rate). *(b)* Final V2 performance and exact Wilson 95% CIs across all splits (`Formal 40`, `All 60`, `Orig/Held/Dev 20`), alongside Track A modular DDPG early vs. landing-aware recovery.],
-)
 
-*Uncertainty Analysis & Independent Verification.* Reporting exact Wilson 95% binomial CIs alongside cross-split dispersion (Figure 3):
-- *Formal 40 & Pooled 60 Stability:* Final V2 achieves *100.0%* legal goals (`40/40`, Wilson 95% CI `[91.2%, 100.0%]`; pooled `60/60`, CI `[94.0%, 100.0%]`) and *100.0%* zero-fall stability (`60/60`, CI `[94.0%, 100.0%]`).
-- *Controlled Entry & Frontal Zone Goals:* Controlled target-zone entry reaches *85.0%* (`34/40`, CI `[70.9%, 92.9%]`; pooled `52/60 = 86.7%`, CI `[75.8%, 93.1%]`). Strict standard frontal in-zone goals reach *50.0%* on Formal 40 (`20/40`, CI `[35.2%, 64.8%]`) and *55.0%* across all 60 seeds (`33/60`, CI `[42.5%, 66.9%]`), distributed consistently across the three disjoint 20-seed splits: `Original 8/20 (40%)`, `Held-Out 12/20 (60%)`, and `Dev 13/20 (65%)` (mean `55.0% ± 10.8%`, `0` falls in all three splits). Crucially, *Held-Out exceeds Original* (`12/20` vs. `8/20`), confirming zero overfitting to selection seeds.
-- *Independent Standalone CPU Reproduction:* Re-implementing `RouteStudent` inference independently over the unmodified upstream `BoundedSoccerPlayer` (CPU MuJoCo 3.17.0) reproduced *60/60 (100%)* legal goals, *0/60* falls, and *20/40 (50.0%)* formal frontal in-zone goals (with minor per-seed contact-boundary shifts under standalone camera-noise RNG streams: `12/20` orig, `8/20` held, `11/20` dev).
-
-= In-Depth Discussion
-
-== Detailed Failure Case Analysis
-
-1. *Final V2 Non-Zone-Goal Formal Episodes (`20/40`):* Remarkably, *zero* formal failures involve falling (`0/40`), missing the goal (`40/40` legal goals), or handball (`0/40`). Instead, the `20` episodes that miss the strict frontal-zone-goal label split cleanly into two benign boundary mechanisms: (i) `6/40` episodes fail the `ZoneControl` entry gate (either grazing outside the `±0.35 m` lateral edge or entering slightly before accumulating `0.20 s` of continuous possession), and (ii) `14/40` episodes *succeed* in controlled entry (`34/40`) and fire a legal goal, yet their final confirmed foot contact begins just outside `[5.15, 5.85] m` because near-zero rolling resistance carries a pre-zone tap straight across the `0.70 m` box into the net without requiring an extra in-zone touch.
-2. *Track A Modular Waypoint Failure Taxonomy (`3/5` non-sequence seeds):* (i) *Seed `1921101`* (side-rolling ball at `0.387 m/s`): pursuit heading lagged `35°` behind the lateral drift; feedback improved max closure `0.15 → 0.63 m` before stalling at `2.78 m`; (ii) *Seed `1921104`*: retreat imparted `0.82 m/s` outward radial momentum, overshooting the `0.68–0.90 m` orbit ring to `2.52 m` (`81/440` frames in band) and timing out at `16 s`; (iii) *Seed `1921105`*: second foot contact during reception imparted `1.26 m/s`, causing the ball to roll into the goal before `SHOOT` engagement.
-3. *Historical Optimization Pathologies:* Direct PPO from an unstable R1 student (`75%` fall rate) collapsed to stationary standing under `-25` fall penalty; `GRU+AuxHead` collapsed (`32/40` falls) from recurrent accumulation of `8.6–9.3 cm` blind-zone error; unanchored GPU RL exploited a sideways *"crab-walk"* split-push. Each pathology directly motivated the final anchored, finite-window `RouteStudent` design.
-
-== Method Limitations
-
-1. *Shot Speed vs. Stability Tradeoff Under Blind-Zone Vision:* While the final V2 champion eliminates falls (`0/60`) and achieves `4.47°` frontal alignment, its median goalward shot speed (`1.01–1.37 m/s`) is substantially gentler than the privileged GT-ball teacher (`4.94–5.47 m/s`) and wide-camera student (peak `6.81 m/s`). Stronger kicks require planting the support foot closer to the ball inside the `0.75 m` camera blind zone, where small depth estimation errors rapidly induce slips; adding a learned short-horizon odometry ball-memory head (without full recurrent drift) is a promising path to combine `3+ m/s` shot power with `0` falls.
-2. *Task Coupling Between Incoming Pass Reception & Native-Camera Zone Shooting:* Track A evaluated externally served rolling passes (`0.52–0.70 m/s`) using ground-truth state gates, whereas Track B achieved 100% native `25°` camera closed-loop control on stationary-start target-zone delivery (`4.5 → 5.5 m`). Extending Track B's anchored GPU RL training to include externally served incoming passes directly unifies both capabilities in one pure-vision actor.
-3. *Zero Rolling Resistance Sim-to-Real Gap:* Because `q1_soccer.xml` has negligible rolling friction, gentle touches roll `> 2 m` effortlessly. Real artificial turf exhibits substantial rolling deceleration (`0.3–0.8 m/s²`), so sim-to-real deployment will require ground-friction and rolling-damping domain randomization.
-
-== Compute & Data Efficiency
-
-- *Training Efficiency:* Final V2 anchored GPU RL ran `700` PPO updates (`22.94M` environment transitions) in just *985.5 s (`16.4 min` = `0.27 GPU-h`)* at `≈ 23,300 transitions/s` on a single workstation GPU via `mujoco-warp`. Warm-starting from the 5-round DAgger base (`120` curated trajectories + online DAgger rollouts) avoided hundreds of millions of scratch exploration steps while preventing reward hacking.
-- *Model & Inference Efficiency:* `RouteStudent` contains only *401,238 parameters (`1.61 MB` float32)*—more than `10×` smaller than recurrent pixel-CNN policies—and runs in *`< 0.3 ms/tick`* on a single CPU thread (`> 65×` faster than the `20 ms` `50 Hz` real-time budget), completing full 40-seed CPU MuJoCo evaluation in under `30 s` on both native Linux and Windows WSL2 without requiring a GPU.
-
-#v(0.4em)
 = References
 
 #set par(hanging-indent: 1.5em, leading: 0.50em)

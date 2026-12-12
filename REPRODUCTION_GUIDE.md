@@ -1,236 +1,96 @@
-# Reproduction Guide (Native Linux & Windows WSL2)
+# Replaying the Q1 Soccer reports
 
-This guide provides exact, end-to-end instructions to reproduce evaluation, interactive MuJoCo visualization, unit testing, report compilation, and optional GPU RL / DAgger training for both beyond-curriculum humanoid Q1 extensions:
+[中文快速开始](README_zh.md) · [Offline bundle](https://github.com/icarus-3/7104_Extensions/releases/download/v1.0.0/7104-Q1-offline.zip) · [Showcase](https://icarus-3.github.io/7104_Extensions/)
 
-1. **DSPS (Dribble around poles and take a shot)** — *Author: Long Yongtu (`MC64648`)*
-2. **Receive & Shoot (Controlled Target-Zone Reception & Frontal Shooting)** — *Author: Zhu Ruijie (`MC65809`)*
+## 1. Prepare the host once
 
-All frozen checkpoints (`<= 32 MB`), scene XMLs, registration manifests, and standalone evaluation scripts are included in this repository. Only the Q1 robot `.STL` meshes / `q1_soccer.xml` environment from the official course repository [`MohismLab/master_project_q1_robot_soccer`](https://github.com/MohismLab/master_project_q1_robot_soccer) are linked externally to keep this repository lightweight.
+Use Ubuntu 24.04 x86-64 on Linux or Windows 11 with WSL 2. The reference machine used an AMD Ryzen 9 9950X3D, 24 GiB allocated to WSL, Ubuntu 24.04.3, Python 3.12.3, Mesa 25.2.8 and LLVM 20.1.2. The default workload uses up to 16 CPU workers and one rendering thread per worker. Leave at least 5 GB free in the Linux temporary filesystem. No GUI or CUDA device is required.
 
----
+On a Windows machine without Ubuntu, use an administrator PowerShell window to install it once. Restart if prompted and finish Ubuntu user setup. On a configured machine, skip this step.
 
-## 1. Prerequisites & System Requirements
-
-| Requirement | Native Linux (Ubuntu 22.04 / 24.04) | Windows 11 + WSL2 (Ubuntu 22.04 / 24.04) |
-| :--- | :--- | :--- |
-| **Python** | `3.10 – 3.12` (venv or conda) | `3.10 – 3.12` inside WSL2 Ubuntu |
-| **CPU & RAM (Eval)** | `>= 8` cores, `>= 16 GB` RAM | `>= 8` cores, `>= 16 GB` allocated in `.wslconfig` |
-| **GPU (Eval)** | Optional (`MUJOCO_GL=egl` NVIDIA GPU, or CPU `llvmpipe`) | Optional (CPU `llvmpipe` works out of the box; CUDA passthrough for GPU) |
-| **GPU (Training)** | NVIDIA GPU `>= 24 GB` VRAM (CUDA 12.x) for `mujoco-warp` | NVIDIA GPU + Windows Game Ready/Studio Driver `>= 550` with WSL2 CUDA |
-| **GUI Viewer** | X11 or Wayland (`DISPLAY` / `WAYLAND_DISPLAY`) | Built-in **WSLg** (Windows 11; verify `echo $DISPLAY` shows `:0`) |
-
-### Windows WSL2 Memory & Swap Configuration (Recommended)
-
-Before running parallel multi-worker MuJoCo evaluations on WSL2, ensure WSL2 has sufficient RAM by creating or editing `C:\Users\<YourWindowsUser>\.wslconfig` on Windows:
-
-```ini
-[wsl2]
-memory=24GB
-processors=16
-swap=8GB
+```powershell
+wsl --install -d Ubuntu-24.04
 ```
 
-Then restart WSL2 from Windows PowerShell (`wsl --shutdown`) and reopen Ubuntu.
-
----
-
-## 2. Environment Installation
-
-### 2.1 System OpenGL / Rendering Libraries
-
-Run once inside Ubuntu (both **Native Linux** and **WSL2**):
+If any system dependencies are missing, run these commands once inside Ubuntu. This setup step needs Internet access. The evaluation launcher does not install system packages or invoke sudo.
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y \
-  git python3-venv python3-dev \
-  libgl1 libegl1 libgles2 libglx-mesa0 libosmesa6 libglfw3 \
-  mesa-utils ffmpeg
+sudo apt-get install -y python3.12 python3.12-venv libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri
 ```
 
-> **WSL2 Note:** WSL2's software OpenGL renderer uses Mesa `llvmpipe` via EGL (`MUJOCO_GL=egl LIBGL_ALWAYS_SOFTWARE=1`). For interactive GUI playback (`mujoco.viewer`), WSLg forwards OpenGL automatically when `DISPLAY=:0` is set.
+## 2. Run the experiment
 
-### 2.2 Clone Repositories & Link Upstream Q1 Assets
+Extract the entire **7104-Q1-offline.zip** file. A short local Windows path such as `C:\Q1` avoids long path limits. Double-click **RUN_WINDOWS.cmd** in the extracted folder. The launcher checks for the Ubuntu and Ubuntu-24.04 distribution names. For custom names, enter that distribution and run the Linux command from the extracted folder.
 
 ```bash
-# 1. Clone this extensions showcase repository
-git clone https://github.com/icarus-3/7104_Extensions.git
+bash reproduce.sh
+```
+
+The source-only alternative uses the same command and downloads 36 hash-locked wheels from PyPI and PyTorch on the first run. The automatically generated GitHub source archives do not contain the wheel bundle.
+
+```bash
+git clone --branch v1.0.0 --depth 1 https://github.com/icarus-3/7104_Extensions.git
 cd 7104_Extensions
-
-# 2. Clone the official course repository (for Q1 STL meshes & unmodified q1_soccer.xml)
-git clone https://github.com/MohismLab/master_project_q1_robot_soccer.git ../master_project_q1_robot_soccer
-
-# 3. Symlink Q1 meshes & textures for DSPS scene XMLs
-bash scripts/setup_upstream_assets.sh ../master_project_q1_robot_soccer
+bash reproduce.sh
 ```
 
-### 2.3 Python Virtual Environment (Evaluation, GUI, Unit Tests & Reports)
+The script stages the files listed in `SHA256SUMS.txt` into a new Linux temporary directory. This keeps relative XML links and symlinks off the Windows filesystem. It checks the SHA-256 hashes before loading checkpoints, creates an isolated Python environment and uses the wheel paths and hashes in `reproduce/wheels.json`. Numeric libraries use one thread per rollout. The CPU path imports no Warp packages. All 810 episodes are re-simulated in the default mode. The reports read the freshly recomputed summary. The original PDFs and reference logs remain intact.
+
+| Command inside Ubuntu | Purpose |
+| --- | --- |
+| `bash reproduce.sh` | Complete evaluation, comparison, plots and four papers |
+| `bash reproduce.sh --workers 4` | Same episodes with fewer simultaneous workers |
+| `bash reproduce.sh --check` | Hash, dependency, test and EGL checks only |
+| `bash reproduce.sh --rebuild` | Recount the saved reference episodes and compile the reports only |
+| `sha256sum --quiet -c SHA256SUMS.txt` | Verify tracked source, data, weights and published artifacts |
+
+## 3. Read the results
+
+Open the latest folder in `runs/`. The console also prints the exact location. The full reference run takes several minutes on the test workstation. For a slower CPU, allow longer between progress messages.
+
+| Output | Use |
+| --- | --- |
+| `STATUS.txt` and `SUMMARY.txt` | Completion state and per-suite counts |
+| `student.jsonl`, `teacher.jsonl` and `receive.json` | Conditions, seeds and individual decisions |
+| `student.json`, `teacher.json` | Runtime summaries including actual graphics information for the student |
+| `summary.json` | Counts recomputed from the episode records, confidence intervals and continuous statistics |
+| `comparison.json` | Changed Boolean decisions, differing records including numeric measurements, and agreement of report metrics |
+| `tests.xml`, `run.log`, `environment.json` | Executed tests, build diagnostics and versions |
+| Four PDFs, `figures/`, `pdf_hashes.json` | The two papers in English and Chinese, all figures and a separate byte-level PDF check |
+
+**Exit codes.** A full run exits 0 when each case has the expected input and decision flags and the displayed aggregate metrics match. Code 2 after a complete evaluation indicates differences. Input inconsistencies, missing episodes and failed tests abort the run. The comparison excludes machine-dependent throughput and latency. Continuous per-case differences are listed even if the rounded statistics match. Document hashes are reported separately. Successful check-only and rebuild-only commands also exit 0 and explicitly identify their limited scope.
+
+## 4. How the measurements are defined
+
+**DSPS.** The public student receives 32×32 RGB, inertial and joint observations. The evaluation runs MuJoCo 3.17.0, PyTorch 2.9.0+cpu, NumPy 2.5.5 and Mesa llvmpipe. The student suites contain 7 regression, 96 primary, 96 historical, 96 multi-axis, 32 high-impulse, 128 random-start (seed 9999) and 64 single-push stress (seed 7777) episodes. The 55-case WSL comparison reuses the 7 regression cases, every fourth primary case and the first 24 random starts. The 320 registered cases are the four groups of 96, 96, 96 and 32. Original training evaluated the primary group during model selection. The other 224 are shown separately. Training provided here selects on development cases. The privileged teacher uses regression + primary and 128 generated cases with seed 9001.
+
+A pass uses the actual planar goal rule in `score_slalom_shoot_trace`, three gate checks, no pole hit, no fall, at least 2.45 s for the nominal 2.50 s hold, and final robot x below 6.85 m. Neither ball height nor the diagnostic P1/P2 contact chain gates a full pass. The original NVIDIA EGL score of 314/320 and historic teacher log of 124/128 describe separate runs. Their original workspaces are not needed to run the CPU reference.
+
+**Receive & Shoot.** Original, held and development each contain 20 seeds beginning at 1890000, 1891000 and 1892000. Only original + held count toward the formal 40. The standalone reset samples delay once at initialization and uses separate layout and noise streams per seed. The native 25° ball feature is delayed by six control frames on this reference. A continuous control interval must precede entry. The referee checks arm contact and whole-ball crossings on the unmodified scene. Post-goal balance is counted separately. Strict success requires the last qualifying kick to start inside the zone after entry, absolute heading error below 0.45 rad, a legal goal, and a 0.42 s recovery with no height-triggered fall. The earlier moving-pass benchmark and the original V2 summary use separate protocols.
+
+**Cross-machine variation.** The wheel lock constrains Python libraries. It cannot fix CPU instruction choices, the host's graphics stack or driver arithmetic. If results differ, compare the real renderer and Mesa version in `student.json`, installed versions in `environment.json` and individual cases in `comparison.json`. Keep the measured data. Earlier reports and demonstrations are available at [the pre-revision commit](https://github.com/icarus-3/7104_Extensions/tree/041d9eaa752a072570c7a76b33ee6e006f97da57).
+
+## 5. Troubleshooting
+
+* On an EGL error, check the host packages above and ensure that the distribution is Ubuntu 24.04 x86-64. The software path requests llvmpipe and checks the actual OpenGL renderer before launching the pool.
+* A checksum error usually means an incomplete extraction or an edited file. Extract again to a new directory. Keep line endings intact. Files under `runs/` are never inputs.
+* On first-run network errors with a source checkout, download the offline release. A partially populated `offline/wheels` directory fails closed.
+* If WSL runs out of memory use `bash reproduce.sh --workers 2`. If Windows reports that a distribution is missing, run `wsl -l -v` and use the command in that Ubuntu shell.
+* Check-only mode skips the full simulations. Rebuild-only mode uses saved episode records. Neither mode validates the policies by itself.
+
+## 6. Optional DSPS training
+
+The included GPU code trains a new model from the two supplied slalom initializers. It is separate from the graded CPU workflow. The small smoke run uses one PPO update on 16 environments, then one four-episode student update from the packaged final teacher and development evaluation. The larger command uses 8,192 environments, 900 iterations, five student rounds and three refinement rounds. It can require substantial VRAM and time. It writes to a fresh directory in `runs/`. Hardware, randomness and the corrected validation split can change learned weights.
+
+The tested GPU runtime used Python 3.11, PyTorch 2.9.0+cu128, NumPy 2.4.6, MuJoCo and MuJoCo Warp 3.17.0 and Warp 1.18.0. Use a separate CUDA environment with compatible NVIDIA drivers. Run these from the repository root.
 
 ```bash
-python3 -m venv .venv
+python3.11 -m venv .venv
 source .venv/bin/activate
-pip install --upgrade pip
-
-# Core runtime dependencies (CPU or GPU)
-pip install "mujoco==3.17.0" numpy scipy pyyaml pytest matplotlib pillow typst
-
-# Install PyTorch (choose ONE):
-# Option A — NVIDIA GPU (CUDA 12.4, works on Native Linux & WSL2 with NVIDIA driver):
-pip install torch --index-url https://download.pytorch.org/whl/cu124
-# Option B — CPU-only (fast enough for all evaluations & Receive-and-Shoot <30s):
-# pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install torch==2.9.0 --index-url https://download.pytorch.org/whl/cu128
+python -m pip install numpy==2.4.6 mujoco==3.17.0 mujoco-warp==3.17.0 warp-lang==1.18.0 scipy PyOpenGL pyyaml
+SOFTWARE_GL=1 bash scripts/train_dsps.sh smoke
 ```
 
-### 2.4 Optional GPU-Parallel RL Training Dependencies (`mujoco-warp`)
-
-Only required if re-running Stage 1 GPU-parallel RL training (not required to verify frozen checkpoints):
-
-```bash
-pip install warp-lang mujoco-warp
-```
-
-Verify CUDA visibility (on both Native Linux and WSL2):
-
-```bash
-python -c "import torch, mujoco; print('torch:', torch.__version__, 'cuda:', torch.cuda.is_available(), 'mujoco:', mujoco.__version__)"
-```
-
----
-
-## 3. Reproducing Extension 1: DSPS (Long Yongtu, `MC64648`)
-
-Frozen checkpoints included:
-- **Deployable Vision+IMU Student (`4.17M` params, `32 MB`):**
-  `experiments/dsps_gpu_rl_amp_slalom_shoot/checkpoints/dsps_vision_student_final.pt`
-- **Privileged Stage 1 RL+AMP Teacher (`15 MB`):**
-  `experiments/dsps_gpu_rl_amp_slalom_shoot/checkpoints/dsps_rl_amp_teacher_final.pt`
-
-### 3.1 Verify Frozen DSPS Vision Student (Full Multi-Suite Acceptance)
-
-**On Native Linux with NVIDIA Hardware EGL** *(matches paper headline `98.1%` on 320-case holdout, `86.7%` on unseen 360°)*:
-
-```bash
-MUJOCO_GL=egl python experiments/dsps_gpu_rl_amp_slalom_shoot/src/accept_shoot_stage2.py \
-  --ckpt experiments/dsps_gpu_rl_amp_slalom_shoot/checkpoints/dsps_vision_student_final.pt \
-  --out /tmp/dsps_acceptance_egl.json \
-  --workers 16
-```
-
-**On Windows WSL2 (or Headless CPU Linux via Mesa `llvmpipe`)**:
-
-```bash
-MUJOCO_GL=egl LIBGL_ALWAYS_SOFTWARE=1 MESA_GL_VERSION_OVERRIDE=4.5 \
-python experiments/dsps_gpu_rl_amp_slalom_shoot/src/accept_shoot_stage2.py \
-  --ckpt experiments/dsps_gpu_rl_amp_slalom_shoot/checkpoints/dsps_vision_student_final.pt \
-  --out /tmp/dsps_acceptance_llvmpipe.json \
-  --workers 8 --software-gl
-```
-
-> **Cross-Renderer Note:** Because the vision student was distilled on hardware NVIDIA EGL `32×32` frames, Mesa `llvmpipe` introduces minor software shading/anti-aliasing differences (archived cross-renderer transfer results are in `experiments/dsps_gpu_rl_amp_slalom_shoot/results/acceptance_llvmpipe_linux.json` and `acceptance_llvmpipe_wsl.json`).
-
-### 3.2 Verify Frozen Privileged Teacher (CPU MuJoCo 3.17.0, No OpenGL Required)
-
-```bash
-python experiments/dsps_gpu_rl_amp_slalom_shoot/src/eval_shoot_official.py \
-  experiments/dsps_gpu_rl_amp_slalom_shoot/checkpoints/dsps_rl_amp_teacher_final.pt \
-  --workers 12 --gen-n 128 --gen-seed 9001 --full
-```
-
-Expected: `103/103` (`100.0%`) official suite, `124/128` (`96.9%`) unseen 360° generalized suite (`128/128` goals + 2.5 s upright holds).
-
-### 3.3 Interactive Real-Time 3D MuJoCo GUI Viewer (Linux Desktop & WSLg)
-
-**Native Linux (X11/Wayland) or Windows 11 WSL2 (WSLg):**
-
-```bash
-# Random 360° start + mid-course physical push
-MUJOCO_GL=glfw python experiments/dsps_gpu_rl_amp_slalom_shoot/src/play_dsps_gui.py \
-  --mode gen --seed 9001 --idx 0 --speed 1.0
-
-# Official nominal slalom start -> cut-in -> goal shot -> 2.5 s stand hold
-MUJOCO_GL=glfw python experiments/dsps_gpu_rl_amp_slalom_shoot/src/play_dsps_gui.py \
-  --mode official --speed 1.0
-```
-
-> **WSL2 GUI Tip:** If WSLg prints a GLX/DRI warning, prefix with `LIBGL_ALWAYS_SOFTWARE=1 MUJOCO_GL=glfw`. Use `--no-follow` to freely orbit the camera manually.
-
-### 3.4 Optional Re-Training (Stage 1 GPU RL+AMP → Stage 2 Vision DAgger)
-
-```bash
-# Stage 1: Train 5-stage DSPS Teacher on GPU (8,192 parallel envs, ~20 min on 1 GPU)
-python experiments/dsps_gpu_rl_amp_slalom_shoot/src/train_shoot_teacher.py
-
-# Stage 2: Interactive Vision DAgger distillation (1,600 EGL episodes, ~6 min)
-MUJOCO_GL=egl python experiments/dsps_gpu_rl_amp_slalom_shoot/src/train_vision_shoot.py
-```
-
----
-
-## 4. Reproducing Extension 2: Receive & Shoot (Zhu Ruijie, `MC65809`)
-
-Frozen checkpoint included:
-- **Single-Network Native 25° Camera Student (`RouteStudent`, `401,238` params, `1.61 MB`):**
-  `experiments/receive_shoot_onboard_dagger_gpu_rl/checkpoints/zone_shoot_student_final.pt`
-  (SHA-256: `8e01735f0286e6602e6ddfdb4c2c9750d31818d48406c982516b9ed0e3294af1`)
-
-### 4.1 Verify Frozen `RouteStudent` on Unmodified Upstream MuJoCo (Linux & WSL2 CPU)
-
-Requires **no GPU** and **no OpenGL** (`< 30 s` for all 60 disjoint seeds on CPU):
-
-```bash
-# Formal 40-seed benchmark (20 Original: 1890000-1890019 + 20 Held-Out: 1891000-1891019)
-python experiments/receive_shoot_onboard_dagger_gpu_rl/src/evaluate_zone_shoot_student.py \
-  --upstream ../master_project_q1_robot_soccer \
-  --ckpt experiments/receive_shoot_onboard_dagger_gpu_rl/checkpoints/zone_shoot_student_final.pt \
-  --split formal40 \
-  --out /tmp/zone_shoot_formal40.json
-
-# Full 60-seed benchmark (Original 20 + Held-Out 20 + Dev 20)
-python experiments/receive_shoot_onboard_dagger_gpu_rl/src/evaluate_zone_shoot_student.py \
-  --upstream ../master_project_q1_robot_soccer \
-  --ckpt experiments/receive_shoot_onboard_dagger_gpu_rl/checkpoints/zone_shoot_student_final.pt \
-  --split all60 \
-  --out /tmp/zone_shoot_all60.json
-```
-
-Expected outcomes:
-- **Legal Goals:** `40/40 (100.0%)` Formal 40, `60/60 (100.0%)` across all 60 seeds
-- **Falls:** `0/40` (`0/60` across all 60 seeds)
-- **Strict Standard Frontal In-Zone Goals:** `20/40 (50.0%)` Formal 40
-- **Zero Ground Truth at Inference:** strictly consumes the unmodified `BoundedSoccerPlayer` native `25°` onboard camera `50×79` sensor buffer (`16×79 = 1,264D` newest window)
-
-### 4.2 Run Track A Modular Waypoint Automated Test Suite (`124` Unit Tests)
-
-```bash
-PYTHONPATH=experiments/receive_shoot_waypoint_modular/src \
-pytest -q experiments/receive_shoot_waypoint_modular/src/tests
-```
-
-Expected: `124 passed` (verifies `q1_soccer.xml` & `Q1.yaml` asset immutability, waypoint gates, `ReceivePolicy`, `ShotAlignment`, `LandingGate`, and rolling-ball kick envelopes).
-
----
-
-## 5. Rebuilding Figures & Technical Reports (Linux & WSL2)
-
-Both 5-page technical reports and all 6 publication-grade figures can be regenerated deterministically with one command:
-
-```bash
-PYTHON_BIN=.venv/bin/python bash reports/src/compile_reports.sh
-```
-
-Outputs:
-- `reports/DSPS_Technical_Report_Long_Yongtu_MC64648.pdf`
-- `reports/Receive_and_Shoot_Technical_Report_Zhu_Ruijie_MC65809.pdf`
-- High-resolution figures synced to `reports/src/figs/` and `docs/assets/`
-
----
-
-## 6. Troubleshooting (Linux & WSL2)
-
-| Symptom | Cause | Fix |
-| :--- | :--- | :--- |
-| `FileNotFoundError: ...pelvis.STL` | Upstream Q1 meshes not linked | Run `bash scripts/setup_upstream_assets.sh /path/to/master_project_q1_robot_soccer` |
-| `GladLoadGL failed` or `EGL` error on WSL2 | Missing software EGL env vars | Prefix DSPS commands with `MUJOCO_GL=egl LIBGL_ALWAYS_SOFTWARE=1` |
-| OOM kill during `--workers 16` in WSL2 | Default WSL2 memory cap (`50%` host RAM) | Increase `memory=24GB` in `C:\Users\<User>\.wslconfig` or use `--workers 6` |
-| Slow CPU evaluation (`> 5 ms/tick`) | PyTorch OpenMP thread oversubscription | Prefix with `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1` |
-| `mujoco.viewer` blank window on WSL2 | Hardware OpenGL mismatch in WSLg | Run with `LIBGL_ALWAYS_SOFTWARE=1 MUJOCO_GL=glfw` |
+For a separate full training experiment on a suitable GPU with native EGL use `bash scripts/train_dsps.sh full`. For software rendering specify `SOFTWARE_GL=1`. The original RouteStudent BC / DAgger / V2 GPU training harness was unavailable. Only the trained RouteStudent, training records and the standalone evaluation are supplied for that stage.

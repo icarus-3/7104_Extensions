@@ -27,8 +27,8 @@ from referee_v2 import GATES, END, TOL, crossing, touches, gate_result
 from amp_bank import DEFAULT_DOF_POS
 from teacher_model import TeacherActorCritic
 from eval_official import make_generalized_cases, _rot2d_inv_np, _yaw_from_quat_np
-from slalom_env import GATES_XY, GATE_SIGNS, END_XY, BALL_RADIUS, ACTION_SCALE, HISTORY_LEN, DT_CTRL
-from slalom_shoot_env import GOAL_X, GOAL_HALF_WIDTH, GOAL_CENTER_XY, GOAL_TARGET_XY, GOAL_MAX_Z, POST_GOAL_HOLD_TICKS
+from course_constants import GATES_XY, GATE_SIGNS, END_XY, BALL_RADIUS, ACTION_SCALE, HISTORY_LEN, DT_CTRL
+from course_constants import GOAL_X, GOAL_HALF_WIDTH, GOAL_CENTER_XY, GOAL_TARGET_XY, GOAL_MAX_Z, POST_GOAL_HOLD_TICKS
 
 C_DEFAULT = (2.0 * DEFAULT_DOF_POS).astype(np.float64)
 CUTIN_XY = np.array([4.95, 0.55], dtype=np.float64)
@@ -213,7 +213,7 @@ def score_slalom_shoot_trace(trace, hold_s: float = 2.50) -> dict:
         gi = min(len(bvel) - 1, int(np.searchsorted(t_phys, g_t)))
         shot_speed = float(np.linalg.norm(bvel[max(0, gi - 5):gi + 1], axis=1).max())
 
-    # 3. Check zero fall, zero pole hit, AND full >= 2.50s post-goal upright stand hold!
+    # 3. Check zero fall, zero pole hit, and 2.50 s hold with 0.05 s tolerance.
     stop_t = t[-1] if not goal_in_mouth else min(t[-1], g_t + hold_s)
     cutoff = int(np.searchsorted(t_phys, stop_t + TOL, side="right"))
     pp = p[:cutoff]
@@ -223,7 +223,7 @@ def score_slalom_shoot_trace(trace, hold_s: float = 2.50) -> dict:
     held_duration = 0.0 if not goal_in_mouth else max(0.0, float(t[-1] - g_t))
     stand_ok = bool(goal_in_mouth and no_fall and held_duration >= hold_s - 0.05)
 
-    # Check end robot speed & robot stayed outside net (x < 6.85)
+    # Check final robot x (x < 6.85)
     end_r_x = float(robot[min(len(robot) - 1, cutoff), 0])
     robot_outside_net = end_r_x < 6.85
 
@@ -325,7 +325,7 @@ def _eval_off(cond):
     return run_shoot_episode(_W_RUNNER, _W_CTRL, official_cond=cond)
 
 
-def evaluate_shoot_teacher(ckpt_path: str | Path, workers: int = 18, gen_n: int = 48, gen_seed: int = 2026, full: bool = False):
+def evaluate_shoot_teacher(ckpt_path: str | Path, workers: int = 18, gen_n: int = 48, gen_seed: int = 2026, full: bool = False, episodes=None, development=False):
     global _W_RUNNER, _W_CTRL
     t0 = time.perf_counter()
     ck = torch.load(ckpt_path, map_location="cpu", weights_only=False)
@@ -354,10 +354,20 @@ def evaluate_shoot_teacher(ckpt_path: str | Path, workers: int = 18, gen_n: int 
         )
 
     out = {}
+    pool_cases = reg["development_all"] if development else reg["holdout_96"]
+    suites = [
+        ("gen_shoot", _eval_gen, make_generalized_cases(gen_n, seed=gen_seed)),
+        ("development" if development else "official_shoot", _eval_off,
+         [None, *reg["late"], *(pool_cases if full else pool_cases[::4])]),
+    ]
     with mp.get_context("fork").Pool(workers) as pool:
-        out["gen_shoot"] = summarize(pool.map(_eval_gen, make_generalized_cases(gen_n, seed=gen_seed)))
-        off_conds = [None, *reg["late"], *(reg["holdout_96"] if full else reg["holdout_96"][::4])]
-        out["official_shoot"] = summarize(pool.map(_eval_off, off_conds))
+        for suite, func, conditions in suites:
+            rows = pool.map(func, conditions)
+            out[suite] = summarize(rows)
+            if episodes:
+                for i, (case, row) in enumerate(zip(conditions, rows)):
+                    print(json.dumps(dict(suite=suite, index=i, condition=case, result=row),
+                                     default=lambda x: x.item()), file=episodes)
     out["elapsed_s"] = round(time.perf_counter() - t0, 2)
     return out
 
@@ -369,5 +379,13 @@ if __name__ == "__main__":
     ap.add_argument("--gen-n", type=int, default=48)
     ap.add_argument("--gen-seed", type=int, default=2026)
     ap.add_argument("--full", action="store_true")
+    ap.add_argument("--episodes", type=argparse.FileType("w"))
+    ap.add_argument("--output", type=Path)
+    ap.add_argument("--development", action="store_true", help="Use development cases for training diagnostics")
     args = ap.parse_args()
-    print(json.dumps(evaluate_shoot_teacher(args.ckpt, args.workers, args.gen_n, args.gen_seed, args.full), indent=2), flush=True)
+    result = evaluate_shoot_teacher(args.ckpt, args.workers, args.gen_n, args.gen_seed,
+                                    args.full, args.episodes, args.development)
+    data = json.dumps(result, indent=2)
+    if args.output:
+        args.output.write_text(data + "\n")
+    print(data, flush=True)

@@ -8,8 +8,8 @@ zero privileged ground truth at inference) on the paired target-zone shooting be
   - held     : seeds 1891000..1891019 (20 formal held-out episodes)
   - dev      : seeds 1892000..1892019 (20 development selection episodes)
 
-Works directly with an unmodified clone of MohismLab/master_project_q1_robot_soccer
-(no modified XML or YAML required).
+Uses the bundled course runtime by default. The fixed delay reproduces the public
+standalone reset protocol. This is distinct from the historical training harness.
 """
 from __future__ import annotations
 
@@ -27,6 +27,9 @@ import torch
 import torch.nn as nn
 
 from route_student import load_route_student
+MODULAR = Path(__file__).resolve().parents[2] / "receive_shoot_waypoint_modular/src"
+sys.path.insert(0, str(MODULAR))
+from q1_task.rules import Referee
 
 ZONE_CENTER = (5.5, 0.0)
 ZONE_HALF = (0.35, 0.35)
@@ -70,7 +73,7 @@ class _SuppliedAction(nn.Module):
 
 
 def build_player(upstream_root: Path):
-    for rel in ("shared/supermimic", "shared/q1-mujoco", "3rdparty/SuperMimic/src"):
+    for rel in ("vendor", "shared/supermimic", "shared/q1-mujoco", "3rdparty/SuperMimic/src"):
         p = str(upstream_root / rel)
         if p not in sys.path:
             sys.path.insert(0, p)
@@ -108,6 +111,8 @@ def evaluate_seeds(player, student, seeds: Iterable[int], max_seconds: float = 1
     episodes = []
     for seed in seeds:
         player.rng = np.random.default_rng(seed)
+        # Public standalone protocol: keep the delay sampled at construction with
+        # seed 1890000 and draw visibility/noise from a new per-seed stream.
         mujoco.mj_resetData(player.model, player.data)
         lay = sample_zone_layout(seed)
         yaw = lay["yaw"]
@@ -126,7 +131,10 @@ def evaluate_seeds(player, student, seeds: Iterable[int], max_seconds: float = 1
         player.physics_steps = player.control_steps = player.total_steps = player.goal_hold_steps = 0
         mujoco.mj_forward(player.model, player.data)
 
+        referee = Referee(player.model, player.data)
+        referee.reset(player.data.qpos[player.ball_addr:player.ball_addr + 3])
         first_touch = None
+        best_control_s = 0.0
         touching = False
         controlled_s = 0.0
         first_entry = None
@@ -141,9 +149,9 @@ def evaluate_seeds(player, student, seeds: Iterable[int], max_seconds: float = 1
         history = np.repeat(obs[None], 50, axis=0)
 
         def on_physics():
-            nonlocal first_touch, touching, controlled_s, prev_bvel, seg, goal_time
+            nonlocal first_touch, touching, controlled_s, best_control_s, prev_bvel, seg, goal_time
             ball = player.data.qpos[player.ball_addr:player.ball_addr + 3]
-            if goal_time is None and ball[0] >= 7.10 and abs(ball[1]) <= 1.20 and ball[2] <= 0.90:
+            if goal_time is None and referee.update(player.data, ball) == "goal":
                 goal_time = float(player.data.time)
             t_now = False
             imp = 0.0
@@ -193,6 +201,9 @@ def evaluate_seeds(player, student, seeds: Iterable[int], max_seconds: float = 1
             bspd = float(np.linalg.norm(player.data.qvel[player.ball_vel_addr:player.ball_vel_addr + 2]))
             if first_touch is not None and bdist < 0.80 and bspd < 1.50 and upr:
                 controlled_s += float(player.model.opt.timestep)
+                best_control_s = max(best_control_s, controlled_s)
+            else:
+                controlled_s = 0.0
             prev_bvel = player.data.qvel[player.ball_vel_addr:player.ball_vel_addr + 2].copy()
 
         max_steps = int(math.ceil((max_seconds + POST_GOAL_HOLD_S + 0.5) / DT))
@@ -206,7 +217,7 @@ def evaluate_seeds(player, student, seeds: Iterable[int], max_seconds: float = 1
             if (
                 first_entry is None
                 and first_touch is not None
-                and controlled_s >= MIN_CONTROL_SECONDS
+                and best_control_s >= MIN_CONTROL_SECONDS
                 and (ball2[0] - START_BALL_X) >= MIN_ZONE_PROGRESS_M
                 and bdist <= 0.85
                 and in_zone(ball2)
@@ -214,6 +225,8 @@ def evaluate_seeds(player, student, seeds: Iterable[int], max_seconds: float = 1
                 first_entry = float(player.data.time)
             if player.data.qpos[player.root_addr + 2] < player.cfg["rewards"]["terminate_height"]:
                 fell = True
+                break
+            if referee.event and referee.event != "goal":
                 break
             if goal_time is not None and float(player.data.time) >= goal_time + POST_GOAL_HOLD_S:
                 stand_ok = True
@@ -242,6 +255,12 @@ def evaluate_seeds(player, student, seeds: Iterable[int], max_seconds: float = 1
         x5 = [r for r in releases if r["start_xy"][0] >= 5.0]
         episodes.append({
             "seed": int(seed),
+            "layout": lay,
+            "delay_frames": int(player.ball_delay),
+            "first_event": referee.event,
+            "max_continuous_control_s": round(best_control_s, 3),
+            "first_zone_heading_deg": round(math.degrees(post_zone_kicks[0]["heading_err_rad"]), 2) if post_zone_kicks else None,
+            "last_kick": last_kick,
             "controlled_entry": first_entry is not None,
             "entry_time_s": round(first_entry, 3) if first_entry is not None else None,
             "in_zone_kick": len(post_zone_kicks) > 0,
@@ -278,11 +297,11 @@ def main() -> None:
     repo_root = Path(__file__).resolve().parents[3]
     default_ckpt = repo_root / "experiments/receive_shoot_onboard_dagger_gpu_rl/checkpoints/zone_shoot_student_final.pt"
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--upstream", type=Path, required=True, help="Path to cloned MohismLab/master_project_q1_robot_soccer")
-    ap.add_argument("--checkpoint", type=Path, default=default_ckpt)
+    ap.add_argument("--upstream", type=Path, default=MODULAR, help="Optional course checkout")
+    ap.add_argument("--checkpoint", "--ckpt", type=Path, default=default_ckpt)
     ap.add_argument("--split", choices=("original", "held", "dev", "formal40", "all60"), default="formal40")
     ap.add_argument("--threads", type=int, default=1)
-    ap.add_argument("--output", type=Path, default=None)
+    ap.add_argument("--output", "--out", type=Path, default=None)
     args = ap.parse_args()
 
     torch.set_num_threads(args.threads)
@@ -292,7 +311,9 @@ def main() -> None:
     chosen = ["original", "held"] if args.split == "formal40" else (
         ["original", "held", "dev"] if args.split == "all60" else [args.split]
     )
-    report = {"checkpoint_meta": meta, "splits": {}}
+    meta["checkpoint"] = args.checkpoint.name
+    report = {"checkpoint_meta": meta, "protocol": "standalone-fixed-delay-v1",
+              "referee": Referee.profile, "splits": {}}
     for name in chosen:
         res = evaluate_seeds(player, student, SPLITS[name])
         report["splits"][name] = res

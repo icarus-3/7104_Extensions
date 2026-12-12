@@ -1,7 +1,7 @@
 {
-  "source_xml": "/home/dministrator/experiments/q1-dsp-neon-20261209/upstream/shared/q1-mujoco/resources/q1_description/q1_soccer.xml",
+  "source_xml": "experiments/receive_shoot_waypoint_modular/src/vendor/expert/resources/q1_description/q1_soccer.xml",
   "source_xml_sha256": "11b737bba76907dc40cf7da2802200775cb102b6c3031c9033563b1830efc09e",
-  "scene_sha256": "c248504a14e8285566bca21ffd6f06168be6dc3c67d958972bca5c183a091d04",
+  "scene_sha256": "00816131a03b57cdb42db03f3c49446a7f4e046d2f3fe0b178d2b6107f97ef90",
   "official_actor_sha256": "52cd393106384c28137707efda25739e69f39a64c17e29f341e4808e5bc1847d",
   "dt": 0.02,
   "physics_dt": 0.002,
@@ -70,5 +70,6 @@
   "reference_steps": 675,
   "reference_duration_s": 13.5,
   "post_reference": "hold final reference pose with zero target velocity",
-  "stage_transition": "both robot and ball past current pole x + 0.40 m"
+  "stage_transition": "both robot and ball past current pole x + 0.40 m",
+  "archived_scene_sha256": "c248504a14e8285566bca21ffd6f06168be6dc3c67d958972bca5c183a091d04"
 }

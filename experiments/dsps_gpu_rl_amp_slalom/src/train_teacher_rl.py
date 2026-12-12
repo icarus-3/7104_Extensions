@@ -335,8 +335,8 @@ def main():
             if it % args.eval_interval == 0 or it == args.max_iters - 1:
                 print(f"  >>> Running official CPU MuJoCo 3.17.0 eval on {ck_path.name} ...", flush=True)
                 res = subprocess.run(
-                    ["bash", "src/run.sh", "experiments/dsps_gpu_rl_amp_slalom/src/eval_official.py", str(ck_path), "--workers", "18", "--gen-n", "48"],
-                    cwd=str(REPO), capture_output=True, text=True,
+                    [sys.executable, str(Path(__file__).with_name("eval_official.py")), str(ck_path.resolve()), "--workers", "18", "--gen-n", "48"],
+                    cwd=str(REPO), capture_output=True, text=True, check=True,
                 )
                 if res.returncode == 0:
                     txt = res.stdout

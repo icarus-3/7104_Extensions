@@ -14,7 +14,6 @@ import yaml
 
 from expert.control import BoundedSoccerPlayer
 from expert.runtime import ROOT as EXPERT_ROOT
-from q1_soccer.models import VisionPolicy, RuntimePolicy
 from .locomotion import MovementPolicy
 from .navigation import SensedBall, wrap
 
@@ -130,6 +129,7 @@ class RecoveryStudentPlayer(BoundedSoccerPlayer):
         if saved.get('format') != 'primebot_supermimic_soccer_v1':
             raise ValueError('An official student checkpoint is required')
         cfg = yaml.safe_load((EXPERT_ROOT/'configs/Q1.yaml').read_text())
+        from q1_soccer.models import VisionPolicy, RuntimePolicy
         actor = VisionPolicy(cfg)
         actor.load_state_dict(saved['actor'], strict=True)
         controller = ApproachRecovery(RuntimePolicy(actor))

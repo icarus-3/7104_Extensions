@@ -7,6 +7,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+import numpy as np
 import torch
 import torch.nn as nn
 
@@ -58,12 +59,13 @@ def warm_start_from_slalom_gold(model: TeacherActorCritic, disc: AMPDiscriminato
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--warm-start", type=str, default=str(REPO / "experiments/dsps_gpu_rl_amp_slalom/teacher_run1d/teacher_stage1_gold_v2.pt"))
+    ap.add_argument("--warm-start", type=str, default=str(REPO / "experiments/dsps_gpu_rl_amp_slalom/checkpoints/teacher_stage1_gold_v2.pt"))
     ap.add_argument("--resume", type=str, default="")
     ap.add_argument("--out-dir", type=str, default=str(REPO / "experiments/dsps_gpu_rl_amp_slalom_shoot/teacher_run1"))
     ap.add_argument("--num-envs", type=int, default=8192)
     ap.add_argument("--horizon", type=int, default=24)
     ap.add_argument("--max-iters", type=int, default=900)
+    ap.add_argument("--eval-workers", type=int, default=16)
     ap.add_argument("--eval-interval", type=int, default=200)
     ap.add_argument("--save-interval", type=int, default=200)
     ap.add_argument("--seed", type=int, default=77)
@@ -71,6 +73,8 @@ def main():
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    torch.manual_seed(args.seed)
+    np.random.seed(args.seed)
     device = torch.device("cuda:0")
     torch.backends.cuda.matmul.allow_tf32 = True
     torch.backends.cudnn.allow_tf32 = True
@@ -263,25 +267,25 @@ def main():
                 torch.save(ck, out_dir / "best.pt")
 
             if it % args.eval_interval == 0 or it == args.max_iters - 1:
-                print(f"  >>> Official CPU MuJoCo 3.17.0 eval on {ck_p.name} ...", flush=True)
+                print(f"  >>> Development CPU MuJoCo 3.17.0 eval on {ck_p.name} ...", flush=True)
                 res = subprocess.run(
-                    ["bash", "src/run.sh", "experiments/dsps_gpu_rl_amp_slalom_shoot/src/eval_shoot_official.py", str(ck_p), "--workers", "18", "--gen-n", "48"],
+                    [sys.executable, str(Path(__file__).with_name("eval_shoot_official.py")), str(ck_p.resolve()), "--development", "--workers", str(args.eval_workers), "--gen-n", "48"],
                     cwd=str(REPO), capture_output=True, text=True,
                 )
                 if res.returncode == 0:
                     txt = res.stdout
                     ev = json.loads(txt[txt.find("{"):])
-                    gs, os_r = ev["gen_shoot"], ev["official_shoot"]
+                    gs, os_r = ev["gen_shoot"], ev["development"]
                     print(
                         f"  <<< CPU EVAL (iter {it}, {ev['elapsed_s']}s): "
                         f"GEN_FULL={gs['full_pass']}/{gs['n']} (slalom={gs['slalom_ok']}, goal={gs['goal_scored']}, stand={gs['stand_ok']}, NoF={gs['no_fall']}, t={gs['mean_goal_s']}s, v={gs['mean_shot_mps']}m/s) | "
-                        f"OFF_FULL={os_r['full_pass']}/{os_r['n']} (p12ch={os_r['chains_p12_ok']}, goal={os_r['goal_scored']}, stand={os_r['stand_ok']}, NoF={os_r['no_fall']})",
+                        f"DEV_FULL={os_r['full_pass']}/{os_r['n']} (p12ch={os_r['chains_p12_ok']}, goal={os_r['goal_scored']}, stand={os_r['stand_ok']}, NoF={os_r['no_fall']})",
                         flush=True,
                     )
                     with (out_dir / "eval_log.jsonl").open("a") as f:
                         f.write(json.dumps(dict(iter=it, eval=ev)) + "\n")
                 else:
-                    print(f"  <<< EVAL FAILED: {res.stderr[-400:]}", flush=True)
+                    raise RuntimeError(f"CPU evaluation failed: {res.stderr[-1600:]}")
 
 
 if __name__ == "__main__":

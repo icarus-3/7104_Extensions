@@ -24,25 +24,10 @@ import mujoco_warp as mjw
 from amp_bank import Q1AMPBank, DEFAULT_DOF_POS
 
 
-# Official Q1 course constants (matching score_course.py & referee_v2.py)
-ORIGIN_XY = (-3.1899763, 2.40265009)
-GATES_XY = (
-    (-2.000, 2.418),  # Pole 1: pass LEFT  (+1)
-    ( 0.024, 2.546),  # Pole 2: pass RIGHT (-1)
-    ( 1.839, 2.517),  # Pole 3: pass LEFT  (+1)
+from course_constants import (
+    ORIGIN_XY, GATES_XY, GATE_SIGNS, END_XY, END_HALF_WIDTH, CONTROL_RADIUS, BALL_RADIUS,
+    POLE_RADIUS, PELVIS_MASS, BALL_MASS, DT_CTRL, DECIMATION, ACTION_SCALE, HISTORY_LEN,
 )
-GATE_SIGNS = (1.0, -1.0, 1.0)
-END_XY = (2.9224544, 2.48574656)
-END_HALF_WIDTH = 0.50
-CONTROL_RADIUS = 0.45
-BALL_RADIUS = 0.10
-POLE_RADIUS = 0.04
-PELVIS_MASS = 16.917288
-BALL_MASS = 0.43
-DT_CTRL = 0.02
-DECIMATION = 10
-ACTION_SCALE = 0.5
-HISTORY_LEN = 5
 
 # Exact shadow_dynamics_v2.cc / field-imu.xml actuator constants
 KP_NOMINAL = np.array([

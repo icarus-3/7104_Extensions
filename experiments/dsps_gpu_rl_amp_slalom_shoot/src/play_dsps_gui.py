@@ -23,8 +23,8 @@ sys.path[:0] = [
 from recovery_io import make_imu_runner, protocol
 from sim import Pulse, Sensors
 from amp_bank import DEFAULT_DOF_POS
-from slalom_env import BALL_RADIUS, DT_CTRL
-from slalom_shoot_env import GOAL_HALF_WIDTH, GOAL_X, POST_GOAL_HOLD_TICKS
+from course_constants import BALL_RADIUS, DT_CTRL
+from course_constants import GOAL_HALF_WIDTH, GOAL_X, POST_GOAL_HOLD_TICKS
 from eval_official import make_generalized_cases
 from eval_shoot_official import score_slalom_shoot_trace
 from vision_shoot_student import DeployableVisionShootController, VisualInertialSlalomShootNet

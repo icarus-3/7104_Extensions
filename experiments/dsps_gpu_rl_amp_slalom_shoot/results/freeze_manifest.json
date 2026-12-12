@@ -34,5 +34,6 @@
     "train_shoot_teacher.py": "b752508c06d93f6f724375fae0f35e0e31a634f04d09540af702912fb9a4f84e",
     "train_vision_shoot.py": "b91471cddd9edc20e55bf64916c3bfbcaf4a67b4b7695158937ca4757e3f2db7",
     "vision_shoot_student.py": "a16c2fcf0d6ded3f391333aeaa750be7696c24569745b77a376e0abc771c6e1e"
-  }
+  },
+  "scope": "Historical training workspace. For the distributed implementation and input hashes see /SHA256SUMS.txt."
 }

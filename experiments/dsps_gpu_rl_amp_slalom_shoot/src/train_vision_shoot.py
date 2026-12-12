@@ -30,8 +30,8 @@ from sim import Sensors, Pulse
 from amp_bank import DEFAULT_DOF_POS
 from teacher_model import TeacherActorCritic
 from eval_official import make_generalized_cases, _yaw_from_quat_np
-from slalom_env import GATES_XY, BALL_RADIUS, ACTION_SCALE, DT_CTRL
-from slalom_shoot_env import GOAL_X, GOAL_HALF_WIDTH, POST_GOAL_HOLD_TICKS
+from course_constants import GATES_XY, BALL_RADIUS, ACTION_SCALE, DT_CTRL
+from course_constants import GOAL_X, GOAL_HALF_WIDTH, POST_GOAL_HOLD_TICKS
 from eval_shoot_official import ShootTeacherCPUController, score_slalom_shoot_trace, run_shoot_episode
 from vision_student import body_history_to_proprio, C_DEFAULT
 from vision_shoot_student import VisualInertialSlalomShootNet, DeployableVisionShootController
@@ -221,8 +221,8 @@ def eval_student_shoot(sd_cpu: dict, workers: int = 16, gen_n: int = 48, gen_see
     out = {}
     with mp.get_context("fork").Pool(workers, initializer=_worker_init, initargs=(sd_cpu, sw_gl)) as pool:
         out["gen_shoot"] = summarize(pool.map(_eval_s_gen, make_generalized_cases(gen_n, seed=gen_seed)))
-        off_conds = [None, *reg["late"], *(reg["holdout_96"] if full else reg["holdout_96"][::4])]
-        out["official_shoot"] = summarize(pool.map(_eval_s_off, off_conds))
+        off_conds = [None, *reg["late"], *(reg["development_all"] if full else reg["development_all"][::4])]
+        out["development"] = summarize(pool.map(_eval_s_off, off_conds))
     out["elapsed_s"] = round(time.perf_counter() - t0, 2)
     return out
 
@@ -312,8 +312,10 @@ def train_epoch(model, ema, opt, episodes, batch_size, device):
 def main():
     global _W_RUNNER, _W_TEACHER, _W_OFFSET, _W_REG
     ap = argparse.ArgumentParser()
-    ap.add_argument("--teacher-ckpt", type=str, required=True)
-    ap.add_argument("--warm-start", type=str, default=str(REPO / "experiments/dsps_gpu_rl_amp_slalom/vision_student_run2/student_vision_gold.pt"))
+    ap.add_argument("--teacher-ckpt", type=str, default=str(REPO / "experiments/dsps_gpu_rl_amp_slalom_shoot/checkpoints/dsps_rl_amp_teacher_final.pt"))
+    ap.add_argument("--polish", action="store_true", help="Use with --warm-start PATH to a shoot student")
+    ap.add_argument("--software-gl", action="store_true")
+    ap.add_argument("--warm-start", type=str, default=str(REPO / "experiments/dsps_gpu_rl_amp_slalom/checkpoints/student_vision_gold.pt"))
     ap.add_argument("--out-dir", type=str, default=str(REPO / "experiments/dsps_gpu_rl_amp_slalom_shoot/vision_student_run1"))
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--rounds", type=int, default=5)
@@ -346,7 +348,7 @@ def main():
     opt = torch.optim.AdamW(student.parameters(), lr=3.5e-4, weight_decay=1e-4)
 
     dataset = []
-    is_polish = "vision_student_run1" in args.warm_start
+    is_polish = args.polish
     betas = [0.25, 0.0, 0.0, 0.0] if is_polish else [1.0, 0.20, 0.05, 0.0, 0.0]
     round_lrs = [1.2e-4, 8.0e-5, 5.0e-5, 3.5e-5] if is_polish else [3.5e-4, 2.4e-4, 1.6e-4, 1.0e-4, 6.5e-5]
     best_score = -1.0
@@ -364,7 +366,7 @@ def main():
             jobs.append(dict(seed=args.seed * 10000 + r * 1000 + i, mode=mode, beta=beta, steps=1100))
 
         print(f"\n=== Shoot DAgger R{r}/{args.rounds-1}: collecting {n_eps} EGL eps (beta={beta:.2f}) ===", flush=True)
-        with ctx.Pool(args.workers, initializer=_worker_init, initargs=(sd_cpu, False)) as pool:
+        with ctx.Pool(args.workers, initializer=_worker_init, initargs=(sd_cpu, args.software_gl)) as pool:
             eps = pool.map(_collect_shoot_episode, jobs)
         dt = time.perf_counter() - t0
         fp = np.mean([e["full_pass"] for e in eps])
@@ -395,12 +397,12 @@ def main():
         torch.save(ck, out_dir / f"student_shoot_r{r}.pt")
         torch.save(ck, out_dir / "latest.pt")
 
-        ev = eval_student_shoot(ema_cpu, workers=args.workers, gen_n=48, full=(r == args.rounds - 1))
-        g, o = ev["gen_shoot"], ev["official_shoot"]
+        ev = eval_student_shoot(ema_cpu, workers=args.workers, gen_n=48, full=(r == args.rounds - 1), sw_gl=args.software_gl)
+        g, o = ev["gen_shoot"], ev["development"]
         print(
             f"  <<< VISION SHOOT EVAL R{r} ({ev['elapsed_s']}s): "
             f"GEN_FULL={g['full_pass']}/{g['n']} (slalom={g['slalom_ok']}, goal={g['goal_scored']}, stand={g['stand_ok']}, NoF={g['no_fall']}, t={g['mean_goal_s']}s, v={g['mean_shot_mps']}m/s) | "
-            f"OFF_FULL={o['full_pass']}/{o['n']} (p12ch={o['chains_p12_ok']}, goal={o['goal_scored']}, stand={o['stand_ok']}, NoF={o['no_fall']})",
+            f"DEV_FULL={o['full_pass']}/{o['n']} (p12ch={o['chains_p12_ok']}, goal={o['goal_scored']}, stand={o['stand_ok']}, NoF={o['no_fall']})",
             flush=True,
         )
         sc = g["full_pass"] / max(1, g["n"]) + o["full_pass"] / max(1, o["n"])

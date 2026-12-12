@@ -2,6 +2,8 @@
 import copy
 import contextlib
 import io
+import os
+from pathlib import Path
 import unittest
 
 import numpy as np
@@ -15,6 +17,18 @@ from q1_demo.config import CHECKPOINT
 from expert.control import BoundedSoccerPlayer
 from q1_train.rewards import directional_reward
 from q1_demo.startup import StartupBlend
+
+
+class RecordedActions(torch.nn.Module):
+    """Deterministic parity fixture. No baseline weights are distributed."""
+    def __init__(self, seed):
+        super().__init__()
+        self.actions = torch.from_numpy(np.load(Path(__file__).parent / f"fixtures/{seed}.npy",
+                                                allow_pickle=False))
+        self.index = 0
+
+    def forward(self, obs, history):
+        return self.actions[self.index:self.index+1]
 
 
 class PPOTests(unittest.TestCase):
@@ -85,8 +99,9 @@ class PPOTests(unittest.TestCase):
     def compare_episode(self, seed, scenario, expected):
         torch.set_num_threads(1)
         torch.manual_seed(seed)
+        fixture = None if CHECKPOINT.is_file() else RecordedActions(seed)
         with contextlib.redirect_stdout(io.StringIO()):
-            original=BoundedSoccerPlayer(str(CHECKPOINT),seed=seed,
+            original=BoundedSoccerPlayer(str(CHECKPOINT),seed=seed,policy=fixture,
                 reset_mode='reference' if scenario=='seeded' else 'default',training_spawns=scenario=='seeded')
         apply_scenario(original,scenario)
         env=SoccerEnv(seed,'front',seconds=30,jitter=False)
@@ -102,10 +117,14 @@ class PPOTests(unittest.TestCase):
         env.previous_distance=env.ball_distance()
         env.previous_goal=env.goal_distance()
         obs=p.prepare_observation()
+        recorded = []
         for step in range(1500):
+            if fixture is not None:
+                fixture.index = step
             hist=np.repeat(obs[None],50,axis=0) if step==0 else np.concatenate((obs[None],p.history[:-1]),0)
             with torch.no_grad():
                 action=original.policy(torch.from_numpy(obs[None]),torch.from_numpy(hist[None]))[0].numpy()
+            recorded.append(action.copy())
             for _ in range(original.decimation):
                 self.assertIsNone(original.step(auto_reset=False))
             # Original checks at next control boundary. Check it once here and
@@ -124,6 +143,10 @@ class PPOTests(unittest.TestCase):
                 self.assertEqual(meta['termination'],cause)
                 self.assertEqual(cause,expected)
                 self.assertEqual(meta['verified_success'],expected=='goal')
+                if fixture is not None:
+                    self.assertEqual(len(recorded), len(fixture.actions))
+                elif os.environ.get("RECORD_PARITY_FIXTURES") == "1":
+                    np.save(Path(__file__).parent / f"fixtures/{seed}.npy", recorded, allow_pickle=False)
                 break
         else:
             self.fail('Expected baseline seed to reach its known terminal boundary')

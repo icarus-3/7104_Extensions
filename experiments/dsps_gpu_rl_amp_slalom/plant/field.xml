@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mujoco model="q1_soccer">
-  <compiler angle="radian" meshdir="../../../../upstream/q1_description/meshes" texturedir="../../../../upstream/q1_description" />
+  <compiler angle="radian" meshdir="../../../upstream/q1_description/meshes" texturedir="../../../upstream/q1_description" />
   <asset>
     <mesh name="pelvis" content_type="model/stl" file="pelvis.STL" />
     <mesh name="left_hip_pitch_link" content_type="model/stl" file="left_hip_pitch_link.STL" />

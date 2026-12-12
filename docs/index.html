@@ -6,7 +6,7 @@
   <title>Humanoid Q1 Soccer — Showcase of Custom Extended Tasks</title>
   <meta name="description" content="Two independent custom humanoid soccer extensions on the 22-DoF Q1 robot in MuJoCo: DSPS (Long Yongtu) and Receive & Shoot (Zhu Ruijie) — EN/ZH technical reports, onboard vision demos, ablations, and Linux/WSL2 reproduction." />
   <meta property="og:title" content="Humanoid Q1 Soccer — Showcase of Custom Extended Tasks" />
-  <meta property="og:description" content="DSPS (98.1% holdout, 32×32 onboard vision) & Receive and Shoot (100% legal goals, 0/60 falls, native 25° camera) on Humanoid Q1." />
+  <meta property="og:description" content="Replay 810 MuJoCo episodes from frozen Q1 policies. Includes an offline package, episode records and bilingual reports." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://icarus-3.github.io/7104_Extensions/assets/posters/dsps_official.jpg" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -39,7 +39,6 @@
       --radius: 16px;
       --radius-sm: 10px;
     }
-
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
@@ -50,11 +49,9 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-
     /* Bilingual toggle mechanics */
     html[data-lang="en"] .t-zh { display: none !important; }
     html[data-lang="zh"] .t-en { display: none !important; }
-
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.87em;
@@ -69,7 +66,6 @@
       color: inherit;
       font-size: inherit;
     }
-
     /* Scroll Progress Bar */
     .progress-bar {
       position: fixed;
@@ -81,7 +77,6 @@
       background: linear-gradient(90deg, #2563eb, #10b981);
       transition: width 0.08s linear;
     }
-
     /* Sticky Top Nav */
     nav {
       position: sticky;
@@ -148,7 +143,6 @@
       color: var(--emerald);
       border-bottom-color: var(--emerald);
     }
-
     /* Language Pill Switcher */
     .lang-switch {
       display: inline-flex;
@@ -189,13 +183,11 @@
       white-space: nowrap;
     }
     .gh-pill:hover { background: #1e293b; transform: translateY(-1px); }
-
     /* Container */
     .container {
       max-width: 1200px;
       margin: 0 auto;
     }
-
     /* Hero */
     header.hero {
       position: relative;
@@ -267,7 +259,6 @@
       flex-wrap: wrap;
       gap: 10px;
     }
-
     /* Buttons */
     .btn {
       display: inline-flex;
@@ -304,7 +295,6 @@
       border-color: var(--border-strong);
     }
     .btn-outline:hover { background: var(--surface-alt); border-color: #94a3b8; }
-
     /* Dual Overview Cards */
     .two-col {
       display: grid;
@@ -386,7 +376,6 @@
     .pill-blue { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
     .pill-green { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
     .pill-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
-
     .author-line {
       font-size: 0.88rem;
       color: var(--muted);
@@ -394,7 +383,6 @@
       font-weight: 600;
     }
     .author-line strong { color: var(--ink); }
-
     /* Stat Grid */
     .stat-grid {
       display: grid;
@@ -423,7 +411,6 @@
     }
     .stat.blue .val { color: var(--primary); }
     .stat.green .val { color: var(--emerald); }
-
     /* Sections */
     section {
       padding: 58px 24px;
@@ -463,7 +450,6 @@
       margin: 8px 0 0;
       font-size: 0.98rem;
     }
-
     /* 5-Stage Pipeline Ribbon */
     .pipeline-ribbon {
       display: grid;
@@ -497,7 +483,6 @@
       color: var(--muted);
       line-height: 1.4;
     }
-
     /* Physics Diagnosis Cards */
     .diag-grid {
       display: grid;
@@ -523,7 +508,6 @@
       color: #78350f;
       opacity: 0.92;
     }
-
     /* Insight Cards */
     .insight-card {
       background: var(--surface);
@@ -542,7 +526,6 @@
       font-size: 0.85rem;
       color: var(--muted);
     }
-
     /* Video Grid & Controls */
     .video-toolbar {
       display: inline-flex;
@@ -630,7 +613,6 @@
       cursor: pointer;
     }
     .speed-chip:hover { background: var(--border); }
-
     /* Tables & Inline Progress Bars */
     .table-wrap {
       overflow-x: auto;
@@ -661,7 +643,6 @@
     tr:last-child td { border-bottom: none; }
     tr.highlight td { background: var(--primary-soft); font-weight: 700; }
     tr.highlight-green td { background: var(--emerald-soft); font-weight: 700; }
-
     .bar-cell {
       min-width: 132px;
     }
@@ -680,7 +661,6 @@
     }
     .bar-fill.green { background: var(--emerald); }
     .bar-fill.slate { background: #64748b; }
-
     /* Figures */
     .fig-grid {
       display: grid;
@@ -711,7 +691,6 @@
       color: var(--muted);
     }
     .fig-caption strong { color: var(--ink); }
-
     /* Reproduction OS Tabs */
     .tabs {
       display: flex;
@@ -738,7 +717,6 @@
     }
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
-
     .code-box {
       position: relative;
       background: var(--code-bg);
@@ -769,7 +747,6 @@
       transition: background 0.15s;
     }
     .copy-btn:hover { background: rgba(255, 255, 255, 0.24); }
-
     /* Interactive Lightbox Modal */
     .lightbox {
       display: none;
@@ -825,7 +802,6 @@
       text-decoration: none;
     }
     .lb-btn:hover { background: rgba(255, 255, 255, 0.28); }
-
     /* Back to Top */
     .back-top {
       position: fixed;
@@ -852,7 +828,6 @@
       pointer-events: auto;
       transform: translateY(0);
     }
-
     footer {
       padding: 36px 24px;
       text-align: center;
@@ -863,7 +838,6 @@
     }
     footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
     footer a:hover { text-decoration: underline; }
-
     @media (max-width: 900px) {
       .pipeline-ribbon { grid-template-columns: repeat(2, 1fr); }
       .nav-links { display: none; }
@@ -878,9 +852,7 @@
   </style>
 </head>
 <body>
-
 <div class="progress-bar" id="progressBar"></div>
-
 <nav>
   <div class="nav-inner">
     <a class="brand" href="#top">
@@ -888,7 +860,6 @@
       <span class="t-en">Q1 Humanoid Extensions</span>
       <span class="t-zh">启元 Q1 自定义拓展展示</span>
     </a>
-
     <div class="nav-right">
       <div class="nav-links" id="navLinks">
         <a href="#dsps">
@@ -912,12 +883,10 @@
           <span class="t-zh">复现指南</span>
         </a>
       </div>
-
       <div class="lang-switch" role="group" aria-label="Language switch">
         <button class="lang-btn active" id="btn-lang-en" onclick="setLang('en')">EN</button>
         <button class="lang-btn" id="btn-lang-zh" onclick="setLang('zh')">中文</button>
       </div>
-
       <a class="gh-pill" href="https://github.com/icarus-3/7104_Extensions" target="_blank" rel="noopener">
         <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
         <span>GitHub</span>
@@ -925,7 +894,6 @@
     </div>
   </div>
 </nav>
-
 <!-- ======================== HERO ======================== -->
 <header class="hero" id="top">
   <div class="container">
@@ -942,7 +910,6 @@
         <span class="t-en">Two independent custom humanoid robotics extensions pushing the 22-DoF Q1 robot into complex multi-stage ball-control tasks—combining GPU-parallel asymmetric RL, adversarial motion priors (AMP), policy-anchored optimization, and interactive DAgger distillation under strictly onboard visual-inertial observations.</span>
         <span class="t-zh">两项独立完成的个人拓展研究，将 22 自由度启元 Q1 人形机器人推进至高难度复合动态控球任务——综合运用 GPU 并行非对称强化学习、对抗运动先验（AMP）、策略锚定优化与交互式视觉 DAgger 蒸馏，推理端严格仅依赖机载传感输入。</span>
       </p>
-
       <div class="author-chips">
         <div class="author-chip">
           <span class="dot-blue"></span>
@@ -957,7 +924,6 @@
           <span class="t-zh">— 拓展二：接球并射门</span>
         </div>
       </div>
-
       <div class="hero-actions">
         <a class="btn btn-primary" href="#dsps">
           <span class="t-en">Explore DSPS ↓</span>
@@ -975,10 +941,10 @@
           <span class="t-en">Linux &amp; WSL2 Guide</span>
           <span class="t-zh">Linux / WSL2 一键复现</span>
         </a>
+        <a class="btn btn-primary" href="https://github.com/icarus-3/7104_Extensions/releases/download/v1.0.0/7104-Q1-offline.zip"><span class="t-en">Offline ZIP ↓</span><span class="t-zh">下载离线复现包 ↓</span></a>
       </div>
     </div>
-
-    <!-- Dual Overview Cards -->
+    <p style="text-align:center;color:var(--muted);margin:0 0 16px"><span class="t-en">Frozen-policy results on Ubuntu 24.04 · PyTorch 2.9.0 CPU · Mesa llvmpipe</span><span class="t-zh">冻结权重实测 · Ubuntu 24.04 · PyTorch 2.9.0 CPU · Mesa llvmpipe</span></p>
     <div class="two-col">
       <!-- Card 1: DSPS -->
       <div class="card hero-card">
@@ -989,7 +955,7 @@
               <span class="t-en">32×32 RGB POV + 50 Hz IMU · No Phase Clock</span>
               <span class="t-zh">机载 32×32 RGB + 50 Hz IMU · 无相位时钟</span>
             </span>
-            <span class="tag-light">4.17M · 1.47 ms CPU</span>
+            <span class="tag-light">4.17M · CPU · llvmpipe</span>
           </div>
         </div>
         <div class="hero-card-body">
@@ -1003,21 +969,20 @@
             <strong>Long Yongtu (MC64648)</strong>
           </div>
           <p style="font-size:0.9rem;color:var(--muted);margin:0;">
-            <span class="t-en">Unified 5-stage visual-inertial policy: acquire ball from arbitrary 360° poses, weave 3 closely spaced poles under multi-axis pushes, cut into the penalty box, strike a ~3.2 m/s goal shot, and hold a calm 2.50 s upright stance outside the net.</span>
-            <span class="t-zh">五阶段端到端视觉-惯性策略：任意 360° 随机开局寻球、承受多轴物理推搡完成三杆 S 型绕行、斜切禁区以 ~3.2 m/s 高速破门，并在球门线外平稳刹停保持 2.50 s 直立。</span>
+          <span class="t-en">Q1 uses a 32×32 RGB stream, joint sensors and an IMU to dribble around three poles, take a shot and regain its balance.</span><span class="t-zh">Q1 通过 32×32 RGB 图像、关节传感器和 IMU 绕过三根杆，完成射门并保持平衡。</span>
           </p>
           <div class="stat-grid">
             <div class="stat blue">
-              <div class="val">98.1%</div>
-              <div class="lbl"><span class="t-en">320 Holdout (314/320)</span><span class="t-zh">320 留出集 (314/320)</span></div>
+              <div class="val">87.5%</div>
+              <div class="lbl"><span class="t-en">Registered · 280/320</span><span class="t-zh">注册组 · 280/320</span></div>
             </div>
             <div class="stat blue">
-              <div class="val">86.7%</div>
-              <div class="lbl"><span class="t-en">Unseen 360° + Push</span><span class="t-zh">未见 360° 随机+推搡</span></div>
+              <div class="val">93/128</div>
+              <div class="lbl"><span class="t-en">Random starts</span><span class="t-zh">随机起点</span></div>
             </div>
             <div class="stat blue">
-              <div class="val">99.7%</div>
-              <div class="lbl"><span class="t-en">Goals + 2.5 s Stand</span><span class="t-zh">进球且 2.5 s 站稳</span></div>
+              <div class="val">299/320</div>
+              <div class="lbl"><span class="t-en">Goals with hold</span><span class="t-zh">进球并站稳</span></div>
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
@@ -1027,7 +992,6 @@
           </div>
         </div>
       </div>
-
       <!-- Card 2: Receive & Shoot -->
       <div class="card hero-card">
         <div class="hero-card-banner">
@@ -1037,7 +1001,7 @@
               <span class="t-en">100% Native 25° Camera · Unmodified q1_soccer.xml</span>
               <span class="t-zh">100% 原版 25° 相机 · 零改动 q1_soccer.xml</span>
             </span>
-            <span class="tag-light">401K · &lt;0.3 ms CPU</span>
+            <span class="tag-light">401K · CPU · 16 frames</span>
           </div>
         </div>
         <div class="hero-card-body">
@@ -1051,21 +1015,20 @@
             <strong>Zhu Ruijie (MC65809)</strong>
           </div>
           <p style="font-size:0.9rem;color:var(--muted);margin:0;">
-            <span class="t-en">Physics-grounded diagnosis of near-zero rolling resistance and the 0.75 m fixed 25° camera blind zone, progressing from modular waypoint pass reception to a single 401K-param <code>RouteStudent</code> trained with policy-anchored GPU RL.</span>
-            <span class="t-zh">基于未修改物理环境（近零滚动阻力与 25° 相机 0.75 m 近距盲区）的系统诊断，从模块化路点接球与落地感知刹车演进至策略锚定 GPU RL 训练的单一 401K 参数网络 <code>RouteStudent</code>。</span>
+          <span class="t-en">A single policy dribbles a stationary ball into a marked zone and shoots. The formal score requires an in-zone strike, correct heading and post-goal balance.</span><span class="t-zh">单一策略从静止球出发，将球带进目标区再射门。严格成功要求从区内正面起脚并在进球后站稳。</span>
           </p>
           <div class="stat-grid">
             <div class="stat green">
-              <div class="val">100%</div>
-              <div class="lbl"><span class="t-en">Legal Goals (40/40 · 60/60)</span><span class="t-zh">合法进球 (40/40 · 60/60)</span></div>
+              <div class="val">40/40</div>
+              <div class="lbl"><span class="t-en">Formal goals</span><span class="t-zh">正式集进球</span></div>
             </div>
             <div class="stat green">
-              <div class="val">0 / 60</div>
-              <div class="lbl"><span class="t-en">Zero Falls Across All Seeds</span><span class="t-zh">全 60 种子零跌倒</span></div>
+              <div class="val">20/40</div>
+              <div class="lbl"><span class="t-en">Strict success</span><span class="t-zh">正式集严格成功</span></div>
             </div>
             <div class="stat green">
-              <div class="val">4.47°</div>
-              <div class="lbl"><span class="t-en">Median Frontal Heading</span><span class="t-zh">中位正面朝向误差</span></div>
+              <div class="val">1/60</div>
+              <div class="lbl"><span class="t-en">Falls incl. dev</span><span class="t-zh">跌倒（含开发组）</span></div>
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
@@ -1078,7 +1041,6 @@
     </div>
   </div>
 </header>
-
 <!-- ======================== EXTENSION 1: DSPS ======================== -->
 <section id="dsps">
   <div class="container">
@@ -1090,16 +1052,14 @@
           <span class="t-zh">DSPS：运球 S 型绕杆并射门</span>
         </h2>
         <p class="lead">
-          <span class="t-en">Replacing fixed-clock trajectory residuals (0.0% → 49.7%) with a two-stage Phase-Free GPU RL+AMP Teacher (8,192 CUDA-Graph environments in <code>mujoco-warp</code>) distilled via Interactive Vision DAgger into a deployable CoordFlow + Spatial Soft-Argmax + GRU student (4.17M parameters, 98.1% holdout, 99.7% goals + 2.5 s upright stand).</span>
-          <span class="t-zh">彻底摆脱固定名义相位时钟残差（0.0% → 49.7%），构建两阶段无相位 GPU 并行 RL+AMP 教师（<code>mujoco-warp</code> 8,192 CUDA Graph 环境）→ 交互式视觉 DAgger 学生（CoordFlow + Spatial Soft-Argmax + GRU，4.17M 参数），在 320 冻结配对扰动基准上取得 98.1% 全程通过与 99.7% 进球且 2.5 s 站稳。</span>
+          <span class="t-en">A teacher trained in parallel simulation supervises a vision student through interactive DAgger. The 519 student rollouts include 320 registered disturbances, 7 regression cases, 128 random starts and 64 single strong pushes.</span><span class="t-zh">并行仿真训练的教师通过交互式 DAgger 指导视觉学生。学生共评测 519 局，涵盖 320 个注册扰动、7 个回归工况、128 个随机起点和 64 个单次强扰动。</span>
         </p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn btn-primary btn-sm" href="assets/dsps/DSPS_Technical_Report_Long_Yongtu_MC64648.pdf" target="_blank"><span class="t-en">5-Page EN PDF ↗</span><span class="t-zh">英文 5 页报告 ↗</span></a>
+        <a class="btn btn-primary btn-sm" href="assets/dsps/DSPS_Technical_Report_Long_Yongtu_MC64648.pdf" target="_blank"><span class="t-en">English PDF ↗</span><span class="t-zh">英文报告 ↗</span></a>
         <a class="btn btn-outline btn-sm" href="assets/dsps/DSPS_Technical_Report_Long_Yongtu_MC64648_zh.pdf" target="_blank"><span class="t-en">Chinese PDF ↗</span><span class="t-zh">简体中文报告 ↗</span></a>
       </div>
     </div>
-
     <!-- 5-Stage Mission Ribbon -->
     <div class="pipeline-ribbon">
       <div class="pipe-step">
@@ -1119,8 +1079,8 @@
       </div>
       <div class="pipe-step">
         <div class="step-num">Stage 4</div>
-        <div class="step-title"><span class="t-en">High-Speed Strike</span><span class="t-zh">3.19 m/s 高速射门</span></div>
-        <div class="step-desc"><span class="t-en">Athletic follow-through strike averaging 3.19 m/s ball speed across the goal line.</span><span class="t-zh">发力抽射攻破球门，核验平均出球速度达 3.19 m/s。</span></div>
+        <div class="step-title"><span class="t-en">High-Speed Strike</span><span class="t-zh">3.10 m/s 高速射门</span></div>
+        <div class="step-desc"><span class="t-en">Athletic follow-through strike averaging 3.10 m/s ball speed across the goal line.</span><span class="t-zh">发力抽射攻破球门，核验平均出球速度达 3.10 m/s。</span></div>
       </div>
       <div class="pipe-step">
         <div class="step-num">Stage 5</div>
@@ -1128,18 +1088,15 @@
         <div class="step-desc"><span class="t-en">Decelerate outside the goal net and hold upright balance for 2.50 s without falling.</span><span class="t-zh">射门后主动减速刹停于球门外并连续保持 2.50 s 直立不摔倒。</span></div>
       </div>
     </div>
-
     <h3 id="dsps-videos">
       <span>
-        <span class="t-en">Demonstration Videos (Pure Onboard 32×32 RGB + IMU Student)</span>
-        <span class="t-zh">演示视频（纯机载 32×32 RGB + IMU 学生策略）</span>
+        <span><span class="t-en">Archived demonstrations · RGB and inertial student</span><span class="t-zh">原实验演示视频 · 视觉与惯性学生策略</span></span>
       </span>
       <span class="video-toolbar">
         <button class="btn btn-outline btn-sm" onclick="toggleGroupVideos('dsps', true)"><span class="t-en">▶ Play All</span><span class="t-zh">▶ 全部播放</span></button>
         <button class="btn btn-outline btn-sm" onclick="toggleGroupVideos('dsps', false)"><span class="t-en">❚❚ Pause All</span><span class="t-zh">❚❚ 全部暂停</span></button>
       </span>
     </h3>
-
     <div class="video-grid" data-video-group="dsps">
       <div class="video-card">
         <div class="video-wrap">
@@ -1159,7 +1116,6 @@
           </div>
         </div>
       </div>
-
       <div class="video-card">
         <div class="video-wrap">
           <video controls playsinline preload="metadata" poster="assets/posters/dsps_random360.jpg">
@@ -1178,7 +1134,6 @@
           </div>
         </div>
       </div>
-
       <div class="video-card">
         <div class="video-wrap">
           <video controls playsinline preload="metadata" poster="assets/posters/dsps_backwards.jpg">
@@ -1198,20 +1153,28 @@
         </div>
       </div>
     </div>
-
     <h3>
-      <span class="t-en">Five-Stage Method Progression &amp; Frozen Benchmark Summary</span>
-      <span class="t-zh">五阶段方法演进与冻结基准定量对比</span>
+          <span class="t-en">Replayed results · CPU and Mesa llvmpipe</span><span class="t-zh">闭环复测 · CPU 与 Mesa llvmpipe</span>
     </h3>
+<div class="table-wrap"><table><thead><tr><th><span class="t-en">Suite</span><span class="t-zh">评测组</span></th><th><span class="t-en">Full pass</span><span class="t-zh">完全通过</span></th><th><span class="t-en">Pass rate</span><span class="t-zh">通过率</span></th><th><span class="t-en">Goal</span><span class="t-zh">进球</span></th><th><span class="t-en">Goal + hold</span><span class="t-zh">进球站稳</span></th></tr></thead><tbody>
+<tr class="highlight"><td><span class="t-en">Registered total</span><span class="t-zh">注册集合计</span></td><td>280/320</td><td>87.5%</td><td>300/320</td><td>299/320</td></tr>
+<tr><td><span class="t-en">Primary (used for validation)</span><span class="t-zh">主组（参与过验证）</span></td><td>85/96</td><td>88.5%</td><td>90/96</td><td>89/96</td></tr>
+<tr><td><span class="t-en">Other registered cases</span><span class="t-zh">其余注册工况</span></td><td>195/224</td><td>87.1%</td><td>210/224</td><td>210/224</td></tr>
+<tr><td><span class="t-en">Regression</span><span class="t-zh">回归组</span></td><td>7/7</td><td>100.0%</td><td>7/7</td><td>7/7</td></tr>
+<tr><td><span class="t-en">Random starts</span><span class="t-zh">随机起点</span></td><td>93/128</td><td>72.7%</td><td>112/128</td><td>111/128</td></tr>
+<tr><td><span class="t-en">Single strong push</span><span class="t-zh">单次强扰动</span></td><td>40/64</td><td>62.5%</td><td>46/64</td><td>46/64</td></tr>
+<tr><td><span class="t-en">Teacher · regression + primary</span><span class="t-zh">教师 · 回归与主组</span></td><td>103/103</td><td>100.0%</td><td>103/103</td><td>103/103</td></tr>
+<tr><td><span class="t-en">Teacher · random (seed 9001)</span><span class="t-zh">教师 · 随机起点（种子 9001）</span></td><td>128/128</td><td>100.0%</td><td>128/128</td><td>128/128</td></tr>
+</tbody></table></div><details style="margin-bottom:24px"><summary style="cursor:pointer"><span class="t-en">Original training and NVIDIA EGL archive · 314/320 · separate renderer</span><span class="t-zh">原始训练和 NVIDIA EGL 归档 · 314/320 · 渲染环境不同</span></summary>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
             <th><span class="t-en">Sequential Stage / Method</span><span class="t-zh">方法演进阶段</span></th>
             <th><span class="t-en">Inference Inputs</span><span class="t-zh">推理输入</span></th>
-            <th><span class="t-en">Official 320 Holdout</span><span class="t-zh">320 冻结留出集</span></th>
+        <th><span class="t-en">Registered / teacher subset</span><span class="t-zh">注册集或教师子集</span></th>
             <th><span class="t-en">Unseen 360° (n=128)</span><span class="t-zh">未见 360° (n=128)</span></th>
-            <th><span class="t-en">Multi-Push (n=64)</span><span class="t-zh">多重推搡 (n=64)</span></th>
+        <th><span class="t-en">Single push (n=64)</span><span class="t-zh">单次强扰动（64 局）</span></th>
             <th><span class="t-en">Goals + 2.5 s Stand</span><span class="t-zh">进球且站稳</span></th>
             <th><span class="t-en">CPU Latency</span><span class="t-zh">单核 CPU 延迟</span></th>
           </tr>
@@ -1273,23 +1236,21 @@
           </tr>
         </tbody>
       </table>
-    </div>
-
+    </div></details>
     <div class="three-col" style="margin-bottom:26px;">
       <div class="insight-card">
-        <h4><span class="t-en">Why Phase-Free RL+AMP Breaks the 50% Ceiling</span><span class="t-zh">为何无相位 RL+AMP 突破 50% 上限</span></h4>
-        <p><span class="t-en">Fixed-clock residuals (Stages 1–3) fail catastrophically once a push shifts timing by &gt;0.3 s. Removing the global clock while anchoring natural humanoid strides via AMP enables continuous online replanning from any 360° pose.</span><span class="t-zh">固定时钟残差一旦受扰产生 &gt;0.3 s 相位漂移即崩溃；彻底移除名义时钟并以 AMP 约束拟人步态，使策略可从任意 360° 位姿连续闭环重规划。</span></p>
+        <h4><span class="t-en">Validation exposure</span><span class="t-zh">验证集使用情况</span></h4>
+        <p><span class="t-en">The original selection loop evaluated a subset of the primary 96 and later all 96. The other 224 cases are shown separately. New training runs select on development cases.</span><span class="t-zh">原选模流程使用过主组的抽样及全部 96 局。其余 224 局单列。修订后的训练程序使用开发集选模。</span></p>
       </div>
       <div class="insight-card">
-        <h4><span class="t-en">Cross-Renderer Robustness (EGL vs. llvmpipe)</span><span class="t-zh">跨渲染器鲁棒性（EGL vs. Mesa llvmpipe）</span></h4>
-        <p><span class="t-en">Evaluated identically across Linux NVIDIA EGL (98.1%, 314/320), Linux CPU Mesa <code>llvmpipe</code>, and Windows 11 WSL2 software EGL—confirming that Spatial Soft-Argmax + CoordFlow features survive OpenGL renderer shifts.</span><span class="t-zh">同一冻结权重在 Linux 硬件 EGL（98.1%）、Linux 软件 <code>llvmpipe</code> 与 Windows 11 WSL2 下保持高度一致，验证了 CoordFlow + Soft-Argmax 对渲染差异的鲁棒性。</span></p>
+        <h4><span class="t-en">Graphics backend</span><span class="t-zh">渲染环境</span></h4>
+        <p><span class="t-en">The original NVIDIA EGL run recorded 314/320. The CPU software run gives 280/320. Its nested WSL regression, primary and random samples match the archived 7/7, 19/24 and 16/24.</span><span class="t-zh">原 NVIDIA EGL 记录为 314/320，软件渲染为 280/320。WSL 回归、主组抽样、随机起点抽样与归档的 7/7、19/24 和 16/24 一致。</span></p>
       </div>
       <div class="insight-card">
-        <h4><span class="t-en">Compute &amp; Real-Time Deployment Efficiency</span><span class="t-zh">算力效率与实时部署开销</span></h4>
-        <p><span class="t-en">Stage 1 GPU RL+AMP converges over 177M steps in &lt;20 min on 8,192 CUDA-Graph envs; the distilled 4.17M student executes at 1.47 ms/tick on 1 CPU thread—13.6× faster than the 20 ms 50 Hz real-time budget.</span><span class="t-zh">阶段 1 依托 8,192 并行 CUDA Graph 环境不足 20 分钟完成 1.77 亿步收敛；蒸馏后的 4.17M 学生单核 CPU 仅需 1.47 ms/tick，较 20 ms 实时预算留有 13.6× 裕度。</span></p>
+        <h4><span class="t-en">Scoring rule</span><span class="t-zh">计分规则</span></h4>
+        <p><span class="t-en">Full pass requires the three gate crossings, no pole collision, a planar goal, post-goal balance for 2.50 s with 0.05 s tolerance, and final robot x &lt; 6.85 m. Touch chains are recorded separately.</span><span class="t-zh">完全通过要求人球按规定过三杆、无碰杆、平面判定进球、站稳 2.50 秒（容差 0.05 秒），且截止时机器人 x &lt; 6.85 m。触球链单独记录。</span></p>
       </div>
     </div>
-
     <h3>
       <span>
         <span class="t-en">Architecture, Convergence &amp; Uncertainty Figures</span>
@@ -1303,35 +1264,31 @@
     <div class="fig-grid">
       <div class="fig-card">
         <img class="zoomable" src="assets/dsps/dsps_fig1_architecture.png" alt="DSPS Architecture"
-             data-cap-en="Figure 1 (DSPS): Two-stage asymmetric GPU RL+AMP teacher (8,192 CUDA-Graph environments in mujoco-warp) distilled via interactive Vision DAgger into a 4.17M-parameter visual-inertial GRU student running at 1.47 ms/tick on 1 CPU thread."
-             data-cap-zh="图 1（DSPS）：两阶段非对称 GPU RL+AMP 教师（mujoco-warp 8,192 CUDA Graph 环境）经交互式视觉 DAgger 蒸馏为 4.17M 参数视觉-惯性 GRU 学生（单核 CPU 1.47 ms/tick）。" />
+             data-cap-en="Figure 1. Privileged teacher training and vision-only deployment with proprioception."
+             data-cap-zh="图 1　特权教师训练与机载视觉、本体感知学生部署。" />
         <div class="fig-caption">
-          <span class="t-en"><strong>Figure 1 (DSPS):</strong> Two-stage asymmetric GPU RL+AMP teacher (8,192 CUDA-Graph environments in <code>mujoco-warp</code>) distilled via interactive Vision DAgger into a 4.17M-parameter visual-inertial GRU student running at 1.47 ms/tick on 1 CPU thread.</span>
-          <span class="t-zh"><strong>图 1（DSPS）：</strong>两阶段非对称 GPU RL+AMP 教师（<code>mujoco-warp</code> 8,192 CUDA Graph 环境）经交互式视觉 DAgger 蒸馏为 4.17M 参数视觉-惯性 GRU 学生，单核 CPU 推理仅需 1.47 ms/tick。</span>
+          <span class="t-en">Figure 1. Privileged teacher training and vision-only deployment with proprioception.</span><span class="t-zh">图 1　特权教师训练与机载视觉、本体感知学生部署。</span>
         </div>
       </div>
       <div class="fig-card">
         <img class="zoomable" src="assets/dsps/dsps_fig2_training_ablations.png" alt="DSPS Training Curves and Ablations"
-             data-cap-en="Figure 2 (DSPS): Stage 1 GPU RL+AMP convergence across 177M transitions (<20 min wall-clock) and Stage 2 interactive Vision DAgger learning progression across 1,600 EGL episodes."
-             data-cap-zh="图 2（DSPS）：阶段 1 GPU RL+AMP 在 1.77 亿步（<20 分钟）内的收敛曲线，及阶段 2 交互式视觉 DAgger 跨越 1,600 局 EGL 交互的学习演进。" />
+             data-cap-en="Figure 2. Teacher learning and student refinement from archived logs."
+             data-cap-zh="图 2　原训练日志中的教师收敛与学生微调。" />
         <div class="fig-caption">
-          <span class="t-en"><strong>Figure 2 (DSPS):</strong> Stage 1 GPU RL+AMP convergence across 177M transitions (&lt;20 min wall-clock) and Stage 2 interactive Vision DAgger learning progression across 1,600 EGL episodes.</span>
-          <span class="t-zh"><strong>图 2（DSPS）：</strong>阶段 1 GPU RL+AMP 1.77 亿步（&lt;20 分钟墙钟时间）收敛过程与阶段 2 跨越 1,600 局 EGL 采样的交互式视觉 DAgger 提升曲线。</span>
+          <span class="t-en">Figure 2. Teacher learning and student refinement from archived logs.</span><span class="t-zh">图 2　原训练日志中的教师收敛与学生微调。</span>
         </div>
       </div>
       <div class="fig-card">
         <img class="zoomable" src="assets/dsps/dsps_fig3_benchmark_uncertainty.png" alt="DSPS Benchmark and Wilson CIs"
-             data-cap-en="Figure 3 (DSPS): Cross-method progression on the frozen 320-case paired benchmark with exact Wilson 95% confidence intervals, plus unseen 360°, extreme multi-push stress, and cross-renderer transfer (EGL vs. Mesa llvmpipe)."
-             data-cap-zh="图 3（DSPS）：320 冻结配对扰动基准上的跨方法演进与精确 Wilson 95% 置信区间，以及未见 360°、极端多重推搡压力与跨渲染器迁移评测。" />
+             data-cap-en="Figure 3. Recomputed full passes and 95% Wilson intervals. Primary cases were used in validation."
+             data-cap-zh="图 3　重新统计的完全通过率和 95% Wilson 区间。带星号的主组参与过验证。" />
         <div class="fig-caption">
-          <span class="t-en"><strong>Figure 3 (DSPS):</strong> Cross-method progression on the frozen 320-case paired benchmark with exact Wilson 95% confidence intervals, plus unseen 360°, extreme multi-push stress, and cross-renderer transfer (EGL vs. Mesa <code>llvmpipe</code>).</span>
-          <span class="t-zh"><strong>图 3（DSPS）：</strong>320 冻结配对基准上五阶段方法的精确 Wilson 95% 置信区间对比，并展示未见 360°、多重推搡压力及 EGL 与 Mesa <code>llvmpipe</code> 跨渲染器一致性。</span>
+          <span class="t-en">Figure 3. Recomputed full passes and 95% Wilson intervals. Primary cases were used in validation.</span><span class="t-zh">图 3　重新统计的完全通过率和 95% Wilson 区间。带星号的主组参与过验证。</span>
         </div>
       </div>
     </div>
   </div>
 </section>
-
 <!-- ======================== EXTENSION 2: RECEIVE & SHOOT ======================== -->
 <section id="receive-shoot" class="alt">
   <div class="container">
@@ -1343,16 +1300,14 @@
           <span class="t-zh">接球并射门：目标区受控接球与正面射门</span>
         </h2>
         <p class="lead">
-          <span class="t-en">Systematic physical diagnosis of unmodified <code>q1_soccer.xml</code> (near-zero rolling resistance &amp; 0.75 m fixed 25° camera blind zone), progressing from modular waypoint reception + landing-aware braking to a single 401K-parameter <code>RouteStudent</code> trained via policy-anchored GPU RL (40/40 legal goals, 0/60 falls, 20/40 strict frontal in-zone goals).</span>
-          <span class="t-zh">在严格未修改上游 <code>q1_soccer.xml</code> 的前提下定量揭示近零滚动阻力与 25° 相机 0.75 m 近距盲区，从模块化路点接球与落地感知刹车演进至策略锚定 GPU RL 训练的单一 401K 参数网络 <code>RouteStudent</code>（40/40 合法进球、全 60 种子零跌倒、20/40 严格标准正面区内进球）。</span>
+          <span class="t-en">The earlier modular task used a moving pass. The final RouteStudent evaluation starts from a stationary ball and tests zone control, shooting direction and recovery under the native 25° camera model.</span><span class="t-zh">早期模块化任务接收滚动来球。最终 RouteStudent 评测从静止球开始，考察原生 25° 相机模型下的入区控制、起脚朝向和射后恢复。</span>
         </p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn btn-emerald btn-sm" href="assets/receive_and_shoot/Receive_and_Shoot_Technical_Report_Zhu_Ruijie_MC65809.pdf" target="_blank"><span class="t-en">5-Page EN PDF ↗</span><span class="t-zh">英文 5 页报告 ↗</span></a>
+        <a class="btn btn-emerald btn-sm" href="assets/receive_and_shoot/Receive_and_Shoot_Technical_Report_Zhu_Ruijie_MC65809.pdf" target="_blank"><span class="t-en">English PDF ↗</span><span class="t-zh">英文报告 ↗</span></a>
         <a class="btn btn-outline btn-sm" href="assets/receive_and_shoot/Receive_and_Shoot_Technical_Report_Zhu_Ruijie_MC65809_zh.pdf" target="_blank"><span class="t-en">Chinese PDF ↗</span><span class="t-zh">简体中文报告 ↗</span></a>
       </div>
     </div>
-
     <!-- Physics Diagnosis Strip -->
     <div class="diag-grid">
       <div class="diag-card">
@@ -1361,21 +1316,18 @@
       </div>
       <div class="diag-card">
         <h4><span class="t-en">Physical Diagnosis 2: Fixed 25° Camera 0.75 m Blind Zone</span><span class="t-zh">物理诊断 2：固定 25° 俯视相机 0.75 m 近距盲区</span></h4>
-        <p><span class="t-en">The unmodified downward-pitched camera loses visual contact inside <code>~0.75 m</code> with <code>≈0.12 s</code> pipeline latency and <code>10%</code> frame dropout—explaining why pure imitation collapses (<code>2/40</code>) and why recurrent GRU drifts (<code>0/40</code>) while a finite <code>16×79</code> window succeeds.</span><span class="t-zh">固定 25° 相机在距球 <code>~0.75 m</code> 内完全失明，并伴随 <code>≈0.12 s</code> 延迟与 <code>10%</code> 丢帧——这解释了纯模仿学习退化（<code>2/40</code>）与循环 GRU 状态累积崩溃（<code>0/40</code>），并催生了抗漂移的有限 <code>16×79</code> 时窗设计。</span></p>
+        <p><span class="t-en">The native model supplies delayed, noisy ball features. The public reset protocol holds the delay at six frames and reseeds sensor noise per trial.</span><span class="t-zh">原生模型提供带延迟与噪声的球特征。公开程序的延迟固定为 6 帧，每局按种子重置传感器噪声。</span></p>
       </div>
     </div>
-
     <h3 id="rs-videos">
       <span>
-        <span class="t-en">Demonstration Videos (100% Native 25° Onboard Camera Single-Network <code>RouteStudent</code>)</span>
-        <span class="t-zh">演示视频（100% 原版 25° 机载相机单一网络 <code>RouteStudent</code>）</span>
+          <span class="t-en">Archived videos · RouteStudent</span><span class="t-zh">原实验演示视频 · RouteStudent</span>
       </span>
       <span class="video-toolbar">
         <button class="btn btn-outline btn-sm" onclick="toggleGroupVideos('rs', true)"><span class="t-en">▶ Play All</span><span class="t-zh">▶ 全部播放</span></button>
         <button class="btn btn-outline btn-sm" onclick="toggleGroupVideos('rs', false)"><span class="t-en">❚❚ Pause All</span><span class="t-zh">❚❚ 全部暂停</span></button>
       </span>
     </h3>
-
     <div class="video-grid" data-video-group="rs">
       <div class="video-card">
         <div class="video-wrap">
@@ -1395,7 +1347,6 @@
           </div>
         </div>
       </div>
-
       <div class="video-card">
         <div class="video-wrap">
           <video controls playsinline preload="metadata" poster="assets/posters/rs_heldout_1891011.jpg">
@@ -1414,7 +1365,6 @@
           </div>
         </div>
       </div>
-
       <div class="video-card">
         <div class="video-wrap">
           <video controls playsinline preload="metadata" poster="assets/posters/rs_heldout_1891019.jpg">
@@ -1425,7 +1375,7 @@
         <div class="video-meta">
           <div>
             <h4><span class="t-en">3. Formal Held-Out Split — Seed 1891019</span><span class="t-zh">3. 正式留出划分 — Seed 1891019</span></h4>
-            <p><span class="t-en">Unseen held-out lateral offset: frontal gait anchor preserves natural stride (4.47° median heading error), scores a clean confirmed in-zone goal with 0.42 s post-goal balance.</span><span class="t-zh">未见横向偏移留出开局：策略锚定维持自然正面步态（中位航向误差 4.47°），完成干净的区内确认进球与射后稳态直立。</span></p>
+        <p><span class="t-en">A held-out example of a frontal strike and post-goal recovery from the original demonstration set.</span><span class="t-zh">原演示集中的留出组示例，展示正面起脚与进球后恢复。</span></p>
           </div>
           <div class="video-foot">
             <span>Goal @ 7.80 s · 0 Fall</span>
@@ -1434,11 +1384,16 @@
         </div>
       </div>
     </div>
-
     <h3>
-      <span class="t-en">Controlled Ablations &amp; Formal 40 / 60-Seed Benchmark Summary</span>
-      <span class="t-zh">控制变量消融与正式 40 / 60 种子基准对比</span>
+          <span class="t-en">Replayed results · Target-zone control</span><span class="t-zh">闭环复测 · 目标区控球</span>
     </h3>
+<div class="table-wrap"><table><thead><tr><th><span class="t-en">Split</span><span class="t-zh">分组</span></th><th><span class="t-en">Entry</span><span class="t-zh">入区</span></th><th><span class="t-en">Zone kick</span><span class="t-zh">区内踢球</span></th><th><span class="t-en">Goal</span><span class="t-zh">进球</span></th><th><span class="t-en">Strict success</span><span class="t-zh">严格成功</span></th><th><span class="t-en">Fall</span><span class="t-zh">跌倒</span></th></tr></thead><tbody>
+<tr class="highlight"><td><span class="t-en">Formal</span><span class="t-zh">正式集合计</span></td><td>39/40</td><td>28/40</td><td>40/40</td><td>20/40</td><td>1/40</td></tr>
+<tr><td><span class="t-en">Original</span><span class="t-zh">原始组</span></td><td>19/20</td><td>15/20</td><td>20/20</td><td>12/20</td><td>1/20</td></tr>
+<tr><td><span class="t-en">Held</span><span class="t-zh">留出组</span></td><td>20/20</td><td>13/20</td><td>20/20</td><td>8/20</td><td>0/20</td></tr>
+<tr><td><span class="t-en">Development</span><span class="t-zh">开发组</span></td><td>19/20</td><td>16/20</td><td>20/20</td><td>11/20</td><td>0/20</td></tr>
+<tr><td><span class="t-en">Including development</span><span class="t-zh">含开发组合计</span></td><td>58/60</td><td>44/60</td><td>60/60</td><td>31/60</td><td>1/60</td></tr>
+</tbody></table></div><details style="margin-bottom:24px"><summary style="cursor:pointer"><span class="t-en">Original handoff and ablations · historical reset protocol</span><span class="t-zh">队友交接原始数据与消融 · 历史评测流程</span></summary>
     <div class="table-wrap">
       <table>
         <thead>
@@ -1510,23 +1465,21 @@
           </tr>
         </tbody>
       </table>
-    </div>
-
+    </div></details>
     <div class="three-col" style="margin-bottom:26px;">
       <div class="insight-card">
-        <h4><span class="t-en">Finite 16×79 Window Beats Recurrent GRU</span><span class="t-zh">有限 16×79 时窗显著优于循环 GRU</span></h4>
-        <p><span class="t-en">Under 10% dropout and 0.75 m close-range occlusion, an unbounded GRU compounds estimation bias into total collapse (0/40), whereas a compact 401K finite-window MLP stays bounded and generalizes cleanly to held-out seeds (12/20).</span><span class="t-zh">在 10% 丢帧与 0.75 m 盲区下，无限记忆 GRU 会累积误差导致崩溃（0/40）；401K 有限时窗 MLP 天然误差有界，在留出集表现更优（12/20）。</span></p>
+        <h4><span class="t-en">Formal and development groups</span><span class="t-zh">正式集与开发组</span></h4>
+        <p><span class="t-en">The 40 formal seeds exclude the 20 used for selection. A strict success requires a legal goal, the last qualifying kick in the zone after entry, heading error below 0.45 rad and 0.42 s of recovery.</span><span class="t-zh">正式集排除选模用的 20 个开发种子。严格成功要求合法进球、入区后最后一次有效起脚在区内、朝向误差小于 0.45 rad，并站稳 0.42 秒。</span></p>
       </div>
       <div class="insight-card">
-        <h4><span class="t-en">Policy Anchoring Eliminates Crab-Walk Hacking</span><span class="t-zh">策略锚定彻底消除“螃蟹步”作弊</span></h4>
-        <p><span class="t-en">Anchoring GPU RL to the 5-round frontal DAgger prior while linearly fading vision assistance from 0.50 → 0.00 keeps anchor MSE &le; 4.4×10⁻³, yielding 4.47° median frontal alignment and 0/60 falls across all seeds.</span><span class="t-zh">将 GPU RL 锚定至 5 轮正面 DAgger 先验并使视觉辅助从 0.50 退火至 0.00，锚定损失始终 &le; 4.4×10⁻³，实现 4.47° 正面朝向与全 60 种子零跌倒。</span></p>
+        <h4><span class="t-en">Why the two records differ</span><span class="t-zh">如何解读两套结果</span></h4>
+        <p><span class="t-en">The original harness was unavailable. The public evaluator gets 12 + 8 strict successes, compared with 8 + 12 in the handoff. Seed 1890009 scores and then falls. The exact cause of the difference is unresolved.</span><span class="t-zh">交接文件缺少最终评测程序。公开程序严格成功数为 12 + 8，交接汇总为 8 + 12。种子 1890009 进球后跌倒。分组差异的具体原因尚未确认。</span></p>
       </div>
       <div class="insight-card">
-        <h4><span class="t-en">Track A Foundation &amp; 124 Passing Unit Tests</span><span class="t-zh">路线 A 工程底座与 124 项单元测试</span></h4>
-        <p><span class="t-en">Track A's landing-aware post-kick braking doubled isolated standing goals (1/5–2/5 → 4/5) and is backed by 124 passing automated tests verifying unaltered SHA-256 physics locks, interfaces, and geometry.</span><span class="t-zh">路线 A 的落地感知射后刹车将独立站立进球率提升至 4/5，并配套 124 项全过自动化单元测试校验原版物理资产 SHA-256 锁定与接口合规性。</span></p>
+        <h4><span class="t-en">Test coverage</span><span class="t-zh">测试覆盖</span></h4>
+        <p><span class="t-en">100 modular tests and seven reproduction tests run from the package. Two physics tests use recorded actions so the course baseline weights are unnecessary.</span><span class="t-zh">复现包执行 100 个模块测试和 7 个复现测试。两项物理一致性测试回放记录的动作，无需额外下载课程基线权重。</span></p>
       </div>
     </div>
-
     <h3>
       <span>
         <span class="t-en">Architecture, Convergence &amp; Uncertainty Figures</span>
@@ -1558,17 +1511,15 @@
       </div>
       <div class="fig-card">
         <img class="zoomable" src="assets/receive_and_shoot/rs_fig3_ablations_uncertainty.png" alt="Receive and Shoot Ablations and Wilson CIs"
-             data-cap-en="Figure 3 (Receive & Shoot): Paired Formal 40 sensor/memory/anchor ablations and Wilson 95% confidence intervals across Original (8/20), Held-Out (12/20), and Dev (13/20) splits, plus Track A landing-aware braking ablation (40% -> 80% standing goals)."
-             data-cap-zh="图 3（接球并射门）：正式 40 种子传感/记忆/锚定配对消融及 Original（8/20）、Held-Out（12/20）、Dev（13/20）精确 Wilson 95% 置信区间，及路线 A 落地感知刹车消融（40% -> 80%）。" />
+             data-cap-en="Figure 3. Strict successes, Wilson intervals and outcomes by seed group."
+             data-cap-zh="图 3　分组严格成功率、Wilson 区间与各项指标。" />
         <div class="fig-caption">
-          <span class="t-en"><strong>Figure 3 (Receive &amp; Shoot):</strong> Paired Formal 40 sensor/memory/anchor ablations and Wilson 95% confidence intervals across Original (8/20), Held-Out (12/20), and Dev (13/20) splits, plus Track A landing-aware braking ablation (40% → 80% standing goals).</span>
-          <span class="t-zh"><strong>图 3（接球并射门）：</strong>正式 40 种子传感/记忆/锚定消融对比与 Original（8/20）、Held-Out（12/20）、Dev（13/20）的 Wilson 95% 置信区间，并附路线 A 落地感知刹车消融结果（40% → 80%）。</span>
+          <span class="t-en">Figure 3. Strict successes, Wilson intervals and outcomes by seed group.</span><span class="t-zh">图 3　分组严格成功率、Wilson 区间与各项指标。</span>
         </div>
       </div>
     </div>
   </div>
 </section>
-
 <!-- ======================== SIDE-BY-SIDE COMPARISON ======================== -->
 <section id="compare">
   <div class="container">
@@ -1584,7 +1535,6 @@
         </p>
       </div>
     </div>
-
     <div class="table-wrap">
       <table>
         <thead>
@@ -1603,12 +1553,12 @@
           <tr>
             <td><strong><span class="t-en">Onboard Sensor Contract</span><span class="t-zh">机载传感契约</span></strong></td>
             <td><span class="t-en">25 Hz 32×32 RGB camera + 50 Hz proprioception/IMU (zero phase clock, zero privileged state)</span><span class="t-zh">25 Hz 32×32 机载 RGB 图像 + 50 Hz 本体/IMU（零相位时钟、零真值）</span></td>
-            <td><span class="t-en">100% native 25° downward camera (<code>16×79</code> history, 0.75 m blind zone, 0.12 s lag, 10% dropout) on unmodified <code>q1_soccer.xml</code></span><span class="t-zh">100% 原版 25° 俯视相机（<code>16×79</code> 历史，0.75 m 盲区、0.12 s 延迟、10% 丢帧），零改动 <code>q1_soccer.xml</code></span></td>
+        <td><span class="t-en">Native 25° camera features plus proprioception · 16×79 history · six-frame delay</span><span class="t-zh">原生 25° 相机特征与本体感知 · 16×79 历史 · 6 帧延迟</span></td>
           </tr>
           <tr>
             <td><strong><span class="t-en">Deployed Architecture</span><span class="t-zh">部署网络架构</span></strong></td>
-            <td><span class="t-en">CoordFlow CNN + Spatial Soft-Argmax + GRU (<code>4.17M</code> params, <code>1.47 ms/tick</code> single-core CPU)</span><span class="t-zh">CoordFlow CNN + Spatial Soft-Argmax + GRU（<code>4.17M</code> 参数，单核 CPU <code>1.47 ms/tick</code>）</span></td>
-            <td><span class="t-en">Single finite-window MLP <code>RouteStudent</code> (<code>401K</code> params, <code>1.61 MB</code>, <code>&lt;0.3 ms/tick</code> CPU, zero state machine)</span><span class="t-zh">单一有限时窗 MLP <code>RouteStudent</code>（<code>401K</code> 参数，<code>1.61 MB</code>，CPU <code>&lt;0.3 ms/tick</code>，零状态机）</span></td>
+        <td><span class="t-en">CoordFlow CNN + Spatial Soft-Argmax + GRU · 4.17M parameters</span><span class="t-zh">CoordFlow CNN + Spatial Soft-Argmax + GRU · 417 万参数</span></td>
+        <td><span class="t-en">RouteStudent · MLP · 401,238 parameters</span><span class="t-zh">RouteStudent · MLP · 401,238 参数</span></td>
           </tr>
           <tr>
             <td><strong><span class="t-en">Training Paradigm</span><span class="t-zh">训练范式</span></strong></td>
@@ -1617,42 +1567,38 @@
           </tr>
           <tr>
             <td><strong><span class="t-en">Headline Verified Metrics</span><span class="t-zh">核验核心成绩</span></strong></td>
-            <td><strong>98.1%</strong> (314/320) holdout · <strong>99.7%</strong> goals+stand · <strong>86.7%</strong> unseen 360°+push · <strong>79.7%</strong> multi-push</td>
-            <td><strong>40/40 (100%)</strong> legal goals (60/60 all) · <strong>34/40 (85%)</strong> entries · <strong>20/40 (50%)</strong> strict in-zone · <strong>0/60 falls</strong> · <strong>4.47°</strong> heading</td>
+        <td><span class="t-en"><strong>280/320</strong> registered · 299/320 goal + hold · 93/128 random · 40/64 strong push</span><span class="t-zh">注册集 <strong>280/320</strong> · 进球站稳 299/320 · 随机起点 93/128 · 强扰动 40/64</span></td>
+        <td><span class="t-en"><strong>40/40</strong> goals · 39/40 entries · 20/40 strict · 1/40 falls</span><span class="t-zh">进球 <strong>40/40</strong> · 入区 39/40 · 严格成功 20/40 · 跌倒 1/40</span></td>
           </tr>
         </tbody>
       </table>
     </div>
   </div>
 </section>
-
 <!-- ======================== REPORTS ======================== -->
 <section id="reports" class="alt">
   <div class="container">
     <div class="section-head">
       <div>
         <h2>
-          <span class="t-en">Independent Technical Reports (5 Pages Each · EN &amp; 简体中文)</span>
+          <span class="t-en">Independent Technical Reports (4 Pages Each · EN &amp; 简体中文)</span>
           <span class="t-zh">独立技术报告</span>
         </h2>
         <p class="lead">
-          <span class="t-en">Reports cover (1) Framework Design (control/learning formulation, network architecture, observation/action spaces, reward &amp; IL losses), (2) Data &amp; Experiments (disjoint splits, quantitative comparisons, controlled ablations, Wilson 95% CI uncertainty analysis), and (3) In-Depth Discussion (failure taxonomy, limitations, compute/data efficiency).</span>
-          <span class="t-zh">两份独立报告内容覆盖：（1）框架设计（问题建模、网络结构、观测/动作空间、奖励与模仿学习损失函数）；（2）数据与实验（互斥划分、定量对比、控制变量消融与 Wilson 95% 置信区间不确定性分析）；（3）深度讨论（失败案例归因、方法局限与算力/数据效率）。</span>
+          <span class="t-en">Page 3 reports measured outcomes. Page 4 preserves the original comparisons, limitations and sources.</span><span class="t-zh">第 3 页为闭环评测，第 4 页为历史对照、局限与参考文献。</span>
         </p>
       </div>
     </div>
-
     <div class="two-col">
       <div class="card">
-        <span class="pill pill-blue"><span class="t-en">5 Pages + Refs · Typst Source Included</span><span class="t-zh">5 页正文 + 参考文献 · 附 Typst 源码</span></span>
+        <span class="pill pill-blue"><span class="t-en">4 Pages · Typst Source Included</span><span class="t-zh">4 页 · 附 Typst 源码</span></span>
         <h3 style="margin-top:4px;">
           <span class="t-en">DSPS Technical Report</span>
           <span class="t-zh">DSPS（运球绕杆并射门）技术报告</span>
         </h3>
         <div class="author-line"><span class="t-en">Author:</span><span class="t-zh">作者：</span> <strong>Long Yongtu (MC64648)</strong></div>
         <p style="font-size:0.9rem;color:var(--muted);">
-          <span class="t-en">5-stage DSPS problem formulation, progression across five sequential methods (0.0% → 99.4% → 98.1%), CUDA-Graph RL+AMP &amp; CoordFlow Vision DAgger architecture, 320-case / 360° / multi-push / cross-renderer benchmarks, and failure taxonomy.</span>
-          <span class="t-zh">五阶段 DSPS 问题建模、五代方法演进（0.0% → 99.4% → 98.1%）、CUDA Graph RL+AMP 与 CoordFlow 视觉 DAgger 设计、320 冻结集/360°/多重推搡/跨渲染器基准及失败分析。</span>
+          <span class="t-en">Sensor boundary, RL and imitation objectives, scoring tolerances and results across 519 student and 231 teacher episodes.</span><span class="t-zh">传感器边界、强化与模仿学习目标、实际计分容差，以及学生 519 局和教师 231 局的结果。</span>
         </p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
           <a class="btn btn-primary btn-sm" href="assets/dsps/DSPS_Technical_Report_Long_Yongtu_MC64648.pdf" target="_blank">Open EN PDF ↗</a>
@@ -1660,17 +1606,15 @@
           <a class="btn btn-outline btn-sm" href="https://github.com/icarus-3/7104_Extensions/tree/main/reports/src" target="_blank" rel="noopener"><span class="t-en">Typst Source ↗</span><span class="t-zh">查看 Typst 源码 ↗</span></a>
         </div>
       </div>
-
       <div class="card">
-        <span class="pill pill-green"><span class="t-en">5 Pages + Refs · Typst Source Included</span><span class="t-zh">5 页正文 + 参考文献 · 附 Typst 源码</span></span>
+        <span class="pill pill-green"><span class="t-en">4 Pages · Typst Source Included</span><span class="t-zh">4 页 · 附 Typst 源码</span></span>
         <h3 style="margin-top:4px;">
           <span class="t-en">Receive &amp; Shoot Technical Report</span>
           <span class="t-zh">接球并射门（Receive &amp; Shoot）技术报告</span>
         </h3>
         <div class="author-line"><span class="t-en">Author:</span><span class="t-zh">作者：</span> <strong>Zhu Ruijie (MC65809)</strong></div>
         <p style="font-size:0.9rem;color:var(--muted);">
-          <span class="t-en">Quantitative rolling-friction &amp; 25° camera blind-zone physics diagnosis, Track A modular waypoint pipeline &amp; landing-aware braking, Track B policy-anchored GPU RL <code>RouteStudent</code>, 15-variant Formal 40 table, 124 unit tests, and failure analysis.</span>
-          <span class="t-zh">原版物理滚动阻力与 25° 相机盲区定量诊断、路线 A 模块化路点接球与落地感知刹车、路线 B 策略锚定 GPU RL <code>RouteStudent</code>、正式 40 种子全量消融、124 项单元测试与失败剖析。</span>
+          <span class="t-en">Moving-pass experiments, finite observation history, zone and heading definitions, and all 60 final student episodes.</span><span class="t-zh">早期滚动来球实验、有限历史窗口、入区与朝向判定，以及最终学生的 60 局评测。</span>
         </p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
           <a class="btn btn-emerald btn-sm" href="assets/receive_and_shoot/Receive_and_Shoot_Technical_Report_Zhu_Ruijie_MC65809.pdf" target="_blank">Open EN PDF ↗</a>
@@ -1681,7 +1625,6 @@
     </div>
   </div>
 </section>
-
 <!-- ======================== REPRODUCTION GUIDE ======================== -->
 <section id="reproduce">
   <div class="container">
@@ -1692,131 +1635,56 @@
           <span class="t-zh">一键复现指南（原生 Linux 与 Windows WSL2）</span>
         </h2>
         <p class="lead">
-          <span class="t-en">Switch between Native Linux (Ubuntu 22.04/24.04), Windows 11 WSL2, and SHA-256 verification commands below. Full GPU training scripts and troubleshooting live in <a href="https://github.com/icarus-3/7104_Extensions/blob/main/REPRODUCTION_GUIDE.md" target="_blank" rel="noopener"><code>REPRODUCTION_GUIDE.md</code></a>.</span>
-          <span class="t-zh">在下方切换原生 Linux（Ubuntu 22.04/24.04）、Windows 11 WSL2 与 SHA-256 完整性校验命令；完整 GPU 训练脚本与排障文档见 <a href="https://github.com/icarus-3/7104_Extensions/blob/main/REPRODUCTION_GUIDE.md" target="_blank" rel="noopener"><code>REPRODUCTION_GUIDE.md</code></a>。</span>
+          <span class="t-en">Extract the offline ZIP to a short path. Use Ubuntu 24.04 x86-64 with Python 3.12 and Mesa, including WSL 2. The package supplies the Python wheels, robot assets and fonts. No CUDA required.</span><span class="t-zh">建议将离线包完整解压到短路径。需要含 Python 3.12 和 Mesa 的 Ubuntu 24.04 x86-64，可使用 WSL 2。包内含 Python 依赖、机器人资源和字体，无需 CUDA。</span>
         </p>
       </div>
     </div>
-
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+      <a class="btn btn-primary" href="https://github.com/icarus-3/7104_Extensions/releases/download/v1.0.0/7104-Q1-offline.zip"><span class="t-en">Download offline ZIP ↓</span><span class="t-zh">下载离线复现包 ↓</span></a><a class="btn btn-outline" href="https://github.com/icarus-3/7104_Extensions/blob/main/REPRODUCTION_GUIDE.md"><span class="t-en">Setup and troubleshooting</span><span class="t-zh">环境准备与排障</span></a><a class="btn btn-outline" href="https://github.com/icarus-3/7104_Extensions/tree/main/reproduce/reference"><span class="t-en">Episode records</span><span class="t-zh">逐局记录</span></a></div>
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('linux', this)">
-        <span class="t-en">Native Linux (Ubuntu + NVIDIA EGL / CPU)</span>
-        <span class="t-zh">原生 Linux（Ubuntu + NVIDIA EGL / CPU）</span>
+<span class="t-en">Ubuntu 24.04</span><span class="t-zh">Ubuntu 24.04</span>
       </button>
       <button class="tab-btn" onclick="switchTab('wsl', this)">
-        <span class="t-en">Windows 11 + WSL2 (WSLg + llvmpipe / CUDA)</span>
-        <span class="t-zh">Windows 11 + WSL2（WSLg + llvmpipe / CUDA）</span>
+<span class="t-en">Windows + WSL 2</span><span class="t-zh">Windows + WSL 2</span>
       </button>
       <button class="tab-btn" onclick="switchTab('verify', this)">
         <span class="t-en">SHA-256 Integrity Check</span>
         <span class="t-zh">SHA-256 权重与报告校验</span>
       </button>
     </div>
-
     <div id="tab-linux" class="tab-pane active">
       <div class="code-box">
         <button class="copy-btn" onclick="copyCode(this)"><span class="t-en">Copy</span><span class="t-zh">复制</span></button>
-        <pre><code># 1. System OpenGL dependencies &amp; clone repositories
-sudo apt-get update &amp;&amp; sudo apt-get install -y git python3-venv libgl1 libegl1 libgles2 libglfw3 ffmpeg
-git clone https://github.com/icarus-3/7104_Extensions.git
-git clone https://github.com/MohismLab/master_project_q1_robot_soccer.git
-cd 7104_Extensions
-bash scripts/setup_upstream_assets.sh ../master_project_q1_robot_soccer
-
-# 2. Create Python environment (MuJoCo 3.17.0 + PyTorch)
-python3 -m venv .venv &amp;&amp; source .venv/bin/activate
-pip install "mujoco==3.17.0" numpy scipy pyyaml pytest matplotlib pillow typst
-pip install torch --index-url https://download.pytorch.org/whl/cu124
-
-# 3. Verify Extension 1: DSPS Vision Student (Hardware NVIDIA EGL, 98.1% on 320 holdout)
-MUJOCO_GL=egl python experiments/dsps_gpu_rl_amp_slalom_shoot/src/accept_shoot_stage2.py \
-  --ckpt experiments/dsps_gpu_rl_amp_slalom_shoot/checkpoints/dsps_vision_student_final.pt \
-  --out /tmp/dsps_acceptance_egl.json --workers 16
-
-# 3b. Interactive 3D MuJoCo Viewer for DSPS (random 360° spawn + push)
-MUJOCO_GL=glfw python experiments/dsps_gpu_rl_amp_slalom_shoot/src/play_dsps_gui.py --mode gen --seed 9001 --idx 0
-
-# 4. Verify Extension 2: Receive &amp; Shoot RouteStudent (Unmodified upstream, 40/40 legal goals, &lt;30s CPU)
-python experiments/receive_shoot_onboard_dagger_gpu_rl/src/evaluate_zone_shoot_student.py \
-  --upstream ../master_project_q1_robot_soccer \
-  --ckpt experiments/receive_shoot_onboard_dagger_gpu_rl/checkpoints/zone_shoot_student_final.pt \
-  --split formal40 --out /tmp/zone_shoot_formal40.json
-
-# 5. Run Receive &amp; Shoot 124 modular unit tests &amp; rebuild all EN/ZH PDF reports
-PYTHONPATH=experiments/receive_shoot_waypoint_modular/src pytest -q experiments/receive_shoot_waypoint_modular/src/tests
-PYTHON_BIN=.venv/bin/python bash reports/src/compile_reports.sh</code></pre>
+        <pre><code>bash reproduce.sh</code></pre>
       </div>
     </div>
-
     <div id="tab-wsl" class="tab-pane">
       <div class="code-box">
         <button class="copy-btn" onclick="copyCode(this)"><span class="t-en">Copy</span><span class="t-zh">复制</span></button>
-        <pre><code># 0. Recommended on Windows host (C:\Users\&lt;User&gt;\.wslconfig), then run `wsl --shutdown`:
-#    [wsl2]
-#    memory=24GB
-#    processors=16
-#    swap=8GB
-
-# 1. Inside WSL2 Ubuntu: install Mesa software EGL / WSLg GL libraries &amp; clone repositories
-sudo apt-get update &amp;&amp; sudo apt-get install -y git python3-venv libgl1 libegl1 libgles2 libglx-mesa0 libglfw3 mesa-utils ffmpeg
-git clone https://github.com/icarus-3/7104_Extensions.git
-git clone https://github.com/MohismLab/master_project_q1_robot_soccer.git
-cd 7104_Extensions
-bash scripts/setup_upstream_assets.sh ../master_project_q1_robot_soccer
-
-# 2. Create Python environment (CPU wheel works out of the box; use cu124 if NVIDIA WSL driver is installed)
-python3 -m venv .venv &amp;&amp; source .venv/bin/activate
-pip install "mujoco==3.17.0" numpy scipy pyyaml pytest matplotlib pillow typst
-pip install torch --index-url https://download.pytorch.org/whl/cpu
-
-# 3. Verify Extension 1: DSPS Vision Student under WSL2 Mesa llvmpipe software EGL
-MUJOCO_GL=egl LIBGL_ALWAYS_SOFTWARE=1 MESA_GL_VERSION_OVERRIDE=4.5 \
-python experiments/dsps_gpu_rl_amp_slalom_shoot/src/accept_shoot_stage2.py \
-  --ckpt experiments/dsps_gpu_rl_amp_slalom_shoot/checkpoints/dsps_vision_student_final.pt \
-  --out /tmp/dsps_acceptance_wsl.json --workers 8 --software-gl
-
-# 3b. Interactive 3D MuJoCo Viewer via Windows 11 WSLg (DISPLAY=:0)
-LIBGL_ALWAYS_SOFTWARE=1 MUJOCO_GL=glfw \
-python experiments/dsps_gpu_rl_amp_slalom_shoot/src/play_dsps_gui.py --mode gen --seed 9001 --idx 0
-
-# 4. Verify Extension 2: Receive &amp; Shoot RouteStudent (100% CPU, zero OpenGL required, &lt;30s)
-python experiments/receive_shoot_onboard_dagger_gpu_rl/src/evaluate_zone_shoot_student.py \
-  --upstream ../master_project_q1_robot_soccer \
-  --ckpt experiments/receive_shoot_onboard_dagger_gpu_rl/checkpoints/zone_shoot_student_final.pt \
-  --split all60 --out /tmp/zone_shoot_all60_wsl.json
-
-# 5. Run 124 modular unit tests &amp; rebuild all EN/ZH PDF reports
-PYTHONPATH=experiments/receive_shoot_waypoint_modular/src pytest -q experiments/receive_shoot_waypoint_modular/src/tests
-PYTHON_BIN=.venv/bin/python bash reports/src/compile_reports.sh</code></pre>
+        <pre><code>RUN_WINDOWS.cmd</code></pre>
       </div>
     </div>
-
     <div id="tab-verify" class="tab-pane">
       <div class="code-box">
         <button class="copy-btn" onclick="copyCode(this)"><span class="t-en">Copy</span><span class="t-zh">复制</span></button>
-        <pre><code># Verify all frozen checkpoints, demo videos, and EN/ZH PDF reports against SHA256SUMS.txt
-cd 7104_Extensions
-sha256sum -c SHA256SUMS.txt</code></pre>
+        <pre><code>sha256sum --quiet -c SHA256SUMS.txt</code></pre>
       </div>
-    </div>
+    </div><p class="lead"><span class="t-en">From the extracted folder, run the Linux command or double-click <code>RUN_WINDOWS.cmd</code>. The default run simulates 810 episodes, checks the reference decisions and regenerates four PDFs in <code>runs/</code>. Read STATUS.txt and SUMMARY.txt. A score difference is reported explicitly.</span><span class="t-zh">在解压目录运行 Linux 命令，或在 Windows 双击 RUN_WINDOWS.cmd。默认运行 810 局仿真，逐局核对判定，并将四份 PDF 写入 <code>runs/</code>。请查看 STATUS.txt 和 SUMMARY.txt。若与参考分数有差异，程序会单独报告。</span></p>
   </div>
 </section>
-
 <footer>
   <div class="container">
     <strong>
       <span class="t-en">Humanoid Q1 Soccer — Showcase of Custom Extended Tasks</span>
       <span class="t-zh">启元 Q1 人形机器人足球 —— 自定义拓展成果展示</span>
     </strong><br />
-    DSPS: <strong>Long Yongtu (MC64648)</strong> &nbsp;·&nbsp; Receive &amp; Shoot: <strong>Zhu Ruijie (MC65809)</strong><br />
-    <span class="t-en">Open-source code, frozen checkpoints, videos &amp; full logs on</span>
+          <span class="t-en">Code, checkpoints and episode logs on</span><span class="t-zh">代码、权重与逐局记录见</span>
     <span class="t-zh">全部开源代码、冻结权重、演示视频与日志托管于</span>
     <a href="https://github.com/icarus-3/7104_Extensions" target="_blank" rel="noopener">github.com/icarus-3/7104_Extensions</a>
   </div>
 </footer>
-
 <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
-
 <!-- Interactive Lightbox -->
 <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
   <div class="lightbox-stage">
@@ -1830,7 +1698,6 @@ sha256sum -c SHA256SUMS.txt</code></pre>
     <button class="lb-btn" onclick="closeLightbox()">✕ <span class="t-en">Close</span><span class="t-zh">关闭</span></button>
   </div>
 </div>
-
 <script>
   // 1. Language Switcher (EN / 简体中文) with URL param & localStorage persistence
   function setLang(lang) {
@@ -1854,7 +1721,6 @@ sha256sum -c SHA256SUMS.txt</code></pre>
     else if (saved === 'zh' || saved === 'en') setLang(saved);
     else setLang('en');
   })();
-
   // 2. Reproduction OS Tabs
   function switchTab(id, btn) {
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
@@ -1862,7 +1728,6 @@ sha256sum -c SHA256SUMS.txt</code></pre>
     document.getElementById('tab-' + id).classList.add('active');
     btn.classList.add('active');
   }
-
   // 3. Copy Code with Bilingual Feedback
   function copyCode(btn) {
     const text = btn.parentElement.querySelector('pre code').innerText;
@@ -1884,7 +1749,6 @@ sha256sum -c SHA256SUMS.txt</code></pre>
       done();
     }
   }
-
   // 4. Video Group Play/Pause & Playback Speed Control
   function toggleGroupVideos(group, play) {
     const vids = document.querySelectorAll('[data-video-group="' + group + '"] video');
@@ -1902,7 +1766,6 @@ sha256sum -c SHA256SUMS.txt</code></pre>
     v.playbackRate = next;
     btn.textContent = next.toFixed(1) + '×';
   }
-
   // 5. Interactive Lightbox with Prev/Next & Keyboard Nav
   const zoomables = Array.from(document.querySelectorAll('img.zoomable'));
   let lbIndex = 0;
@@ -1929,7 +1792,6 @@ sha256sum -c SHA256SUMS.txt</code></pre>
     else if (e.key === 'ArrowRight') stepLightbox(1);
     else if (e.key === 'ArrowLeft') stepLightbox(-1);
   });
-
   // 6. Scroll Progress Bar, Back-to-Top & Nav Scroll-Spy
   const sections = ['dsps', 'receive-shoot', 'compare', 'reports', 'reproduce'].map(id => document.getElementById(id));
   const navLinks = Array.from(document.querySelectorAll('#navLinks a'));
@@ -1939,7 +1801,6 @@ sha256sum -c SHA256SUMS.txt</code></pre>
     const maxScroll = doc.scrollHeight - doc.clientHeight;
     document.getElementById('progressBar').style.width = (maxScroll > 0 ? (scrollTop / maxScroll) * 100 : 0) + '%';
     document.getElementById('backTop').classList.toggle('visible', scrollTop > 480);
-
     let current = '';
     for (const sec of sections) {
       if (sec && sec.getBoundingClientRect().top <= 130) current = '#' + sec.id;

@@ -1,0 +1,2381 @@
+{
+  "checkpoint_meta": {
+    "checkpoint": "zone_shoot_student_final.pt",
+    "sha256": "8e01735f0286e6602e6ddfdb4c2c9750d31818d48406c982516b9ed0e3294af1",
+    "format": "q1_route2_zone_gpu_v2",
+    "step": 700,
+    "train_seed": 51330001,
+    "vision_assistance": 0.0,
+    "param_count": 401238
+  },
+  "protocol": "standalone-fixed-delay-v1",
+  "referee": "ifab-inspired-single-attacker-conservative-arm-v1",
+  "splits": {
+    "original": {
+      "episodes_count": 20,
+      "controlled_entries": 19,
+      "in_zone_kicks": 15,
+      "legal_goals": 20,
+      "geom_zone_goals": 12,
+      "frontal_zone_goals": 12,
+      "falls": 1,
+      "median_frontal_heading_deg": 7.64,
+      "median_first_x5_speed_m_s": 0.862,
+      "median_last_x5_speed_m_s": 1.189,
+      "episodes": [
+        {
+          "seed": 1890000,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.20454879532570375
+            ],
+            "ball_xy": [
+              4.5,
+              0.17336802441225976
+            ],
+            "yaw": -0.03526127351434341
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 3.054,
+          "first_zone_heading_deg": 8.58,
+          "last_kick": {
+            "start_s": 4.657999999999709,
+            "start_xy": [
+              5.526577360013942,
+              -0.020607595742067417
+            ],
+            "goalward_speed_m_s": 1.5785788303316557,
+            "heading_err_rad": 0.1497907040135252
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.86,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 6.92,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 8.58,
+          "first_x5_speed_m_s": 0.709,
+          "last_x5_speed_m_s": 1.579
+        },
+        {
+          "seed": 1890001,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.11681627600555097
+            ],
+            "ball_xy": [
+              4.5,
+              -0.1514669214822022
+            ],
+            "yaw": 0.021239799806490177
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 3.704,
+          "first_zone_heading_deg": 7.71,
+          "last_kick": {
+            "start_s": 4.611999999999714,
+            "start_xy": [
+              5.435233638595055,
+              -0.2512553934166367
+            ],
+            "goalward_speed_m_s": 1.2435033900882433,
+            "heading_err_rad": 0.1345002701316484
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.96,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 7.302,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 7.71,
+          "first_x5_speed_m_s": 1.244,
+          "last_x5_speed_m_s": 1.244
+        },
+        {
+          "seed": 1890002,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.21653645799500415
+            ],
+            "ball_xy": [
+              4.5,
+              0.24021461373363429
+            ],
+            "yaw": 0.012873806715423076
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 6.126,
+          "first_zone_heading_deg": 8.22,
+          "last_kick": {
+            "start_s": 3.3259999999998553,
+            "start_xy": [
+              5.21793126708084,
+              0.15529313068799683
+            ],
+            "goalward_speed_m_s": 0.8517614853378104,
+            "heading_err_rad": 0.14354188956361646
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.14,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 7.238,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 8.22,
+          "first_x5_speed_m_s": 0.852,
+          "last_x5_speed_m_s": 0.852
+        },
+        {
+          "seed": 1890003,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.08024914304396158
+            ],
+            "ball_xy": [
+              4.5,
+              -0.0009835963305080964
+            ],
+            "yaw": -0.039206136730797994
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 3.136,
+          "first_zone_heading_deg": 3.2,
+          "last_kick": {
+            "start_s": 6.209999999999538,
+            "start_xy": [
+              6.147894467497544,
+              0.04612467418351008
+            ],
+            "goalward_speed_m_s": 1.6972171865181256,
+            "heading_err_rad": 0.006641188984801455
+          },
+          "controlled_entry": true,
+          "entry_time_s": 4.1,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 7.168,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 0.654,
+          "last_x5_speed_m_s": 1.697
+        },
+        {
+          "seed": 1890004,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.23994412664830916
+            ],
+            "ball_xy": [
+              4.5,
+              -0.3076816342266495
+            ],
+            "yaw": 0.0077878345682625486
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 6.458,
+          "first_zone_heading_deg": 0.2,
+          "last_kick": {
+            "start_s": 4.669999999999708,
+            "start_xy": [
+              5.316415234118991,
+              -0.16645258919818992
+            ],
+            "goalward_speed_m_s": 0.643816206264852,
+            "heading_err_rad": 0.003562330711233047
+          },
+          "controlled_entry": true,
+          "entry_time_s": 4.4,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 7.766,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 0.2,
+          "first_x5_speed_m_s": 0.694,
+          "last_x5_speed_m_s": 0.644
+        },
+        {
+          "seed": 1890005,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.10309096470497209
+            ],
+            "ball_xy": [
+              4.5,
+              0.03584569623016817
+            ],
+            "yaw": 0.007074785300177251
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 4.188,
+          "first_zone_heading_deg": null,
+          "last_kick": {
+            "start_s": 2.3999999999999573,
+            "start_xy": [
+              4.888409097768214,
+              0.08949543252633012
+            ],
+            "goalward_speed_m_s": 1.3799400865225582,
+            "heading_err_rad": 0.026694476283571883
+          },
+          "controlled_entry": true,
+          "entry_time_s": 2.7,
+          "in_zone_kick": false,
+          "legal_goal": true,
+          "goal_time_s": 5.574,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": null,
+          "last_x5_speed_m_s": null
+        },
+        {
+          "seed": 1890006,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.016403387124273583
+            ],
+            "ball_xy": [
+              4.5,
+              0.11135007071569622
+            ],
+            "yaw": 0.0514008767208381
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 2.104,
+          "first_zone_heading_deg": 3.17,
+          "last_kick": {
+            "start_s": 3.6939999999998148,
+            "start_xy": [
+              5.523685154941017,
+              -0.09196969985869469
+            ],
+            "goalward_speed_m_s": 1.5431855111957404,
+            "heading_err_rad": 0.06577713569796667
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.08,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 5.422,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 3.77,
+          "first_x5_speed_m_s": 0.984,
+          "last_x5_speed_m_s": 1.543
+        },
+        {
+          "seed": 1890007,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.003702497029740237
+            ],
+            "ball_xy": [
+              4.5,
+              -0.04552958273860597
+            ],
+            "yaw": -0.025330409205787746
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 4.622,
+          "first_zone_heading_deg": 2.29,
+          "last_kick": {
+            "start_s": 6.46199999999951,
+            "start_xy": [
+              6.216998981935747,
+              -0.05440786510540478
+            ],
+            "goalward_speed_m_s": 1.4524026910326413,
+            "heading_err_rad": 0.05251553911271982
+          },
+          "controlled_entry": true,
+          "entry_time_s": 4.52,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 7.52,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 0.766,
+          "last_x5_speed_m_s": 1.452
+        },
+        {
+          "seed": 1890008,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.14307036171892545
+            ],
+            "ball_xy": [
+              4.5,
+              0.23359023686879865
+            ],
+            "yaw": 0.00666694929779639
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 4.814,
+          "first_zone_heading_deg": 8.11,
+          "last_kick": {
+            "start_s": 3.6619999999998183,
+            "start_xy": [
+              5.408230465058777,
+              -0.025114351631520548
+            ],
+            "goalward_speed_m_s": 1.0686926492930853,
+            "heading_err_rad": 0.14157012819389425
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.16,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 5.982,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 8.11,
+          "first_x5_speed_m_s": 0.631,
+          "last_x5_speed_m_s": 1.069
+        },
+        {
+          "seed": 1890009,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.2391047633522352
+            ],
+            "ball_xy": [
+              4.5,
+              -0.29148886050015743
+            ],
+            "yaw": -0.04102528467292708
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 2.988,
+          "first_zone_heading_deg": null,
+          "last_kick": null,
+          "controlled_entry": false,
+          "entry_time_s": null,
+          "in_zone_kick": false,
+          "legal_goal": true,
+          "goal_time_s": 9.43,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": true,
+          "post_goal_stand_ok": false,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": null,
+          "last_x5_speed_m_s": null
+        },
+        {
+          "seed": 1890010,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.03352932311095183
+            ],
+            "ball_xy": [
+              4.5,
+              0.030433164445351407
+            ],
+            "yaw": 0.015219808768636787
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 4.454,
+          "first_zone_heading_deg": 8.59,
+          "last_kick": {
+            "start_s": 6.565999999999499,
+            "start_xy": [
+              6.67071060017987,
+              0.07751191733262171
+            ],
+            "goalward_speed_m_s": 1.0322579495684299,
+            "heading_err_rad": 0.5723319016509224
+          },
+          "controlled_entry": true,
+          "entry_time_s": 4.18,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 6.982,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 1.231,
+          "last_x5_speed_m_s": 1.032
+        },
+        {
+          "seed": 1890011,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.030427311583636485
+            ],
+            "ball_xy": [
+              4.5,
+              -0.06391173260064976
+            ],
+            "yaw": 0.027577172737633444
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 4.322,
+          "first_zone_heading_deg": null,
+          "last_kick": {
+            "start_s": 3.0159999999998894,
+            "start_xy": [
+              4.871909004756324,
+              -0.05302099579516248
+            ],
+            "goalward_speed_m_s": 0.9350821913015936,
+            "heading_err_rad": 0.013396068409169043
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.52,
+          "in_zone_kick": false,
+          "legal_goal": true,
+          "goal_time_s": 7.276,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": null,
+          "last_x5_speed_m_s": null
+        },
+        {
+          "seed": 1890012,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.1857149576972797
+            ],
+            "ball_xy": [
+              4.5,
+              -0.17378357886806745
+            ],
+            "yaw": -0.037276118993413765
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 3.924,
+          "first_zone_heading_deg": 4.03,
+          "last_kick": {
+            "start_s": 4.3899999999997386,
+            "start_xy": [
+              5.56788797839075,
+              -0.21058512947098526
+            ],
+            "goalward_speed_m_s": 1.2602403602249856,
+            "heading_err_rad": 0.0703932486328234
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.56,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 6.636,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 4.03,
+          "first_x5_speed_m_s": 1.26,
+          "last_x5_speed_m_s": 1.26
+        },
+        {
+          "seed": 1890013,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.1776705761237305
+            ],
+            "ball_xy": [
+              4.5,
+              0.14388921444361932
+            ],
+            "yaw": 0.043340754863639426
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 4.202,
+          "first_zone_heading_deg": 7.58,
+          "last_kick": {
+            "start_s": 3.9039999999997916,
+            "start_xy": [
+              5.315359884282293,
+              -0.03341868098304779
+            ],
+            "goalward_speed_m_s": 1.3616059416142876,
+            "heading_err_rad": 0.13222084555462363
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.58,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 6.29,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 7.58,
+          "first_x5_speed_m_s": 0.939,
+          "last_x5_speed_m_s": 1.362
+        },
+        {
+          "seed": 1890014,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.14803482513566307
+            ],
+            "ball_xy": [
+              4.5,
+              0.11758762256949541
+            ],
+            "yaw": -0.04410806103143087
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 4.848,
+          "first_zone_heading_deg": 8.24,
+          "last_kick": {
+            "start_s": 4.491999999999727,
+            "start_xy": [
+              5.331940355031641,
+              0.08333463734727466
+            ],
+            "goalward_speed_m_s": 0.8622682973952653,
+            "heading_err_rad": 0.1438827175463241
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.94,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 7.078,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 8.24,
+          "first_x5_speed_m_s": 0.862,
+          "last_x5_speed_m_s": 0.862
+        },
+        {
+          "seed": 1890015,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.12340889700610741
+            ],
+            "ball_xy": [
+              4.5,
+              0.17575531088952184
+            ],
+            "yaw": 0.03539728316432516
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 3.882,
+          "first_zone_heading_deg": 9.96,
+          "last_kick": {
+            "start_s": 3.701999999999814,
+            "start_xy": [
+              5.5610316227188505,
+              -0.17193105349022536
+            ],
+            "goalward_speed_m_s": 1.1245999669331788,
+            "heading_err_rad": 0.12070360163966361
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.08,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 5.626,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 6.92,
+          "first_x5_speed_m_s": 0.97,
+          "last_x5_speed_m_s": 1.125
+        },
+        {
+          "seed": 1890016,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.11699776435307002
+            ],
+            "ball_xy": [
+              4.5,
+              -0.18818534369029905
+            ],
+            "yaw": -0.028358337115847343
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 3.72,
+          "first_zone_heading_deg": null,
+          "last_kick": null,
+          "controlled_entry": true,
+          "entry_time_s": 3.88,
+          "in_zone_kick": false,
+          "legal_goal": true,
+          "goal_time_s": 7.262,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": null,
+          "last_x5_speed_m_s": null
+        },
+        {
+          "seed": 1890017,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.20086665993830471
+            ],
+            "ball_xy": [
+              4.5,
+              0.28061913290930207
+            ],
+            "yaw": 0.04665394036843814
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 4.336,
+          "first_zone_heading_deg": 5.92,
+          "last_kick": {
+            "start_s": 3.4159999999998454,
+            "start_xy": [
+              5.4713588118669305,
+              -0.040826377735486745
+            ],
+            "goalward_speed_m_s": 1.1894872898038964,
+            "heading_err_rad": 0.07678470399298626
+          },
+          "controlled_entry": true,
+          "entry_time_s": 2.92,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 5.258,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 4.4,
+          "first_x5_speed_m_s": 0.649,
+          "last_x5_speed_m_s": 1.189
+        },
+        {
+          "seed": 1890018,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.02707460068894535
+            ],
+            "ball_xy": [
+              4.5,
+              -0.04728810490100774
+            ],
+            "yaw": 0.04174468923914031
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 5.128,
+          "first_zone_heading_deg": null,
+          "last_kick": {
+            "start_s": 2.5499999999999408,
+            "start_xy": [
+              4.731741237220742,
+              0.010132479950205928
+            ],
+            "goalward_speed_m_s": 0.8820147640124921,
+            "heading_err_rad": 0.03402655045750952
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.18,
+          "in_zone_kick": false,
+          "legal_goal": true,
+          "goal_time_s": 6.22,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": null,
+          "last_x5_speed_m_s": null
+        },
+        {
+          "seed": 1890019,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.17955656127560105
+            ],
+            "ball_xy": [
+              4.5,
+              -0.13474201551404738
+            ],
+            "yaw": -0.054612525063535367
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 3.402,
+          "first_zone_heading_deg": 10.36,
+          "last_kick": {
+            "start_s": 4.325999999999746,
+            "start_xy": [
+              5.263497700269144,
+              -0.1840393608582823
+            ],
+            "goalward_speed_m_s": 1.037254105142497,
+            "heading_err_rad": 0.1808067942383463
+          },
+          "controlled_entry": true,
+          "entry_time_s": 4.16,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 6.932,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 10.36,
+          "first_x5_speed_m_s": 1.037,
+          "last_x5_speed_m_s": 1.037
+        }
+      ]
+    },
+    "held": {
+      "episodes_count": 20,
+      "controlled_entries": 20,
+      "in_zone_kicks": 13,
+      "legal_goals": 20,
+      "geom_zone_goals": 8,
+      "frontal_zone_goals": 8,
+      "falls": 0,
+      "median_frontal_heading_deg": 8.79,
+      "median_first_x5_speed_m_s": 0.784,
+      "median_last_x5_speed_m_s": 1.201,
+      "episodes": [
+        {
+          "seed": 1891000,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.22493744915692881
+            ],
+            "ball_xy": [
+              4.5,
+              0.1993296400034978
+            ],
+            "yaw": 0.04873284667395391
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 2.454,
+          "first_zone_heading_deg": 2.49,
+          "last_kick": {
+            "start_s": 3.3599999999998515,
+            "start_xy": [
+              5.2259071472849135,
+              0.016265664339293405
+            ],
+            "goalward_speed_m_s": 1.6101055002950737,
+            "heading_err_rad": 0.04341352839638987
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.2,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 5.76,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 2.49,
+          "first_x5_speed_m_s": 0.659,
+          "last_x5_speed_m_s": 1.61
+        },
+        {
+          "seed": 1891001,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.22796289110712836
+            ],
+            "ball_xy": [
+              4.5,
+              0.2618561150740423
+            ],
+            "yaw": -0.037395581471428414
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 4.536,
+          "first_zone_heading_deg": 8.09,
+          "last_kick": {
+            "start_s": 4.083999999999772,
+            "start_xy": [
+              5.896691996888528,
+              -0.09231461055019015
+            ],
+            "goalward_speed_m_s": 1.1560020934870952,
+            "heading_err_rad": 0.12592372018258632
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.04,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 5.516,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 1.392,
+          "last_x5_speed_m_s": 1.156
+        },
+        {
+          "seed": 1891002,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.10982210915100676
+            ],
+            "ball_xy": [
+              4.5,
+              0.12725141878796892
+            ],
+            "yaw": -0.019701158711248154
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 5.464,
+          "first_zone_heading_deg": 9.22,
+          "last_kick": {
+            "start_s": 5.981999999999563,
+            "start_xy": [
+              6.290375684295882,
+              -0.09372773122902713
+            ],
+            "goalward_speed_m_s": 1.2235937704973703,
+            "heading_err_rad": 0.04419585284788144
+          },
+          "controlled_entry": true,
+          "entry_time_s": 4.2,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 6.888,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 0.468,
+          "last_x5_speed_m_s": 1.224
+        },
+        {
+          "seed": 1891003,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.12771849315725048
+            ],
+            "ball_xy": [
+              4.5,
+              -0.1712172244091729
+            ],
+            "yaw": 0.04750330704114091
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 2.864,
+          "first_zone_heading_deg": 3.43,
+          "last_kick": {
+            "start_s": 6.119999999999548,
+            "start_xy": [
+              5.784185804238036,
+              -0.1257212092573857
+            ],
+            "goalward_speed_m_s": 1.5134225326553385,
+            "heading_err_rad": 0.14377827820362707
+          },
+          "controlled_entry": true,
+          "entry_time_s": 4.46,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 7.716,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 8.24,
+          "first_x5_speed_m_s": 0.715,
+          "last_x5_speed_m_s": 1.513
+        },
+        {
+          "seed": 1891004,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.017532421276126753
+            ],
+            "ball_xy": [
+              4.5,
+              -0.09591731664390575
+            ],
+            "yaw": 0.03763045738951149
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 4.818,
+          "first_zone_heading_deg": null,
+          "last_kick": {
+            "start_s": 3.317999999999856,
+            "start_xy": [
+              4.907101244180268,
+              -0.04658126593446147
+            ],
+            "goalward_speed_m_s": 0.9064586896022389,
+            "heading_err_rad": 0.02087801611230682
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.76,
+          "in_zone_kick": false,
+          "legal_goal": true,
+          "goal_time_s": 7.622,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": null,
+          "last_x5_speed_m_s": null
+        },
+        {
+          "seed": 1891005,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.030585399046702044
+            ],
+            "ball_xy": [
+              4.5,
+              0.05461125680235476
+            ],
+            "yaw": 0.01941061423554511
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 4.642,
+          "first_zone_heading_deg": 4.71,
+          "last_kick": {
+            "start_s": 4.5359999999997225,
+            "start_xy": [
+              5.438594821800885,
+              0.009669614967803159
+            ],
+            "goalward_speed_m_s": 1.1229537399395033,
+            "heading_err_rad": 0.0821625626977132
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.96,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 6.778,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 4.71,
+          "first_x5_speed_m_s": 1.123,
+          "last_x5_speed_m_s": 1.123
+        },
+        {
+          "seed": 1891006,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.0939598451005795
+            ],
+            "ball_xy": [
+              4.5,
+              -0.1499415199513229
+            ],
+            "yaw": 0.031401755208675546
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 2.114,
+          "first_zone_heading_deg": 10.11,
+          "last_kick": {
+            "start_s": 4.687999999999706,
+            "start_xy": [
+              5.632470101013158,
+              -0.25113303506701085
+            ],
+            "goalward_speed_m_s": 1.5281434731288062,
+            "heading_err_rad": 0.17643885210331373
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.62,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 6.648,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 10.11,
+          "first_x5_speed_m_s": 1.528,
+          "last_x5_speed_m_s": 1.528
+        },
+        {
+          "seed": 1891007,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.08566274010216474
+            ],
+            "ball_xy": [
+              4.5,
+              0.1807627389425336
+            ],
+            "yaw": 0.01828313128553926
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 3.02,
+          "first_zone_heading_deg": 4.17,
+          "last_kick": {
+            "start_s": 5.46399999999962,
+            "start_xy": [
+              6.162961776880273,
+              -0.08698692942706765
+            ],
+            "goalward_speed_m_s": 1.0874588540233983,
+            "heading_err_rad": 0.016264964628843692
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.66,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 6.7,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 1.557,
+          "last_x5_speed_m_s": 1.087
+        },
+        {
+          "seed": 1891008,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.06944563271039417
+            ],
+            "ball_xy": [
+              4.5,
+              0.035274527854146656
+            ],
+            "yaw": -0.017508281229413447
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 2.354,
+          "first_zone_heading_deg": 6.54,
+          "last_kick": {
+            "start_s": 6.493999999999507,
+            "start_xy": [
+              6.969088194367506,
+              0.10918455401668402
+            ],
+            "goalward_speed_m_s": 0.20618581840990896,
+            "heading_err_rad": 1.846612030707035
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.82,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 6.632,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 0.57,
+          "last_x5_speed_m_s": 0.206
+        },
+        {
+          "seed": 1891009,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.06023970415405419
+            ],
+            "ball_xy": [
+              4.5,
+              -0.02845276459925411
+            ],
+            "yaw": 0.04621828113150283
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 3.434,
+          "first_zone_heading_deg": 8.95,
+          "last_kick": {
+            "start_s": 5.6499999999996,
+            "start_xy": [
+              6.020771248330701,
+              -0.17990071563055546
+            ],
+            "goalward_speed_m_s": 1.3346630351857618,
+            "heading_err_rad": 0.0865978960080845
+          },
+          "controlled_entry": true,
+          "entry_time_s": 4.34,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 6.822,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 0.72,
+          "last_x5_speed_m_s": 1.335
+        },
+        {
+          "seed": 1891010,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.05463351174986253
+            ],
+            "ball_xy": [
+              4.5,
+              0.01897869920049522
+            ],
+            "yaw": -0.013373295322619036
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 4.544,
+          "first_zone_heading_deg": 6.37,
+          "last_kick": {
+            "start_s": 3.217999999999867,
+            "start_xy": [
+              5.222661964265989,
+              -0.18872019071489365
+            ],
+            "goalward_speed_m_s": 0.8171806595701402,
+            "heading_err_rad": 0.11120328688933988
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.1,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 6.1,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 6.37,
+          "first_x5_speed_m_s": 0.656,
+          "last_x5_speed_m_s": 0.817
+        },
+        {
+          "seed": 1891011,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.078280546547597
+            ],
+            "ball_xy": [
+              4.5,
+              -0.15385357452616386
+            ],
+            "yaw": -0.023216077811726625
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 3.83,
+          "first_zone_heading_deg": null,
+          "last_kick": {
+            "start_s": 3.019999999999889,
+            "start_xy": [
+              4.887980402515998,
+              -0.13888339913038283
+            ],
+            "goalward_speed_m_s": 0.6910492118453908,
+            "heading_err_rad": 0.005551440008547272
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.54,
+          "in_zone_kick": false,
+          "legal_goal": true,
+          "goal_time_s": 7.436,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": null,
+          "last_x5_speed_m_s": null
+        },
+        {
+          "seed": 1891012,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.2207117090087273
+            ],
+            "ball_xy": [
+              4.5,
+              -0.2058186068969705
+            ],
+            "yaw": 0.025784853618782556
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 3.35,
+          "first_zone_heading_deg": 10.65,
+          "last_kick": {
+            "start_s": 4.915999999999681,
+            "start_xy": [
+              5.720640810897079,
+              -0.29793760174975614
+            ],
+            "goalward_speed_m_s": 1.1778148974067546,
+            "heading_err_rad": 0.16290353610854374
+          },
+          "controlled_entry": true,
+          "entry_time_s": 4.08,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 6.792,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 9.33,
+          "first_x5_speed_m_s": 0.705,
+          "last_x5_speed_m_s": 1.178
+        },
+        {
+          "seed": 1891013,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.19126907762401585
+            ],
+            "ball_xy": [
+              4.5,
+              -0.19905941617701994
+            ],
+            "yaw": 0.05072691051151381
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 3.12,
+          "first_zone_heading_deg": null,
+          "last_kick": {
+            "start_s": 3.753999999999808,
+            "start_xy": [
+              4.962028335810069,
+              -0.19177131897856772
+            ],
+            "goalward_speed_m_s": 0.6843015398895165,
+            "heading_err_rad": 0.062319421814452394
+          },
+          "controlled_entry": true,
+          "entry_time_s": 4.08,
+          "in_zone_kick": false,
+          "legal_goal": true,
+          "goal_time_s": 7.588,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": null,
+          "last_x5_speed_m_s": null
+        },
+        {
+          "seed": 1891014,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.06221890699037766
+            ],
+            "ball_xy": [
+              4.5,
+              -0.0938568676785245
+            ],
+            "yaw": 0.048494134198933135
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 3.548,
+          "first_zone_heading_deg": null,
+          "last_kick": {
+            "start_s": 3.037999999999887,
+            "start_xy": [
+              4.89673181157163,
+              -0.07480444719915154
+            ],
+            "goalward_speed_m_s": 0.6935418304442369,
+            "heading_err_rad": 0.003179213361941713
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.5,
+          "in_zone_kick": false,
+          "legal_goal": true,
+          "goal_time_s": 7.144,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": null,
+          "last_x5_speed_m_s": null
+        },
+        {
+          "seed": 1891015,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.03597608719203735
+            ],
+            "ball_xy": [
+              4.5,
+              0.004316230359754342
+            ],
+            "yaw": 0.023752973093046352
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 3.306,
+          "first_zone_heading_deg": 10.01,
+          "last_kick": {
+            "start_s": 5.117999999999658,
+            "start_xy": [
+              5.683170279297242,
+              -0.2027383288566277
+            ],
+            "goalward_speed_m_s": 1.5897934405790046,
+            "heading_err_rad": 0.1747281001419273
+          },
+          "controlled_entry": true,
+          "entry_time_s": 4.12,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 6.774,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 10.01,
+          "first_x5_speed_m_s": 0.672,
+          "last_x5_speed_m_s": 1.59
+        },
+        {
+          "seed": 1891016,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.12154265407714201
+            ],
+            "ball_xy": [
+              4.5,
+              -0.07877406890877725
+            ],
+            "yaw": -0.007500408563074948
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 5.272,
+          "first_zone_heading_deg": null,
+          "last_kick": {
+            "start_s": 5.749999999999589,
+            "start_xy": [
+              6.121093722444009,
+              -0.07755288632569944
+            ],
+            "goalward_speed_m_s": 1.243895761273143,
+            "heading_err_rad": 0.019012810805315528
+          },
+          "controlled_entry": true,
+          "entry_time_s": 4.04,
+          "in_zone_kick": false,
+          "legal_goal": true,
+          "goal_time_s": 6.952,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 0.895,
+          "last_x5_speed_m_s": 1.244
+        },
+        {
+          "seed": 1891017,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.16391766550661382
+            ],
+            "ball_xy": [
+              4.5,
+              -0.250263711812888
+            ],
+            "yaw": 0.023100289788842494
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 5.92,
+          "first_zone_heading_deg": null,
+          "last_kick": {
+            "start_s": 5.671999999999597,
+            "start_xy": [
+              5.983925089382143,
+              -0.30617077911112883
+            ],
+            "goalward_speed_m_s": 1.1350826827013494,
+            "heading_err_rad": 0.19916865617075116
+          },
+          "controlled_entry": true,
+          "entry_time_s": 4.16,
+          "in_zone_kick": false,
+          "legal_goal": true,
+          "goal_time_s": 7.228,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 0.977,
+          "last_x5_speed_m_s": 1.135
+        },
+        {
+          "seed": 1891018,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.09925379720502273
+            ],
+            "ball_xy": [
+              4.5,
+              -0.0932617522005665
+            ],
+            "yaw": -0.04284228746218908
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 3.952,
+          "first_zone_heading_deg": null,
+          "last_kick": {
+            "start_s": 4.387999999999739,
+            "start_xy": [
+              5.14874415904976,
+              -0.13380533090500582
+            ],
+            "goalward_speed_m_s": 1.0627323805796747,
+            "heading_err_rad": 0.15992696533989514
+          },
+          "controlled_entry": true,
+          "entry_time_s": 4.4,
+          "in_zone_kick": false,
+          "legal_goal": true,
+          "goal_time_s": 7.176,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 1.063,
+          "last_x5_speed_m_s": 1.063
+        },
+        {
+          "seed": 1891019,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.19085364224307588
+            ],
+            "ball_xy": [
+              4.5,
+              -0.1466168971073698
+            ],
+            "yaw": -0.011354102392707857
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 2.006,
+          "first_zone_heading_deg": 9.44,
+          "last_kick": {
+            "start_s": 5.321999999999636,
+            "start_xy": [
+              5.7620285584576045,
+              -0.27972651268754223
+            ],
+            "goalward_speed_m_s": 1.6618011848214596,
+            "heading_err_rad": 0.1647464943956966
+          },
+          "controlled_entry": true,
+          "entry_time_s": 4.2,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 6.96,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 9.44,
+          "first_x5_speed_m_s": 0.848,
+          "last_x5_speed_m_s": 1.662
+        }
+      ]
+    },
+    "dev": {
+      "episodes_count": 20,
+      "controlled_entries": 19,
+      "in_zone_kicks": 16,
+      "legal_goals": 20,
+      "geom_zone_goals": 11,
+      "frontal_zone_goals": 11,
+      "falls": 0,
+      "median_frontal_heading_deg": 6.91,
+      "median_first_x5_speed_m_s": 0.815,
+      "median_last_x5_speed_m_s": 1.207,
+      "episodes": [
+        {
+          "seed": 1892000,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.13809657270927092
+            ],
+            "ball_xy": [
+              4.5,
+              -0.2043954166302948
+            ],
+            "yaw": -0.03542755309927546
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 3.838,
+          "first_zone_heading_deg": null,
+          "last_kick": {
+            "start_s": 3.0519999999998855,
+            "start_xy": [
+              4.810669840416046,
+              -0.17822396243537392
+            ],
+            "goalward_speed_m_s": 0.7177609348134254,
+            "heading_err_rad": 0.040089419700862786
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.64,
+          "in_zone_kick": false,
+          "legal_goal": true,
+          "goal_time_s": 7.06,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": null,
+          "last_x5_speed_m_s": null
+        },
+        {
+          "seed": 1892001,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.03325673399708429
+            ],
+            "ball_xy": [
+              4.5,
+              0.07224008820451491
+            ],
+            "yaw": -0.018840258048769126
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 5.104,
+          "first_zone_heading_deg": 2.99,
+          "last_kick": {
+            "start_s": 5.865999999999576,
+            "start_xy": [
+              6.518323780985795,
+              0.15911664951221838
+            ],
+            "goalward_speed_m_s": 0.8955257386778013,
+            "heading_err_rad": 0.49918658214516043
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.86,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 6.542,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 0.933,
+          "last_x5_speed_m_s": 0.896
+        },
+        {
+          "seed": 1892002,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.033760901830255347
+            ],
+            "ball_xy": [
+              4.5,
+              -0.0473222733536853
+            ],
+            "yaw": 0.01734159054703003
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 1.856,
+          "first_zone_heading_deg": null,
+          "last_kick": {
+            "start_s": 5.413999999999626,
+            "start_xy": [
+              6.032791022217256,
+              0.11519575150956674
+            ],
+            "goalward_speed_m_s": 1.877357572132639,
+            "heading_err_rad": 0.35086236894071715
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.88,
+          "in_zone_kick": false,
+          "legal_goal": true,
+          "goal_time_s": 6.512,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 0.958,
+          "last_x5_speed_m_s": 1.877
+        },
+        {
+          "seed": 1892003,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.15262263281010646
+            ],
+            "ball_xy": [
+              4.5,
+              -0.154830180347699
+            ],
+            "yaw": 0.015900832039547445
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 2.234,
+          "first_zone_heading_deg": null,
+          "last_kick": {
+            "start_s": 5.267999999999642,
+            "start_xy": [
+              6.025769770786565,
+              -0.5035348292404752
+            ],
+            "goalward_speed_m_s": 0.9264098871617034,
+            "heading_err_rad": 0.13079896385531842
+          },
+          "controlled_entry": false,
+          "entry_time_s": null,
+          "in_zone_kick": false,
+          "legal_goal": true,
+          "goal_time_s": 6.778,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 0.778,
+          "last_x5_speed_m_s": 0.926
+        },
+        {
+          "seed": 1892004,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.12830194716665883
+            ],
+            "ball_xy": [
+              4.5,
+              0.20721174484402663
+            ],
+            "yaw": 0.04005709941707925
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 3.702,
+          "first_zone_heading_deg": 1.12,
+          "last_kick": {
+            "start_s": 4.243999999999755,
+            "start_xy": [
+              5.872257072915354,
+              -0.034941575896846724
+            ],
+            "goalward_speed_m_s": 1.429748951761174,
+            "heading_err_rad": 0.012585175762799643
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.24,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 5.402,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 0.639,
+          "last_x5_speed_m_s": 1.43
+        },
+        {
+          "seed": 1892005,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.11572499168213013
+            ],
+            "ball_xy": [
+              4.5,
+              0.07596072915077887
+            ],
+            "yaw": 0.014256345460967941
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 3.044,
+          "first_zone_heading_deg": 13.32,
+          "last_kick": {
+            "start_s": 4.6899999999997055,
+            "start_xy": [
+              5.794601644327532,
+              -0.22258138318835077
+            ],
+            "goalward_speed_m_s": 1.2686832530332492,
+            "heading_err_rad": 0.21172499133153033
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.82,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 6.234,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 12.13,
+          "first_x5_speed_m_s": 1.109,
+          "last_x5_speed_m_s": 1.269
+        },
+        {
+          "seed": 1892006,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.11394173463017604
+            ],
+            "ball_xy": [
+              4.5,
+              0.028151735463418828
+            ],
+            "yaw": -0.02796863229739502
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 4.926,
+          "first_zone_heading_deg": 7.76,
+          "last_kick": {
+            "start_s": 4.225999999999757,
+            "start_xy": [
+              5.537598039909159,
+              -0.10520520279160497
+            ],
+            "goalward_speed_m_s": 1.2088950656191868,
+            "heading_err_rad": 0.13669449452401
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.5,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 6.348,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 7.83,
+          "first_x5_speed_m_s": 0.851,
+          "last_x5_speed_m_s": 1.209
+        },
+        {
+          "seed": 1892007,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.22277162218350238
+            ],
+            "ball_xy": [
+              4.5,
+              -0.1999836671563929
+            ],
+            "yaw": 0.05177565870305705
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 3.43,
+          "first_zone_heading_deg": null,
+          "last_kick": {
+            "start_s": 3.0059999999998905,
+            "start_xy": [
+              4.804978719874767,
+              -0.14920859877599943
+            ],
+            "goalward_speed_m_s": 0.5729708284228817,
+            "heading_err_rad": 0.025809922214807112
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.76,
+          "in_zone_kick": false,
+          "legal_goal": true,
+          "goal_time_s": 7.964,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": null,
+          "last_x5_speed_m_s": null
+        },
+        {
+          "seed": 1892008,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.21102630787479665
+            ],
+            "ball_xy": [
+              4.5,
+              0.254621220052072
+            ],
+            "yaw": -0.038412255964541536
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 4.82,
+          "first_zone_heading_deg": 5.45,
+          "last_kick": {
+            "start_s": 3.571999999999828,
+            "start_xy": [
+              5.340867159734874,
+              0.003962170406617249
+            ],
+            "goalward_speed_m_s": 1.0924586786052968,
+            "heading_err_rad": 0.0950364412376491
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.3,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 5.966,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 5.45,
+          "first_x5_speed_m_s": 0.925,
+          "last_x5_speed_m_s": 1.092
+        },
+        {
+          "seed": 1892009,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.16663478590468606
+            ],
+            "ball_xy": [
+              4.5,
+              0.15393098233801714
+            ],
+            "yaw": 0.03439817781942974
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 2.798,
+          "first_zone_heading_deg": 4.75,
+          "last_kick": {
+            "start_s": 5.0259999999996685,
+            "start_xy": [
+              5.987697652426422,
+              0.11060619464440367
+            ],
+            "goalward_speed_m_s": 1.2255907509945607,
+            "heading_err_rad": 0.10690973013887857
+          },
+          "controlled_entry": true,
+          "entry_time_s": 4.06,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 6.202,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 0.481,
+          "last_x5_speed_m_s": 1.226
+        },
+        {
+          "seed": 1892010,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.009842058921136876
+            ],
+            "ball_xy": [
+              4.5,
+              -0.05502820938135053
+            ],
+            "yaw": -0.01810894879735489
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 4.73,
+          "first_zone_heading_deg": 3.51,
+          "last_kick": {
+            "start_s": 5.6619999999995985,
+            "start_xy": [
+              5.835881300712036,
+              -0.05466102435459338
+            ],
+            "goalward_speed_m_s": 1.2182995687803904,
+            "heading_err_rad": 0.061333994111663084
+          },
+          "controlled_entry": true,
+          "entry_time_s": 4.06,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 7.358,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 3.51,
+          "first_x5_speed_m_s": 1.218,
+          "last_x5_speed_m_s": 1.218
+        },
+        {
+          "seed": 1892011,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.21868154410220397
+            ],
+            "ball_xy": [
+              4.5,
+              -0.24564471440380864
+            ],
+            "yaw": -0.029457515685912008
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 3.5,
+          "first_zone_heading_deg": 10.92,
+          "last_kick": {
+            "start_s": 5.563999999999609,
+            "start_xy": [
+              5.925287365329522,
+              -0.32544501831005535
+            ],
+            "goalward_speed_m_s": 1.2038180137194567,
+            "heading_err_rad": 0.19294126173788712
+          },
+          "controlled_entry": true,
+          "entry_time_s": 4.12,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 7.012,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 0.755,
+          "last_x5_speed_m_s": 1.204
+        },
+        {
+          "seed": 1892012,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.04200567677116904
+            ],
+            "ball_xy": [
+              4.5,
+              -0.10600338655461232
+            ],
+            "yaw": 0.04891043382560372
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 3.972,
+          "first_zone_heading_deg": 7.67,
+          "last_kick": {
+            "start_s": 5.3619999999996315,
+            "start_xy": [
+              5.698388586538063,
+              -0.13082997016026893
+            ],
+            "goalward_speed_m_s": 1.4371074982406415,
+            "heading_err_rad": 0.13393519653886005
+          },
+          "controlled_entry": true,
+          "entry_time_s": 4.06,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 7.068,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 7.67,
+          "first_x5_speed_m_s": 1.437,
+          "last_x5_speed_m_s": 1.437
+        },
+        {
+          "seed": 1892013,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.08056405323939819
+            ],
+            "ball_xy": [
+              4.5,
+              -0.01824918350638921
+            ],
+            "yaw": 0.0019530202582124095
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 4.322,
+          "first_zone_heading_deg": 3.79,
+          "last_kick": {
+            "start_s": 6.091999999999551,
+            "start_xy": [
+              5.805167790395883,
+              0.1242047991698035
+            ],
+            "goalward_speed_m_s": 1.787314567667463,
+            "heading_err_rad": 0.14456746727838807
+          },
+          "controlled_entry": true,
+          "entry_time_s": 4.32,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 7.416,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 8.28,
+          "first_x5_speed_m_s": 0.661,
+          "last_x5_speed_m_s": 1.787
+        },
+        {
+          "seed": 1892014,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.12563824894663828
+            ],
+            "ball_xy": [
+              4.5,
+              0.03817232661859607
+            ],
+            "yaw": 0.04443723622953392
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 4.508,
+          "first_zone_heading_deg": 2.1,
+          "last_kick": {
+            "start_s": 4.151999999999765,
+            "start_xy": [
+              5.432581795944185,
+              -0.15913627604385938
+            ],
+            "goalward_speed_m_s": 1.1071582009386196,
+            "heading_err_rad": 0.11870366999984344
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.62,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 6.492,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 6.8,
+          "first_x5_speed_m_s": 0.358,
+          "last_x5_speed_m_s": 1.107
+        },
+        {
+          "seed": 1892015,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.20706613415546968
+            ],
+            "ball_xy": [
+              4.5,
+              -0.2219953391389513
+            ],
+            "yaw": 0.016107764173672233
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 4.49,
+          "first_zone_heading_deg": 2.07,
+          "last_kick": {
+            "start_s": 5.433999999999624,
+            "start_xy": [
+              5.693450778611179,
+              -0.20894257542832573
+            ],
+            "goalward_speed_m_s": 0.6562390093820321,
+            "heading_err_rad": 0.14012634847920563
+          },
+          "controlled_entry": true,
+          "entry_time_s": 4.1,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 7.846,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 8.03,
+          "first_x5_speed_m_s": 0.978,
+          "last_x5_speed_m_s": 0.656
+        },
+        {
+          "seed": 1892016,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.20330540775133427
+            ],
+            "ball_xy": [
+              4.5,
+              0.20937335817929525
+            ],
+            "yaw": 0.044095364633328075
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 2.386,
+          "first_zone_heading_deg": 2.66,
+          "last_kick": {
+            "start_s": 4.051999999999776,
+            "start_xy": [
+              5.626515479566455,
+              -0.08595051833127469
+            ],
+            "goalward_speed_m_s": 1.7151331518387927,
+            "heading_err_rad": 0.06557286212056153
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.32,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 5.562,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 3.76,
+          "first_x5_speed_m_s": 0.569,
+          "last_x5_speed_m_s": 1.715
+        },
+        {
+          "seed": 1892017,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              -0.13922370804940204
+            ],
+            "ball_xy": [
+              4.5,
+              -0.09427950955599468
+            ],
+            "yaw": -0.051691199936897525
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 4.932,
+          "first_zone_heading_deg": 12.0,
+          "last_kick": {
+            "start_s": 5.00999999999967,
+            "start_xy": [
+              5.9471762558863235,
+              -0.31509618357551217
+            ],
+            "goalward_speed_m_s": 1.03392098014629,
+            "heading_err_rad": 0.15691541315277868
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.74,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 6.41,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 0.671,
+          "last_x5_speed_m_s": 1.034
+        },
+        {
+          "seed": 1892018,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.2066895459757131
+            ],
+            "ball_xy": [
+              4.5,
+              0.20716562234624916
+            ],
+            "yaw": -0.0017183416061456874
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 6.03,
+          "first_zone_heading_deg": 1.53,
+          "last_kick": {
+            "start_s": 5.059999999999665,
+            "start_xy": [
+              5.595759071181588,
+              -0.02376122740282965
+            ],
+            "goalward_speed_m_s": 1.1044546537363433,
+            "heading_err_rad": 0.026724378640697963
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.9,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 7.244,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 1.53,
+          "first_x5_speed_m_s": 1.104,
+          "last_x5_speed_m_s": 1.104
+        },
+        {
+          "seed": 1892019,
+          "layout": {
+            "robot_xy": [
+              3.8,
+              0.013758233654808438
+            ],
+            "ball_xy": [
+              4.5,
+              -0.058152976567309514
+            ],
+            "yaw": 0.003704787723748819
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "max_continuous_control_s": 5.504,
+          "first_zone_heading_deg": 6.91,
+          "last_kick": {
+            "start_s": 4.575999999999718,
+            "start_xy": [
+              5.4338290564526295,
+              -0.18728634527335333
+            ],
+            "goalward_speed_m_s": 0.7038671235725232,
+            "heading_err_rad": 0.1206853394109444
+          },
+          "controlled_entry": true,
+          "entry_time_s": 3.94,
+          "in_zone_kick": true,
+          "legal_goal": true,
+          "goal_time_s": 7.91,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 6.91,
+          "first_x5_speed_m_s": 0.704,
+          "last_x5_speed_m_s": 0.704
+        }
+      ]
+    }
+  }
+}

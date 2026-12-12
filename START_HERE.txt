@@ -1,0 +1,29 @@
+Q1 SOCCER   /   RUN THE FROZEN POLICIES   /   复现说明
+
+Windows 11 + WSL 2
+  1. Extract the entire ZIP to a short local path such as C:\Q1.
+  2. Double-click RUN_WINDOWS.cmd. It tries Ubuntu and Ubuntu-24.04.
+  3. Open the latest folder in runs. Read STATUS.txt and SUMMARY.txt.
+     Page 3 of each PDF gives the new measurements.
+
+Ubuntu 24.04 x86-64
+  Open a terminal in this folder and run
+      bash reproduce.sh
+
+First use
+  Requires Ubuntu 24.04 x86-64 with Python 3.12, venv, Mesa EGL and llvmpipe.
+  Allow at least 5 GB of temporary disk space. The offline edition includes the
+  Python packages, frozen weights, assets and fonts. No CUDA or GPU is needed.
+  For Ubuntu without these system components, install them once in Ubuntu
+      sudo apt-get update
+      sudo apt-get install -y python3.12 python3.12-venv libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri
+  If Ubuntu is not installed, see REPRODUCTION_GUIDE.md first.
+  On a smaller machine run bash reproduce.sh --workers 4
+  No action is required between suites. Keep the console open until it exits.
+
+Windows 请先安装 WSL 2 与 Ubuntu 24.04，完整解压到短路径，双击 RUN_WINDOWS.cmd。
+Linux 在本目录执行 bash reproduce.sh。默认实跑 810 局，不需要独立显卡或 CUDA。
+离线包提供全部 Python 依赖，系统仍需 Python 3.12 和 Mesa。缺少系统组件时请先执行上方安装命令。
+在 runs 最新子目录打开 STATUS.txt、SUMMARY.txt 和论文第 3 页。
+分数差异会在 comparison.json 列出。--rebuild 只重建论文，--check 只做预检。
+第 4 页保留旧环境记录。完整说明见 README_zh.md 和 REPRODUCTION_GUIDE.md。

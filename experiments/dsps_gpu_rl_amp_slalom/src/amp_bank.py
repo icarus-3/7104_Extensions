@@ -3,7 +3,7 @@
 Combines three complementary 50 Hz Q1 motion sources into a single GPU tensor bank:
   1. Nominal physics-verified dribble trajectory (+ L/R mirror) on this exact PD plant
   2. Pole-weaving mocap references: straight, left_turn, right_turn (+ L/R mirrors)
-  3. 23 Q1 soccer CSV clips (walks, turns +-45/90/135/180, side-steps, back-walk, kicks)
+  3. 22 Q1 soccer CSV clips (walks, turns +-45/90/135/180, side-steps, back-walk, kicks)
 
 All quaternions are standardized to MuJoCo WXYZ order and all AMP features are computed
 in the robot pelvis local frame (53-dim per frame -> 106-dim transition pairs (s_t, s_{t+1})).
@@ -142,7 +142,7 @@ class Q1AMPBank:
             clips.append((0.20, *mirror_clip(z, q_wxyz, v_local, w_local, q_dof, dq_dof), True))
 
         # 2. Pole-weaving mocap references (straight, left_turn, right_turn)
-        ref_dir = repo_root / "upstream/courses/pole-weaving/pole_task/data/references"
+        ref_dir = repo_root / "experiments/dsps_gpu_rl_amp_slalom/plant/references"
         for name, w_clip in [("straight.npz", 0.05), ("left_turn.npz", 0.05), ("right_turn.npz", 0.05)]:
             p = ref_dir / name
             if p.is_file():
@@ -164,9 +164,11 @@ class Q1AMPBank:
                 clips.append((w_clip, z, q_wxyz, v_local, w_local, q_dof, dq_dof, True))
                 clips.append((w_clip, *mirror_clip(z, q_wxyz, v_local, w_local, q_dof, dq_dof), True))
 
-        # 3. 23 Q1 soccer CSV clips (turns +-45/90/135/180, sidesteps, walks, kicks)
-        csv_dir = repo_root / "upstream/shared/q1-mujoco/data/q1"
+        # 3. 22 Q1 soccer CSV clips (turns +-45/90/135/180, sidesteps, walks, kicks)
+        csv_dir = repo_root / "experiments/receive_shoot_waypoint_modular/src/vendor/expert/data/q1"
         csv_files = sorted(p for p in csv_dir.glob("*.csv") if not p.name.startswith("."))
+        if len(csv_files) != 22 or not all((ref_dir / f"{k}.npz").is_file() for k in ("straight", "left_turn", "right_turn")):
+            raise FileNotFoundError("Expected 3 pole references and 22 Q1 CSV clips in the course snapshot")
         per_csv_w = 0.30 / max(1, len(csv_files))
         for p in csv_files:
             with p.open("r", encoding="utf-8") as f:

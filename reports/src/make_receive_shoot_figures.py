@@ -13,6 +13,7 @@ import numpy as np
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "reports/src/figs"
 DOCS = REPO / "docs/assets/receive_and_shoot"
+DATA = json.loads((REPO / "reports/src/results.json").read_text())
 OUT.mkdir(parents=True, exist_ok=True)
 DOCS.mkdir(parents=True, exist_ok=True)
 
@@ -41,6 +42,8 @@ def wilson_ci(k: int, n: int, z: float = 1.96):
 
 # ======================== FIGURE 1: ARCHITECTURE & EVOLUTION ========================
 def make_fig1():
+    f = DATA['receive']['formal']
+    a = DATA['receive']['all']
     fig, ax = plt.subplots(figsize=(10.5, 4.30))
     ax.set_xlim(0, 10.5)
     ax.set_ylim(0, 4.30)
@@ -84,7 +87,7 @@ def make_fig1():
     box(5.40, 2.60, 2.25, 1.28, "Privileged Zone Teacher", [
         "22D PPO rolling shooter (iter 120)",
         "Median shot speed: 4.94-5.47 m/s",
-        "14/40 zone goals, 4/40 falls",
+        "Privileged training data",
         "Curates 120 demos + online labels",
         "Used ONLY in training!",
     ], "#ffffff", "#d97706", "#92400e")
@@ -93,7 +96,7 @@ def make_fig1():
         "Random-init RouteStudent",
         "Filtered BC -> 5-round DAgger",
         "Drop fallen frames, weight tilt",
-        "Global upper bound: 14/40 goals",
+        "Privileged historical baseline",
         "Provides frontal gait anchor",
     ], "#fef3c7", "#d97706", "#92400e")
 
@@ -104,7 +107,7 @@ def make_fig1():
     # Bottom band: Final Single-Network Native 25-deg Camera Champion (V2)
     ax.add_patch(FancyBboxPatch((0.12, 0.08), 10.26, 1.88, boxstyle="round,pad=0.04,rounding_size=0.10",
                                 facecolor="#eff6ff", edgecolor="#93c5fd", linewidth=1.0))
-    ax.text(0.28, 1.88, "Track B (Final Deployed Single-Network V2 Champion): Anchored GPU RL with 100% Native 25° Onboard Camera",
+    ax.text(0.28, 1.88, "Track B (Final Deployed Single-Network V2): Anchored GPU RL with 100% Native 25° Onboard Camera",
             fontsize=7.9, fontweight="bold", color="#1e3a8a", va="top")
 
     box(0.28, 0.20, 2.18, 1.46, "Native 25° Camera Input", [
@@ -129,18 +132,18 @@ def make_fig1():
         "mujoco-warp (700 upd, 22.9M stp)",
         "Vision assist fade: 0.5->0.0 (u150)",
         "550 pure native-camera updates",
-        "L_anchor cures crab-walk hacking",
+        "Anchor regularizes the gait",
         "Zone entry + retouch + frontal",
         "Wall-clock: 16.4 min (0.27 GPU-h)",
     ], "#ffffff", "#2563eb", "#1e3a8a")
 
     box(7.96, 0.20, 2.26, 1.46, "Formal 40 & 60-Seed Eval", [
-        "Official 40 (Orig 20 + Held 20):",
-        "  Controlled entries: 34/40 (85%)",
-        "  Legal goals: 40/40 (100%)",
-        "  Frontal zone goals: 20/40 (50%)",
-        "  Falls: 0/40 (0/60 across all!)",
-        "  Heading err: 4.47° | 124 pytest",
+        "Formal = original + held",
+        f"  Controlled entries: {f['controlled_entry']}/40",
+        f"  Legal goals: {f['legal_goal']}/40",
+        f"  Frontal zone goals: {f['frontal_zone_goal']}/40",
+        f"  Falls: {f['fell']}/40 ({a['fell']}/60 incl. dev)",
+        f"  Strict median: {f['median_heading_err_deg']} deg",
     ], "#dbeafe", "#1d4ed8", "#1e3a8a")
 
     arrow(2.46, 0.93, 2.74, 0.93, "#2563eb")
@@ -209,82 +212,42 @@ def make_fig2():
     plt.close(fig)
 
 
-# ======================== FIGURE 3: ABLATIONS & UNCERTAINTY ========================
+# Frozen-policy scores recounted from the run
 def make_fig3():
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 3.35))
-
-    # Panel A: Paired 40-seed ablations across sensor / training paradigms (Zone Goals & Falls)
-    methods = [
-        "Native 25°\nDAgger",
-        "Native 25°\nGRU+Aux",
-        "Wide 48°\nDAgger",
-        "Global GT\nDAgger R5",
-        "Unanch.\nGPU RL*",
-        "Anchored\nGPU RL V1",
-        "Final V2\n(25° Cam)",
-    ]
-    zg = [2, 0, 5, 14, 15, 2, 20]      # zone goals / 40 (V2 is strict frontal zone goals!)
-    fl = [26, 32, 21, 14, 1, 1, 0]     # falls / 40
-    n = 40
-    x = np.arange(len(methods))
-    w = 0.36
-
-    zg_p, zg_lo, zg_hi = zip(*(wilson_ci(k, n) for k in zg))
-    fl_p = [100 * k / n for k in fl]
-
-    b1 = ax1.bar(x - w / 2, zg_p, width=w, color="#1d4ed8", edgecolor="#0f172a", lw=0.5, label="In-Zone Goals (%) ± 95% CI")
-    ax1.errorbar(x - w / 2, zg_p, yerr=[zg_lo, zg_hi], fmt="none", ecolor="#0f172a", elinewidth=0.9, capsize=2.2)
-    b2 = ax1.bar(x + w / 2, fl_p, width=w, color="#ef4444", alpha=0.82, edgecolor="#7f1d1d", lw=0.5, label="Fall Rate (%)")
-
-    for b, k, p, e_hi in zip(b1, zg, zg_p, zg_hi):
-        ax1.text(b.get_x() + b.get_width() / 2, p + e_hi + 2.2,
-                 f"{k}/40", ha="center", va="bottom", fontsize=5.8, fontweight="bold", color="#1e3a8a")
-    for b, k in zip(b2, fl):
-        ax1.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.5,
-                 f"{k}", ha="center", va="bottom", fontsize=5.7, color="#991b1b")
-
-    ax1.set_xticks(x)
-    ax1.set_xticklabels(methods, fontsize=6.0)
-    ax1.set_ylim(0, 102)
-    ax1.set_ylabel("Formal 40-Seed Rate (%)")
-    ax1.set_title("(a) Sensor, Memory & RL Anchor Ablations (Formal n=40)")
-    ax1.grid(axis="y", alpha=0.25, ls="--")
-    ax1.legend(loc="upper right", frameon=True, framealpha=0.94, fontsize=6.1)
-    ax1.text(0.02, 0.93, "*Unanchored GPU RL exhibits sideways crab-walk reward hacking",
-             transform=ax1.transAxes, fontsize=5.6, color="#64748b", style="italic")
-
-    # Panel B: Final V2 Cross-Split Uncertainty & Modular Recovery Ablation
-    s_labels = [
-        "Legal Goal\n(40 Form.)",
-        "Zero Fall\n(60 All)",
-        "Ctrl Entry\n(40 Form.)",
-        "Frontal ZG\nOrig (20)",
-        "Frontal ZG\nHeld (20)",
-        "Frontal ZG\nDev (20)",
-        "Mod. Early\nBrake (5)",
-        "Mod. Land.\nBrake (5)",
-    ]
-    sk = [40, 60, 34, 8, 12, 13, 2, 4]
-    sn = [40, 60, 40, 20, 20, 20, 5, 5]
-    scols = ["#059669", "#059669", "#0284c7", "#3b82f6", "#2563eb", "#1d4ed8", "#f59e0b", "#d97706"]
-    sp, slo, shi = zip(*(wilson_ci(k, n_i) for k, n_i in zip(sk, sn)))
-    xs = np.arange(len(s_labels))
-    bars2 = ax2.bar(xs, sp, width=0.60, color=scols, edgecolor="#1e293b", lw=0.55)
-    ax2.errorbar(xs, sp, yerr=[slo, shi], fmt="none", ecolor="#0f172a", elinewidth=0.95, capsize=2.4)
-    for b, p, e_hi in zip(bars2, sp, shi):
-        ax2.text(b.get_x() + b.get_width() / 2, min(107, p + e_hi + 2.0), f"{p:.0f}%",
-                 ha="center", va="bottom", fontsize=5.9, fontweight="bold", color="#0f172a")
-    ax2.axvline(5.5, color="#94a3b8", ls=":", lw=0.95)
-    ax2.text(2.5, 112, "Final V2 Native 25° Student (Wilson 95% CI)", ha="center", fontsize=6.1, color="#1e3a8a", fontweight="bold")
-    ax2.text(6.5, 112, "Mod. DDPG", ha="center", fontsize=6.1, color="#92400e", fontweight="bold")
-    ax2.set_xticks(xs)
-    ax2.set_xticklabels(s_labels, fontsize=5.8)
-    ax2.set_ylim(0, 122)
-    ax2.set_ylabel("Success / Stability Rate (%) ± 95% CI")
-    ax2.set_title("(b) Final V2 Split Consistency & Modular Recovery Uncertainty")
-    ax2.grid(axis="y", alpha=0.25, ls="--")
-
-    plt.tight_layout(pad=0.9)
+    d = DATA["receive"]
+    groups = [("Original","original"), ("Held","held"), ("Formal 40","formal"),
+              ("Dev","dev"), ("All 60","all")]
+    fields = [("legal_goal","Goal"),("controlled_entry","Entry"),("in_zone_kick","Zone kick"),
+              ("frontal_zone_goal","Strict"), ("fell","Fall")]
+    key = "frontal_zone_goal"
+    chart = "Receive & Shoot    /    Strict success"
+    fig, (left, right) = plt.subplots(1, 2, figsize=(10.4,3.38), gridspec_kw={"width_ratios":[1.23,1]})
+    y = np.arange(len(groups))
+    labels = [label for label,k in groups]
+    values = [d[k] for label,k in groups]
+    pts = [wilson_ci(r[key], r["n"]) for r in values]
+    for j,(r,(v,lo,hi)) in enumerate(zip(values,pts)):
+        color = "#047857" if groups[j][1] in ("formal","registered") else "#1d4ed8"
+        left.errorbar(v,j,xerr=[[lo],[hi]],fmt='o',color=color,capsize=3,lw=1.55,markersize=5)
+        left.text(103,j,f"{r[key]}/{r['n']}",va="center",ha="left",weight="bold",color=color,fontsize=7.4)
+    left.set(xlim=(-1,123),xticks=np.arange(0,101,20),yticks=y,yticklabels=labels,ylim=(len(y)-0.5,-0.5))
+    left.set_xlabel("Rate (%) with 95% Wilson interval")
+    left.set_title(chart,loc="left",fontweight="bold",pad=12)
+    left.grid(axis="x",color="#dce6ed",lw=0.7)
+    left.set_axisbelow(True)
+    a = np.array([[100*r[f]/r["n"] for f,_ in fields] for r in values])
+    right.imshow(a,cmap="Blues",vmin=0,vmax=115,aspect="auto")
+    right.set(xticks=np.arange(len(fields)),xticklabels=[l for _,l in fields],yticks=y,yticklabels=labels)
+    right.tick_params(length=0,pad=5)
+    right.set_title("Observed frequency (%)", loc="left",fontweight="bold",pad=12)
+    for j,row in enumerate(a):
+        for i,val in enumerate(row):
+            right.text(i,j,f"{val:.1f}",ha="center",va="center",fontsize=7.6,
+                       color="white" if val>=66 else "#142b49",fontweight="bold")
+    for ax in (left,right):
+        for spine in ax.spines.values():
+            spine.set_visible(False)
+    fig.tight_layout(w_pad=2)
     for dest in (OUT / "rs_fig3_ablations_uncertainty.pdf", OUT / "rs_fig3_ablations_uncertainty.png", DOCS / "rs_fig3_ablations_uncertainty.png"):
         fig.savefig(dest, dpi=240, bbox_inches="tight")
     plt.close(fig)

@@ -1,3 +1,5 @@
+> Historical handoff results. See [the public evaluation](../README.md) for the reproducible measurements.
+
 | 策略 | 种子组 | 受控入区 | 区内首脚 | 同口径几何进球 | 标准正面区内进球 | 原归档进球 | 跌倒 | 区内首脚朝向误差 ° | 首脚朝门 m/s | 末脚朝门 m/s |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 原版窄角历史学生 | original | 16 | 1 | 1/20 | — | 1/20 | 11 | — | 1.167 | 1.772 |

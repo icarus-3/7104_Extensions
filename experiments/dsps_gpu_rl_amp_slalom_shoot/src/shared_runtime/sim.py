@@ -220,6 +220,10 @@ class Q1Runner:
                 con = d.contact[i]
                 if con.dist > 0.0 or con.efc_address < 0:
                     continue
+                # Same contact filter as shadow_dynamics_v2.cc.
+                mujoco.mj_contactForce(m, d, i, force)
+                if force[0] <= 0.05:
+                    continue
                 g1, g2 = int(con.geom1), int(con.geom2)
                 c1, c2 = int(env.geom_class[g1]), int(env.geom_class[g2])
                 if (c1 in (1, 2, 3) and c2 == 4) or (c2 in (1, 2, 3) and c1 == 4):
@@ -233,29 +237,27 @@ class Q1Runner:
                     oc = int(env.geom_class[other])
                     if oc == 4:
                         pole_hit = 1
-                    mujoco.mj_contactForce(m, d, i, force)
-                    if force[0] > 0.05:
-                        sign = 1.0 if g2 == env.ball else -1.0
-                        if oc in (1, 2):
-                            foot_mask |= oc
-                            for axis in range(3):
-                                shoe[s, oc - 1, axis] += sign * (
-                                    force[0] * con.frame[axis]
-                                    + force[1] * con.frame[3 + axis]
-                                    + force[2] * con.frame[6 + axis]
-                                )
-                        elif oc == 3:
-                            nonfoot_ball = 1
-                        elif other == env.floor:
-                            floor_z[s] += sign * (
-                                force[0] * con.frame[2]
-                                + force[1] * con.frame[5]
-                                + force[2] * con.frame[8]
+                    sign = 1.0 if g2 == env.ball else -1.0
+                    if oc in (1, 2):
+                        foot_mask |= oc
+                        for axis in range(3):
+                            shoe[s, oc - 1, axis] += sign * (
+                                force[0] * con.frame[axis]
+                                + force[1] * con.frame[3 + axis]
+                                + force[2] * con.frame[6 + axis]
                             )
+                    elif oc == 3:
+                        nonfoot_ball = 1
+                    elif other == env.floor:
+                        floor_z[s] += sign * (
+                            force[0] * con.frame[2]
+                            + force[1] * con.frame[5]
+                            + force[2] * con.frame[8]
+                        )
 
-            rzz = float(np.clip(d.xmat[9 * env.pelvis + 8], -1.0, 1.0))
+            rzz = float(np.clip(d.xmat[env.pelvis, 8], -1.0, 1.0))
             tilt_deg = math.degrees(math.acos(rzz))
-            fall = 1.0 if (float(d.qpos[2]) < 0.255 or rzz < 0.56) else 0.0
+            fall = float(d.qpos[2] < 0.25 or rzz < 0.55 or np.dot(d.qvel[:6], d.qvel[:6]) > 100.)
             down = float(np.maximum(-shoe[s, :, 2], 0.0).sum())
             clamp = min(down, max(0.0, float(floor_z[s]) - self.weight))
             phys[s] = [

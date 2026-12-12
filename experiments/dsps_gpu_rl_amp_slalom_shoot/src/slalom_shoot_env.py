@@ -33,16 +33,10 @@ from slalom_env import (
     yaw_from_quat_wxyz, rot2d_inv, rot2d_fwd,
 )
 
-# Exact goal geometry from field-imu.xml
-GOAL_X = 7.05
-GOAL_HALF_WIDTH = 1.28       # physical posts inner edges at +-1.30 m
-GOAL_POST_LEFT = (7.05, 1.35)
-GOAL_POST_RIGHT = (7.05, -1.35)
-GOAL_CENTER_XY = (7.05, 0.0)
-GOAL_TARGET_XY = (7.32, 0.0) # slightly inside net
-GOAL_MAX_Z = 1.00            # crossbar at 1.05 m
-POST_GOAL_HOLD_TICKS = 125   # 2.50 seconds calm upright balance after goal!
-
+from course_constants import (
+    GOAL_X, GOAL_HALF_WIDTH, GOAL_POST_LEFT, GOAL_POST_RIGHT, GOAL_CENTER_XY,
+    GOAL_TARGET_XY, GOAL_MAX_Z, POST_GOAL_HOLD_TICKS,
+)
 
 class Q1SlalomShootWarpEnv:
     """8192-env GPU environment for full Slalom -> Cut-In -> Goal Shot -> 2.5s Balance Hold."""

@@ -7,6 +7,7 @@ import json
 import multiprocessing as mp
 import os
 import sys
+import subprocess
 import time
 from pathlib import Path
 from types import SimpleNamespace
@@ -75,13 +76,38 @@ def summarize(rows: list[dict]) -> dict:
     )
 
 
+def probe_renderer(software):
+    """Probe in a separate process so the workers never inherit a live EGL context."""
+    os.environ.update(MUJOCO_GL="egl", LIBGL_ALWAYS_SOFTWARE="1" if software else "0")
+    if software:
+        os.environ["GALLIUM_DRIVER"] = "llvmpipe"
+    code = """
+import json, mujoco
+from OpenGL import GL
+ctx = mujoco.GLContext(32, 32)
+ctx.make_current()
+print(json.dumps({k: GL.glGetString(v).decode() for k,v in (
+    ('renderer', GL.GL_RENDERER), ('vendor', GL.GL_VENDOR), ('gl_version', GL.GL_VERSION))}))
+ctx.free()
+"""
+    info = json.loads(subprocess.check_output([sys.executable, "-c", code], text=True))
+    if software and "llvmpipe" not in info["renderer"].lower():
+        raise RuntimeError(f"Expected Mesa llvmpipe, got {info}")
+    return info
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--software-gl", action="store_true")
+    ap.add_argument("--full", action="store_true", help="Run all 519 cases even with --software-gl")
+    ap.add_argument("--episodes", type=Path, help="Write per-case conditions and decisions to JSONL")
     args = ap.parse_args()
+    info = probe_renderer(args.software_gl)
+    print(info, flush=True)
+    torch.set_num_threads(1)
 
     ckpt_p = Path(args.ckpt)
     ck = torch.load(ckpt_p, map_location="cpu", weights_only=False)
@@ -93,38 +119,54 @@ def main():
 
     t0 = time.perf_counter()
     res = dict(
-        checkpoint=str(ckpt_p),
+        checkpoint=ckpt_p.name,
         checkpoint_sha256=sha256_file(ckpt_p),
-        renderer="llvmpipe_software" if args.software_gl else "nvidia_egl_hw",
+        **info,
         round=int(ck.get("round", -1)),
         param_count=sum(v.numel() for v in sd.values()),
     )
     ctx = mp.get_context("fork")
 
-    if args.software_gl:
-        with ctx.Pool(args.workers, initializer=tvs._worker_init, initargs=(sd, True)) as pool:
-            res["llvmpipe_regression_7"] = summarize(pool.map(tvs._eval_s_off, [None, *tvs._W_REG["late"]]))
-            res["llvmpipe_holdout_24"] = summarize(pool.map(tvs._eval_s_off, tvs._W_REG["holdout_96"][::4]))
-            res["llvmpipe_gen_unseen_24"] = summarize(pool.map(tvs._eval_s_gen, make_generalized_cases(24, seed=9999)))
-    else:
-        res["cpu_1thread_latency"] = bench_latency(sd)
-        with ctx.Pool(args.workers, initializer=tvs._worker_init, initargs=(sd, False)) as pool:
-            res["unseen_generalized_128"] = summarize(pool.map(tvs._eval_s_gen, make_generalized_cases(128, seed=9999)))
-            res["extreme_stress_64"] = summarize(pool.map(tvs._eval_s_gen, make_extreme_stress_cases(64, seed=7777)))
-            suites = [
-                ("regression", [None, *tvs._W_REG["late"]]),
-                ("holdout_96", tvs._W_REG["holdout_96"]),
-                ("historical_holdout_96", tvs._W_REG["historical_holdout_96"]),
-                ("multi_axis_holdout_96", tvs._W_REG["multi_axis_holdout_96"]),
-                ("high_impulse_holdout_32", tvs._W_REG["high_impulse_holdout_32"]),
-            ]
-            all_320 = []
-            for sname, conds in suites:
-                rows = pool.map(tvs._eval_s_off, conds)
-                res[sname] = summarize(rows)
-                if sname != "regression":
-                    all_320.extend(rows)
-            res["official_320_total"] = summarize(all_320)
+    reg = tvs._W_REG
+    short = args.software_gl and not args.full
+    keys = ["holdout_96", "historical_holdout_96", "multi_axis_holdout_96", "high_impulse_holdout_32"]
+    suites = [
+        ("regression", tvs._eval_s_off, [None, *reg["late"]]),
+        *((k, tvs._eval_s_off, reg[k]) for k in keys),
+        ("unseen_generalized_128", tvs._eval_s_gen, make_generalized_cases(128, seed=9999)),
+        ("extreme_stress_64", tvs._eval_s_gen, make_extreme_stress_cases(64, seed=7777)),
+    ]
+    if short:
+        suites = [
+            ("llvmpipe_regression_7", *suites[0][1:]),
+            ("llvmpipe_holdout_24", tvs._eval_s_off, reg["holdout_96"][::4]),
+            ("llvmpipe_gen_unseen_24", tvs._eval_s_gen, make_generalized_cases(24, seed=9999)),
+        ]
+    res["cpu_1thread_latency"] = bench_latency(sd)
+    all_320 = []
+    with ctx.Pool(args.workers, initializer=tvs._worker_init, initargs=(sd, args.software_gl)) as pool, \
+            open(args.episodes or os.devnull, "w", encoding="utf-8") as log:
+        for name, func, cases in suites:
+            rows = []
+            for i, row in enumerate(pool.imap(func, cases, chunksize=1)):
+                rows.append(row)
+                print(json.dumps(dict(suite=name, index=i, condition=cases[i], result=row),
+                                 default=lambda x: x.item()), file=log, flush=True)
+            res[name] = summarize(rows)
+            if name in keys:
+                all_320.extend(rows)
+            if not short and args.software_gl:
+                if name == "holdout_96":
+                    res["llvmpipe_holdout_24"] = summarize(rows[::4])
+                if name == "unseen_generalized_128":
+                    res["llvmpipe_gen_unseen_24"] = summarize(rows[:24])
+                if name == "regression":
+                    res["llvmpipe_regression_7"] = res[name]
+            print(f"{name}  {res[name]['full_pass']} / {len(rows)}  ({time.perf_counter()-t0:.1f}s)", flush=True)
+    if not short:
+        if len(all_320) != 320:
+            raise ValueError("Incomplete registration")
+        res["official_320_total"] = summarize(all_320)
 
     res["elapsed_s"] = round(time.perf_counter() - t0, 2)
     Path(args.out).write_text(json.dumps(res, indent=2))
