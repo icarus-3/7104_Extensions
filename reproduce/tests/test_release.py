@@ -1,6 +1,5 @@
 """Release checks exercise the real suite generators and detect false agreement."""
 from copy import deepcopy
-import json
 from pathlib import Path
 import pytest
 
@@ -31,20 +30,23 @@ def test_registered_software_reference_matches_legacy_sample():
         assert current[name] == archived[name]
 
 
-def test_formal_excludes_development():
+def test_formal_excludes_development_for_v3_and_v2():
     metrics, rows = read_run(REFERENCE)
-    formal = metrics["receive"]["formal"]
-    chosen = [row for k, (_, _, row) in rows.items() if k.startswith(("receive/original/", "receive/held/"))]
-    assert len(chosen) == formal["n"] == 40
-    assert sum(r["frontal_zone_goal"] for r in chosen) == formal["frontal_zone_goal"]
-    for r in chosen:
-        assert sample_zone_layout(r["seed"]) == r["layout"]
+    for tag, exp_formal, exp_stopped in (("receive_v3", 29, 18), ("receive_v2", 20, 0)):
+        formal = metrics[tag]["formal"]
+        chosen = [row for k, (_, _, row) in rows.items() if k.startswith((f"{tag}/original/", f"{tag}/held/"))]
+        assert len(chosen) == formal["n"] == 40
+        assert sum(r["frontal_zone_goal"] for r in chosen) == formal["frontal_zone_goal"] == exp_formal
+        assert formal["stopped_goals"] == exp_stopped
+        assert formal["fell"] == 0 and formal["extended_fell"] == 0
+        for r in chosen:
+            assert sample_zone_layout(r["seed"]) == r["layout"]
 
 
 def test_equal_aggregate_does_not_hide_swapped_cases():
     _, rows = read_run(REFERENCE)
-    a = next(k for k,v in rows.items() if v[1].get("full_pass") is True)
-    b = next(k for k,v in rows.items() if v[1].get("full_pass") is False)
+    a = next(k for k, v in rows.items() if v[1].get("full_pass") is True)
+    b = next(k for k, v in rows.items() if v[1].get("full_pass") is False)
     copy = deepcopy(rows)
     copy[a][1]["full_pass"] = False
     copy[b][1]["full_pass"] = True

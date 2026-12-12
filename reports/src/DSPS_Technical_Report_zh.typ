@@ -1,17 +1,31 @@
+#let res = json("results.json")
+#let st = res.student
+#let tc = res.teacher
+#let r320 = st.registered
+#let r128 = st.unseen_generalized_128
+#let r64 = st.extreme_stress_64
+#let rreg = st.regression
+#let pct(k, n) = str(calc.round(100.0 * k / n, digits: 1)) + "%"
+#let frac(k, n) = raw(str(k) + "/" + str(n))
+#let rpct(k, n) = raw(pct(k, n))
+#let rci(ci) = raw("[" + str(ci.at(0)) + "%, " + str(ci.at(1)) + "%]")
+#let delta_pp = raw(str(calc.round(100.0 * r320.full_pass / r320.n - 98.125, digits: 1)) + " pp")
+#let pole_fail = frac(r320.n - r320.no_pole, r320.n - r320.full_pass)
+
 #set page(
   paper: "a4",
-  margin: (x: 1.45cm, y: 1.45cm),
+  margin: (x: 1.45cm, y: 1.42cm),
   numbering: "1",
   header: align(right)[#text(size: 7.4pt, fill: luma(110))[DSPS：运球 S 型绕杆并射门 —— 独立技术报告]],
 )
 #set text(
-  font: ("Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "DejaVu Sans"),
+  font: "Noto Sans CJK SC",
   lang: "zh",
   region: "cn",
-  size: 8.45pt,
+  size: 8.2pt,
   fill: rgb("#0f172a"),
 )
-#set par(justify: true, leading: 0.56em)
+#set par(justify: true, leading: 0.52em)
 #show table: set par(justify: false)
 #set heading(numbering: "1.1")
 #set figure(supplement: [图])
@@ -164,7 +178,7 @@ $ cal(L)_"DAgger" = underbrace(cal(L)_"act"^"w" (hat(a)_t, a_t^*), "时空加权
   [1. 机载视觉 vs. 纯本体（阶段 2 & 3）], [纯本体 `12.8%`（阶 2）、`22.2%`（阶 3）], [机载视觉 `30.3%`（阶 2）、`47.5%`（阶 3）], [320 留出集 `+17.5 pp` 与 `+25.3 pp`；配对自助 CI `[+9.4, +38.5] pp`],
   [2. 交互式 DAgger 轮次 + `2.2×` 弧段加权], [R0 离线 BC：1/2 号杆链 `0/31`（360° `37/48`）；绕杆留出 `0/64`], [R2 DAgger：1/2 号杆链 `103/103`（360° `42/48`）；绕杆留出 `64/64`], [根除分布偏移导致的触球断链（`0% → 100%`），未见 `360°` 提升 `+10.4 pp`],
   [3. 固定相位 LQG vs. 无相位 GPU RL+AMP], [固定相位集成：`49.7%`（`159/320`），360° `0%`], [无相位 RL+AMP 视觉：`99.4%` 绕杆 / `98.1%` DSPS], [320 留出集净增 `+48.4 pp` 至 `+49.7 pp`；解锁 `86.7–96.9%` `360°` 泛化],
-  [4. 跨渲染器迁移（NVIDIA EGL vs. Mesa `llvmpipe`）], [WSL2 Mesa `llvmpipe`（零样本）：`280/320`（`87.5%`）、360° `93/128`（`72.7%`）、压力 `40/64`（`62.5%`）], [原生 Linux NVIDIA EGL（训练域）：`314/320`（`98.1%`）、360° `111/128`（`86.7%`）、压力 `51/64`（`79.7%`）], [320 留出集跨渲染器降幅 `-10.6 pp`（`39/40` 失败源于 `32×32` `4×` MSAA 细杆边缘光栅化偏移擦杆）；特权教师 `100%` 一致],
+  [4. 跨渲染器迁移（归档 EGL vs. 实测 Mesa `llvmpipe`）], [实测 WSL2 Mesa `llvmpipe`（零样本）：#frac(r320.full_pass, r320.n)（#rpct(r320.full_pass, r320.n)）、360° #frac(r128.full_pass, r128.n)（#rpct(r128.full_pass, r128.n)）、压力 #frac(r64.full_pass, r64.n)（#rpct(r64.full_pass, r64.n)）], [归档原生 Linux NVIDIA EGL（训练域）：`314/320`（`98.1%`）、360° `111/128`（`86.7%`）、压力 `51/64`（`79.7%`）], [320 留出集跨渲染器降幅 #delta_pp（#pole_fail 失败源于 `32×32` `4×` MSAA 细杆边缘光栅化偏移擦杆）；实测特权教师 #frac(tc.official_shoot.full_pass, tc.official_shoot.n) 与 #frac(tc.gen_shoot.full_pass, tc.gen_shoot.n)],
 )
 ]
 
@@ -189,7 +203,7 @@ $ cal(L)_"DAgger" = underbrace(cal(L)_"act"^"w" (hat(a)_t, a_t^*), "时空加权
 
 == 方法局限性
 
-1. *跨 OpenGL 光栅化渲染器视觉域偏移（`NVIDIA EGL` vs. `Mesa llvmpipe`）：* 在相同 MuJoCo 物理与冻结权重下零样本迁移至 Windows WSL2 Mesa 25.2.8 `llvmpipe` 软件渲染器时，回归集保持 `7/7（100%）`，320 留出集全通率为 *`280/320（87.5%）`*（CI `[83.4%, 90.7%]`，进球 `300/320`、站稳 `299/320`），未见 `360°` 为 *`93/128（72.7%）`*，极端压力为 *`40/64（62.5%）`*——尽管物理步进与特权教师结果 `100%` 一致（官方 `103/103`、未见 `360°` `128/128`），320 留出仍出现 `-10.6 pp` 下降。逐像素核查表明，`39/40` 例失败均源于轻度擦杆（`no_pole = 281/320`），根因为 NVIDIA 硬件 EGL 与 Mesa `llvmpipe` 在 `32×32` 帧 `4×` MSAA 下对仅 `1–2 px` 宽（`r = 0.04 m`）黄色障碍杆边缘的亚像素覆盖率差异。在第二阶段 DAgger 中混合 `EGL + llvmpipe` 多渲染器采样及轻度抗锯齿/光度域随机化即可直接弥合该跨渲染器域差。
+1. *跨 OpenGL 光栅化渲染器视觉域偏移（`NVIDIA EGL` vs. `Mesa llvmpipe`）：* 在相同 MuJoCo 物理与冻结权重下零样本迁移至软件渲染器（本次实测 #raw(res.renderer)）时，回归集保持 #frac(rreg.full_pass, rreg.n)（#rpct(rreg.full_pass, rreg.n)），320 留出集全通率为 *#frac(r320.full_pass, r320.n)（#rpct(r320.full_pass, r320.n)）*（CI #rci(r320.ci)，进球 #frac(r320.goal_scored, r320.n)、站稳 #frac(r320.stand_ok, r320.n)），未见 `360°` 为 *#frac(r128.full_pass, r128.n)（#rpct(r128.full_pass, r128.n)）*，极端压力为 *#frac(r64.full_pass, r64.n)（#rpct(r64.full_pass, r64.n)）*——相比归档原生 Linux NVIDIA EGL（`314/320`，`acceptance_egl_hw.json`），尽管物理步进与实测特权教师结果 `100%` 一致（官方 #frac(tc.official_shoot.full_pass, tc.official_shoot.n)、未见 `360°` #frac(tc.gen_shoot.full_pass, tc.gen_shoot.n)），320 留出仍出现 #delta_pp 下降。逐像素核查表明，#pole_fail 例失败均源于轻度擦杆（#raw("no_pole = " + str(r320.no_pole) + "/" + str(r320.n))），根因为 NVIDIA 硬件 EGL 与 Mesa `llvmpipe` 在 `32×32` 帧 `4×` MSAA 下对仅 `1–2 px` 宽（`r = 0.04 m`）黄色障碍杆边缘的亚像素覆盖率差异。在第二阶段 DAgger 中混合 `EGL + llvmpipe` 多渲染器采样及轻度抗锯齿/光度域随机化即可直接弥合该跨渲染器域差。
 2. *开环陀螺仪偏航积分漂移：* 机载 `ω_z` 数值积分在缺乏视觉罗盘闭环校正时，于超长（`> 15 s`）连续多推搡恢复中会累积轻微相对航向漂移。
 3. *两阶段纯监督蒸馏上限与固定杆位布局：* 第二阶段采用纯监督 DAgger 而未叠加端到端视觉 RL 微调，因此学生性能受限于特权教师 `124/128`（`96.9%`）的未见 `360°` 上限（`111/128` vs. `124/128`）。此外，虽然人球开局已实现 `360°` 全随机，三根障碍杆坐标仍固定于名义赛道；后续在第一/二阶段随机化杆距将支持任意几何绕杆布局。
 

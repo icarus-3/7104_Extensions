@@ -378,8 +378,8 @@
         <span class="t-zh">启元 Q1 人形机器人足球 —— 拓展任务展示</span>
       </h1>
       <p class="hero-sub">
-        <span class="t-en">Two independent ball-control extensions on the 22-DoF Q1 humanoid using strictly onboard sensing at inference. Full formulations, ablations, and failure analyses are detailed in the accompanying 5-page technical reports.</span>
-        <span class="t-zh">两项基于 22 自由度启元 Q1 人形机器人的独立拓展任务，推理端严格仅使用机载传感器。完整问题建模、消融实验与失败分析详见两份 5 页独立技术报告。</span>
+        <span class="t-en">Two independent ball-control extensions on the 22-DoF Q1 humanoid using strictly onboard sensing at inference. Full formulations, ablations, and failure analyses are detailed in the accompanying EN/ZH technical reports.</span>
+        <span class="t-zh">两项基于 22 自由度启元 Q1 人形机器人的独立拓展任务，推理端严格仅使用机载传感器。完整问题建模、消融实验与失败分析详见两份中英双语独立技术报告。</span>
       </p>
 
       <div class="author-chips">
@@ -593,7 +593,7 @@
           </tr>
           <tr>
             <td><span class="t-en">Stage 4: Phase-Free GPU RL+AMP Slalom (Vision)</span><span class="t-zh">阶段 4：无相位 GPU RL+AMP 纯绕杆（视觉）</span></td>
-            <td>99.4% (318/320)</td><td><span class="t-en">Slalom Only</span><span class="t-zh">仅绕杆</span></td><td>89.1% (114/128)</td><td>—</td><td>1.31 ms</td>
+            <td>99.4% (318/320)</td><td><span class="t-en">Slalom Only</span><span class="t-zh">仅绕杆</span></td><td>96.9% (124/128)</td><td>96.9% (62/64)</td><td>1.31 ms</td>
           </tr>
           <tr>
             <td><span class="t-en">Stage 5a: Privileged RL+AMP Teacher (CPU Physics Ceiling)</span><span class="t-zh">阶段 5a：特权 RL+AMP 教师（物理上限）</span></td>
@@ -649,8 +649,8 @@
           <span class="t-zh">运球到指定位置并射门（V3 Power-Stop）</span>
         </h2>
         <p class="lead">
-          <span class="t-en">Single 401K-parameter finite-window MLP (<code>RouteStudent</code>, <code>16×79</code> native <code>25°</code> camera history, <code>&lt;0.3 ms/tick</code> CPU, unmodified <code>q1_soccer.xml</code>) trained via phase-conditional anchored GPU RL with 0% vision assistance throughout.</span>
-          <span class="t-zh">单一 401K 参数有限时窗 MLP（<code>RouteStudent</code>，输入最新 <code>16×79</code> 原版 <code>25°</code> 相机历史，CPU <code>&lt;0.3 ms/tick</code>，零改动 <code>q1_soccer.xml</code>），采用全程零视觉辅助的分阶段策略锚定 GPU RL 训练。</span>
+          <span class="t-en">Single 401K-parameter finite-window MLP (<code>RouteStudent</code>, <code>50×79</code> multi-scale pooled native <code>25°</code> camera history → <code>16×79</code>, <code>&lt;0.3 ms/tick</code> CPU, unmodified <code>q1_soccer.xml</code>) trained via phase-conditional anchored GPU RL with 0% vision assistance throughout.</span>
+          <span class="t-zh">单一 401K 参数有限时窗 MLP（<code>RouteStudent</code>，对 <code>50×79</code> 原版 <code>25°</code> 相机历史做多尺度池化 → <code>16×79</code>，CPU <code>&lt;0.3 ms/tick</code>，零改动 <code>q1_soccer.xml</code>），采用全程零视觉辅助的分阶段策略锚定 GPU RL 训练。</span>
         </p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -773,8 +773,8 @@
       </table>
     </div>
     <p class="note">
-      <span class="t-en"><strong>Verification:</strong> Mode B runs the same native <code>RouteStudent</code> closed-loop for <code>1.50 s</code> post-goal (zero frozen frames) and requires all 5 stability criteria over the last 20 consecutive frames (median stop time <code>1.671 s</code>). Full 16-variant ablations and Track A modular results are in the PDF report; <code>124</code> unit tests pass and <code>88</code> upstream files are SHA-256 unchanged.</span>
-      <span class="t-zh"><strong>评测说明：</strong>模式 B 在进球后继续由原版 <code>RouteStudent</code> 闭环运行 <code>1.50 s</code>（零冻结帧），末尾连续 20 帧同时满足直立、高度、平移、偏航和关节速度五项阈值方计停稳（中位耗时 <code>1.671 s</code>）。完整 16 变体消融与路线 A 模块化实验见技术报告；<code>124</code> 项单元测试全过且 <code>88</code> 个上游受保护文件零改动。</span>
+      <span class="t-en"><strong>Verification:</strong> Mode B runs the same native <code>RouteStudent</code> closed-loop for <code>1.50 s</code> post-goal (zero frozen frames) and requires all 5 stability criteria over the last 20 consecutive frames (median stop time <code>1.671 s</code>). Full 16-variant ablations and Track A modular results are in the PDF report; <code>107</code> repository tests pass (<code>100</code> modular + <code>7</code> release parity; <code>124</code> in archived dev logs) and <code>88</code> upstream files are SHA-256 unchanged.</span>
+      <span class="t-zh"><strong>评测说明：</strong>模式 B 在进球后继续由原版 <code>RouteStudent</code> 闭环运行 <code>1.50 s</code>（零冻结帧），末尾连续 20 帧同时满足直立、高度、平移、偏航和关节速度五项阈值方计停稳（中位耗时 <code>1.671 s</code>）。完整 16 变体消融与路线 A 模块化实验见技术报告；本仓 <code>107</code> 项自动化测试全过（<code>100</code> 项模块测试 + <code>7</code> 项发布校验；上游归档日志 <code>124</code> 项）且 <code>88</code> 个上游受保护文件零改动。</span>
     </p>
 
     <div class="fig-grid">
@@ -805,7 +805,7 @@
   <div class="container">
     <div class="section-head">
       <div>
-        <h2><span class="t-en">Technical Reports (5 Pages · EN &amp; 简体中文)</span><span class="t-zh">独立技术报告（5 页 · 中英双语 PDF）</span></h2>
+        <h2><span class="t-en">Technical Reports (EN &amp; 简体中文 PDF)</span><span class="t-zh">独立技术报告（中英双语 PDF）</span></h2>
         <p class="lead">
           <span class="t-en">Complete mathematical formulations, reward/loss design, full ablation tables, uncertainty analysis, failure taxonomy, and compute efficiency.</span>
           <span class="t-zh">完整涵盖问题建模、网络与奖励/损失设计、全量消融实验、不确定性分析、失败归因与算力效率讨论。</span>
@@ -826,7 +826,7 @@
       </div>
 
       <div class="card">
-        <span class="pill pill-green">5 Pages · Typst Source Included</span>
+        <span class="pill pill-green">4 Pages · Typst Source Included</span>
         <h3 style="margin:4px 0 2px;"><span class="t-en">Dribble to Target Zone and Shoot Report</span><span class="t-zh">运球到指定位置并射门技术报告</span></h3>
         <div class="author-line"><strong>Zhu Ruijie</strong> (<code>MC65809</code>)</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
@@ -853,59 +853,81 @@
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('linux', this)"><span class="t-en">Native Linux (NVIDIA EGL)</span><span class="t-zh">原生 Linux（NVIDIA EGL）</span></button>
+      <button class="tab-btn active" onclick="switchTab('locked', this)"><span class="t-en">One-Command Locked (870 eps)</span><span class="t-zh">一键锁定复现（870 局）</span></button>
+      <button class="tab-btn" onclick="switchTab('linux', this)"><span class="t-en">Native Linux (NVIDIA EGL)</span><span class="t-zh">原生 Linux（NVIDIA EGL）</span></button>
       <button class="tab-btn" onclick="switchTab('wsl', this)"><span class="t-en">Windows 11 WSL2 (llvmpipe / CPU)</span><span class="t-zh">Windows 11 WSL2（llvmpipe / CPU）</span></button>
       <button class="tab-btn" onclick="switchTab('verify', this)">SHA-256</button>
     </div>
 
-    <div id="tab-linux" class="tab-pane active">
+    <div id="tab-locked" class="tab-pane active">
       <div class="code-box">
         <button class="copy-btn" onclick="copyCode(this)"><span class="t-en">Copy</span><span class="t-zh">复制</span></button>
-        <pre><code># 1. Clone repositories &amp; link upstream Q1 STL meshes
+        <pre><code># Recommended (Ubuntu 24.04 x86-64 or Windows 11 WSL2, zero global installs, no GPU required)
 git clone https://github.com/icarus-3/7104_Extensions.git
-git clone https://github.com/MohismLab/master_project_q1_robot_soccer.git
-cd 7104_Extensions &amp;&amp; bash scripts/setup_upstream_assets.sh ../master_project_q1_robot_soccer
+cd 7104_Extensions
+
+# Full locked 870-episode verification + 107 tests + 4/4 bit-identical EN/ZH PDFs
+# (231 DSPS teacher + 519 DSPS vision llvmpipe + 60 V3 Power-Stop Mode A/B + 60 V2 Anchor Mode A/B)
+bash reproduce.sh
+
+# Fast verification modes:
+bash reproduce.sh --check     # 107 tests + Mesa EGL preflight (~25 s)
+bash reproduce.sh --rebuild   # Rebuild &amp; check 4/4 bit-identical PDFs from reference/ (~15 s)</code></pre>
+      </div>
+    </div>
+
+    <div id="tab-linux" class="tab-pane">
+      <div class="code-box">
+        <button class="copy-btn" onclick="copyCode(this)"><span class="t-en">Copy</span><span class="t-zh">复制</span></button>
+        <pre><code># 1. Clone, link bundled Q1 assets &amp; install locked Python 3.12 requirements
+git clone https://github.com/icarus-3/7104_Extensions.git
+cd 7104_Extensions &amp;&amp; bash scripts/setup_upstream_assets.sh
+python3.12 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r reproduce/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
 
 # 2. DSPS Vision Student (Native Linux NVIDIA EGL -> expected 314/320 = 98.1%)
-MUJOCO_GL=egl python experiments/dsps_gpu_rl_amp_slalom_shoot/src/accept_shoot_stage2.py \
+MUJOCO_GL=egl OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+python experiments/dsps_gpu_rl_amp_slalom_shoot/src/accept_shoot_stage2.py \
   --ckpt experiments/dsps_gpu_rl_amp_slalom_shoot/checkpoints/dsps_vision_student_final.pt \
   --out /tmp/dsps_egl.json --workers 16
 
-# 3. Dribble to Target Zone and Shoot — V3 Power-Stop (CPU, &lt;30 s, unmodified upstream XML)
+# 3. Dribble to Target Zone and Shoot — V3 Power-Stop Mode A &amp; B (CPU, &lt;20 s)
 python experiments/dribble_target_zone_shoot_gpu_rl/src/evaluate_zone_shoot_student.py \
-  --upstream ../master_project_q1_robot_soccer \
   --checkpoint experiments/dribble_target_zone_shoot_gpu_rl/checkpoints/zone_shoot_student_v3_power_stop.pt \
-  --split formal40 --out /tmp/tzs_v3_formal40.json
+  --split formal40 --workers 8 --output /tmp/tzs_v3_formal40.json
 
-# 4. Run 124 unit tests &amp; rebuild all EN/ZH PDF reports
-PYTHONPATH=experiments/dribble_target_zone_shoot_modular/src pytest -q experiments/dribble_target_zone_shoot_modular/src/tests
-PYTHON_BIN=.venv/bin/python bash reports/src/compile_reports.sh</code></pre>
+# 4. Run 107 repository tests &amp; compile reports safely to runs/reports/
+PYTHONPATH=experiments/dribble_target_zone_shoot_modular/src:experiments/dribble_target_zone_shoot_modular/src/vendor:experiments/dsps_gpu_rl_amp_slalom_shoot/src:experiments/dribble_target_zone_shoot_gpu_rl/src:reproduce \
+pytest -q experiments/dribble_target_zone_shoot_modular/src/tests reproduce/tests
+bash reports/src/compile_reports.sh</code></pre>
       </div>
     </div>
 
     <div id="tab-wsl" class="tab-pane">
       <div class="code-box">
         <button class="copy-btn" onclick="copyCode(this)"><span class="t-en">Copy</span><span class="t-zh">复制</span></button>
-        <pre><code># 1. Clone repositories &amp; link upstream Q1 STL meshes inside WSL2 Ubuntu
+        <pre><code># 1. Clone, link bundled Q1 assets &amp; install locked Python 3.12 requirements inside WSL2 Ubuntu 24.04
 git clone https://github.com/icarus-3/7104_Extensions.git
-git clone https://github.com/MohismLab/master_project_q1_robot_soccer.git
-cd 7104_Extensions &amp;&amp; bash scripts/setup_upstream_assets.sh ../master_project_q1_robot_soccer
+cd 7104_Extensions &amp;&amp; bash scripts/setup_upstream_assets.sh
+python3.12 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r reproduce/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
 
-# 2. DSPS Vision Student (WSL2 Mesa llvmpipe software EGL -> expected 280/320 = 87.5%)
-MUJOCO_GL=egl LIBGL_ALWAYS_SOFTWARE=1 \
+# 2. DSPS Vision Student (WSL2 Mesa llvmpipe full 519-episode battery -> expected 280/320 = 87.5%)
+MUJOCO_GL=egl LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe MESA_GL_VERSION_OVERRIDE=4.5 \
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 LP_NUM_THREADS=1 \
 python experiments/dsps_gpu_rl_amp_slalom_shoot/src/accept_shoot_stage2.py \
   --ckpt experiments/dsps_gpu_rl_amp_slalom_shoot/checkpoints/dsps_vision_student_final.pt \
-  --out /tmp/dsps_wsl.json --workers 8 --software-gl
+  --out /tmp/dsps_wsl.json --workers 8 --software-gl --full
 
-# 3. Dribble to Target Zone and Shoot — V3 Power-Stop (pure CPU, no OpenGL needed, &lt;30 s)
+# 3. Dribble to Target Zone and Shoot — V3 Power-Stop Mode A &amp; B (pure CPU, no OpenGL needed, &lt;20 s)
 python experiments/dribble_target_zone_shoot_gpu_rl/src/evaluate_zone_shoot_student.py \
-  --upstream ../master_project_q1_robot_soccer \
   --checkpoint experiments/dribble_target_zone_shoot_gpu_rl/checkpoints/zone_shoot_student_v3_power_stop.pt \
-  --split all60 --out /tmp/tzs_v3_all60.json
+  --split all60 --workers 8 --output /tmp/tzs_v3_all60.json
 
-# 4. Run 124 unit tests &amp; rebuild all EN/ZH PDF reports
-PYTHONPATH=experiments/dribble_target_zone_shoot_modular/src pytest -q experiments/dribble_target_zone_shoot_modular/src/tests
-PYTHON_BIN=.venv/bin/python bash reports/src/compile_reports.sh</code></pre>
+# 4. Run 107 repository tests &amp; compile reports safely to runs/reports/
+PYTHONPATH=experiments/dribble_target_zone_shoot_modular/src:experiments/dribble_target_zone_shoot_modular/src/vendor:experiments/dsps_gpu_rl_amp_slalom_shoot/src:experiments/dribble_target_zone_shoot_gpu_rl/src:reproduce \
+pytest -q experiments/dribble_target_zone_shoot_modular/src/tests reproduce/tests
+bash reports/src/compile_reports.sh</code></pre>
       </div>
     </div>
 

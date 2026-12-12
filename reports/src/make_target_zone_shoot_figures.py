@@ -1,6 +1,7 @@
 """Generate publication-grade figures for Dribble to Target Zone and Shoot (V3 Power-Stop).
 Author: Zhu Ruijie (MC65809)
 """
+import argparse
 import json
 import math
 from pathlib import Path
@@ -12,9 +13,17 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "reports/src/figs"
-DOCS = REPO / "docs/assets/dribble_target_zone_shoot"
-OUT.mkdir(parents=True, exist_ok=True)
-DOCS.mkdir(parents=True, exist_ok=True)
+DOCS: Path | None = REPO / "docs/assets/dribble_target_zone_shoot"
+RESULTS: dict | None = None
+
+
+def _save(fig, stem: str) -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    fig.savefig(OUT / f"{stem}.pdf", dpi=240, bbox_inches="tight", metadata={"CreationDate": None})
+    fig.savefig(OUT / f"{stem}.png", dpi=240, bbox_inches="tight", metadata={"Software": ""})
+    if DOCS is not None:
+        DOCS.mkdir(parents=True, exist_ok=True)
+        fig.savefig(DOCS / f"{stem}.png", dpi=240, bbox_inches="tight", metadata={"Software": ""})
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
@@ -78,7 +87,7 @@ def make_fig1():
         "LandingGate braking (4/5 stand)",
         "22D PPO rolling teacher (4.9-5.5 m/s)",
         "120 demos -> 5-round frontal DAgger",
-        "124 unit tests + 88 SHA locks",
+        "107 repo tests + 88 SHA locks",
     ], "#ffffff", "#eab308", "#854d0e")
 
     box(5.40, 2.60, 2.25, 1.30, "V2 Vision-Fade GPU RL", [
@@ -108,8 +117,8 @@ def make_fig1():
             fontsize=7.8, fontweight="bold", color="#065f46", va="top")
 
     box(0.28, 0.20, 2.18, 1.48, "Native 25° Camera Input", [
-        "Official 50x79 sensor buffer",
-        "Newest 16 frames (0.32 s)",
+        "Official 50x79 buffer (1.00 s)",
+        "Multi-scale pool: 8x1 + 6x3 + 2x12",
         "  -> 16 x 79 = 1,264D input",
         "0.75 m blind zone, 0.12 s lag,",
         "10% frame dropout preserved",
@@ -134,13 +143,35 @@ def make_fig1():
         "Strict dev-only winner: R1 u600",
     ], "#ffffff", "#059669", "#064e3b")
 
+    v2_f = RESULTS["receive_v2"]["formal"] if (RESULTS and "receive_v2" in RESULTS) else None
+    v3_f = RESULTS["receive_v3"]["formal"] if (RESULTS and "receive_v3" in RESULTS) else None
+    v3_o = RESULTS["receive_v3"]["original"] if (RESULTS and "receive_v3" in RESULTS) else None
+    v3_h = RESULTS["receive_v3"]["held"] if (RESULTS and "receive_v3" in RESULTS) else None
+    v3_a = RESULTS["receive_v3"]["all"] if (RESULTS and "receive_v3" in RESULTS) else None
+    v3_zg = v3_f["frontal_zone_goal"] if v3_f else 29
+    v3_pct = v3_f["pct"] if v3_f else 72.5
+    v3_og = v3_o["frontal_zone_goal"] if v3_o else 14
+    v3_hg = v3_h["frontal_zone_goal"] if v3_h else 15
+    v3_ag = v3_a["frontal_zone_goal"] if v3_a else 46
+    v3_lg = v3_f["legal_goal"] if v3_f else 40
+    v3_fl = (v3_f["fell"] + v3_f["extended_fell"]) if v3_f else 0
+    v3_hd = v3_f["median_first_zone_heading_deg"] if v3_f else 2.29
+    v3_sc = v3_f["median_scoring_speed_m_s"] if v3_f else 1.52
+    v3_pk = v3_f["peak_x5_speed_m_s"] if v3_f else 2.24
+    v3_st = v3_f["stopped_goals"] if v3_f else 18
+    v3_sr = v3_f["stopped_rate_pct"] if v3_f else 62.1
+    v3_tm = v3_f["median_stop_time_s"] if v3_f else 1.67
+    v3_ev = v3_f["median_mode_b_final_speed_m_s"] if v3_f else 0.009
+    v2_ev = v2_f["median_mode_b_final_speed_m_s"] if v2_f else 0.212
+    ratio = (v2_ev / v3_ev) if (v3_ev and v3_ev > 0) else 23.5
+
     box(7.96, 0.20, 2.26, 1.48, "Formal 40 (Mode A & B)", [
-        "Frontal Zone Goals: 29/40 (72.5%)",
-        "  (14/20 Orig + 15/20 Held; 46/60 All)",
-        "Legal Goals: 40/40 | Falls: 0/40 A&B",
-        "Heading: 2.29° | Shot: 1.52 (2.24 pk)",
-        "Mode B Stop: 18/29 (62.1%) in 1.67s",
-        "End Speed: 0.009 m/s (23.5x calmer)",
+        f"Frontal Zone Goals: {v3_zg}/40 ({v3_pct:.1f}%)",
+        f"  ({v3_og}/20 Orig + {v3_hg}/20 Held; {v3_ag}/60 All)",
+        f"Legal Goals: {v3_lg}/40 | Falls: {v3_fl}/40 A&B",
+        f"Heading: {v3_hd:.2f}° | Shot: {v3_sc:.2f} ({v3_pk:.2f} pk)",
+        f"Mode B Stop: {v3_st}/{v3_zg} ({v3_sr:.1f}%) in {v3_tm:.2f}s",
+        f"End Speed: {v3_ev:.3f} m/s ({ratio:.1f}x calmer)",
     ], "#d1fae5", "#047857", "#064e3b")
 
     arrow(2.46, 0.94, 2.74, 0.94, "#059669")
@@ -155,8 +186,7 @@ def make_fig1():
             bbox=dict(boxstyle="round,pad=0.22", facecolor="#eff6ff", edgecolor="#60a5fa", linewidth=0.8))
 
     plt.tight_layout(pad=0.15)
-    for dest in (OUT / "tzs_fig1_architecture.pdf", OUT / "tzs_fig1_architecture.png", DOCS / "tzs_fig1_architecture.png"):
-        fig.savefig(dest, dpi=240, bbox_inches="tight")
+    _save(fig, "tzs_fig1_architecture")
     plt.close(fig)
 
 
@@ -238,8 +268,7 @@ def make_fig2():
     ax2.legend(h3 + h4, l3 + l4, loc="upper center", ncol=2, frameon=True, framealpha=0.95, fontsize=5.4)
 
     plt.tight_layout(pad=0.9)
-    for dest in (OUT / "tzs_fig2_training_curves.pdf", OUT / "tzs_fig2_training_curves.png", DOCS / "tzs_fig2_training_curves.png"):
-        fig.savefig(dest, dpi=240, bbox_inches="tight")
+    _save(fig, "tzs_fig2_training_curves")
     plt.close(fig)
 
 
@@ -258,8 +287,15 @@ def make_fig3():
         "V2\nAnchor",
         "V3 Power-\nStop",
     ]
-    zg = [2, 0, 5, 14, 15, 2, 20, 29]
-    fl = [26, 32, 21, 14, 1, 1, 0, 0]
+    # Historical ablations (0-13) + live measured V2 & V3 from summary.json when provided
+    r2 = RESULTS["receive_v2"] if (RESULTS and "receive_v2" in RESULTS) else None
+    r3 = RESULTS["receive_v3"] if (RESULTS and "receive_v3" in RESULTS) else None
+    v2_zg_f = r2["formal"]["frontal_zone_goal"] if r2 else 20
+    v3_zg_f = r3["formal"]["frontal_zone_goal"] if r3 else 29
+    v2_fl_f = r2["formal"]["fell"] if r2 else 0
+    v3_fl_f = r3["formal"]["fell"] if r3 else 0
+    zg = [2, 0, 5, 14, 15, 2, v2_zg_f, v3_zg_f]
+    fl = [26, 32, 21, 14, 1, 1, v2_fl_f, v3_fl_f]
     n = 40
     x = np.arange(len(methods))
     w = 0.37
@@ -299,10 +335,38 @@ def make_fig3():
         "Zone Goal\nAll (60)",
         "Mode-B Stop\nForm. ZG",
     ]
-    v2_k = [40, 60, 8, 12, 20, 33, 0]
-    v2_n = [40, 60, 20, 20, 40, 60, 20]
-    v3_k = [40, 60, 14, 15, 29, 46, 18]
-    v3_n = [40, 60, 20, 20, 40, 60, 29]
+    if r2 and r3:
+        v2_k = [
+            r2["formal"]["legal_goal"],
+            60 - (r2["all"]["fell"] + r2["all"]["extended_fell"]),
+            r2["original"]["frontal_zone_goal"],
+            r2["held"]["frontal_zone_goal"],
+            r2["formal"]["frontal_zone_goal"],
+            r2["all"]["frontal_zone_goal"],
+            r2["formal"]["stopped_goals"],
+        ]
+        v2_n = [40, 60, 20, 20, 40, 60, max(1, r2["formal"]["frontal_zone_goal"])]
+        v3_k = [
+            r3["formal"]["legal_goal"],
+            60 - (r3["all"]["fell"] + r3["all"]["extended_fell"]),
+            r3["original"]["frontal_zone_goal"],
+            r3["held"]["frontal_zone_goal"],
+            r3["formal"]["frontal_zone_goal"],
+            r3["all"]["frontal_zone_goal"],
+            r3["formal"]["stopped_goals"],
+        ]
+        v3_n = [40, 60, 20, 20, 40, 60, max(1, r3["formal"]["frontal_zone_goal"])]
+        banner = (
+            f"Heading {r2['formal']['median_first_zone_heading_deg']:.2f}° → {r3['formal']['median_first_zone_heading_deg']:.2f}°  |  "
+            f"Shot {r2['formal']['median_scoring_speed_m_s']:.2f} → {r3['formal']['median_scoring_speed_m_s']:.2f} m/s  |  "
+            f"End Spd {r2['formal']['median_mode_b_final_speed_m_s']:.3f} → {r3['formal']['median_mode_b_final_speed_m_s']:.3f} m/s"
+        )
+    else:
+        v2_k = [40, 60, 8, 12, 20, 33, 0]
+        v2_n = [40, 60, 20, 20, 40, 60, 20]
+        v3_k = [40, 60, 14, 15, 29, 46, 18]
+        v3_n = [40, 60, 20, 20, 40, 60, 29]
+        banner = "Heading 4.47° → 2.29°  |  Shot 1.24 → 1.52 m/s  |  End Spd 0.212 → 0.009 m/s"
 
     v2_p, v2_lo, v2_hi = zip(*(wilson_ci(k, nn) for k, nn in zip(v2_k, v2_n)))
     v3_p, v3_lo, v3_hi = zip(*(wilson_ci(k, nn) for k, nn in zip(v3_k, v3_n)))
@@ -330,17 +394,28 @@ def make_fig3():
     ax2.set_title("(b) V2 vs. V3 Power-Stop Across Disjoint Splits & Mode B Stop")
     ax2.grid(axis="y", alpha=0.25, ls="--")
     ax2.legend(loc="upper center", ncol=2, frameon=True, framealpha=0.95, fontsize=5.8)
-    ax2.text(0.50, 0.84, "Heading 4.47° → 2.29°  |  Shot 1.24 → 1.52 m/s  |  End Spd 0.212 → 0.009 m/s",
+    ax2.text(0.50, 0.84, banner,
              transform=ax2.transAxes, ha="center", fontsize=5.4, color="#065f46", fontweight="bold",
              bbox=dict(boxstyle="round,pad=0.20", facecolor="#ecfdf5", edgecolor="#a7f3d0", lw=0.7))
 
     plt.tight_layout(pad=0.9)
-    for dest in (OUT / "tzs_fig3_ablations_uncertainty.pdf", OUT / "tzs_fig3_ablations_uncertainty.png", DOCS / "tzs_fig3_ablations_uncertainty.png"):
-        fig.savefig(dest, dpi=240, bbox_inches="tight")
+    _save(fig, "tzs_fig3_ablations_uncertainty")
     plt.close(fig)
 
 
 if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--results", type=Path, default=None)
+    ap.add_argument("--fig-dir", type=Path, default=None)
+    ap.add_argument("--docs-dir", type=Path, default=None)
+    args = ap.parse_args()
+    if args.fig_dir is not None:
+        OUT = args.fig_dir
+        DOCS = args.docs_dir
+    elif args.docs_dir is not None:
+        DOCS = args.docs_dir
+    if args.results is not None and args.results.is_file():
+        RESULTS = json.loads(args.results.read_text(encoding="utf-8"))
     make_fig1()
     make_fig2()
     make_fig3()

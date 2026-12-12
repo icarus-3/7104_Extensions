@@ -1,11 +1,13 @@
-"""Deployable 100%-onboard RouteStudent policy for Controlled Target-Zone Entry & Frontal Shooting.
+"""Deployable 100%-onboard RouteStudent policy for Dribble to Target Zone and Shoot.
 
 Author: Zhu Ruijie (MC65809)
-Architecture: 16x79 = 1264 -> Linear(256) -> LayerNorm -> SiLU -> Linear(192) -> SiLU
-              -> Linear(128) -> SiLU -> Linear(22)  (401,238 parameters, ~1.61 MB float32)
-Inputs: Newest 16 consecutive frames (0.32 s at 50 Hz) of the unmodified official 50x79
-        onboard sensor buffer (native 25-degree camera with 0.75 m blind zone, ~0.12 s
-        delay, Gaussian noise, and 10% dropout; zero privileged ground truth at inference).
+Architecture: Multi-scale pooled 50x79 history -> 16x79 = 1264
+              (8 raw frames [0:8], 6x3-frame means [8:26], 2x12-frame means [26:50])
+              -> Linear(256) -> LayerNorm -> SiLU -> Linear(192) -> SiLU
+              -> Linear(128) -> SiLU -> Linear(22)  (401,238 parameters, ~1.54 MB float32)
+Inputs: Full 50-frame (1.00 s at 50 Hz, newest-first) unmodified official onboard sensor
+        buffer (native 25-degree camera with 0.75 m blind zone, ~0.12 s delay, Gaussian
+        noise, and 10% dropout; zero privileged ground truth at inference).
 Outputs: 22D normalized Q1 joint target actions.
 """
 from __future__ import annotations
@@ -19,14 +21,38 @@ import torch
 import torch.nn as nn
 
 
-HISTORY_FRAMES = 16
+FULL_HISTORY_FRAMES = 50
+POOLED_FRAMES = 16
 OBS_DIM = 79
-INPUT_DIM = HISTORY_FRAMES * OBS_DIM  # 1264
+INPUT_DIM = POOLED_FRAMES * OBS_DIM  # 1264
 ACTION_DIM = 22
 
 
+def pool_history_50x79(history: torch.Tensor) -> torch.Tensor:
+    """Compress (B, 50, 79) newest-first history into (B, 1264) multi-scale features:
+    - frames [0:8]   -> 8 raw frames (0.00-0.16 s at 50 Hz)
+    - frames [8:26]  -> 6 x 3-frame means (0.16-0.52 s)
+    - frames [26:50] -> 2 x 12-frame means (0.52-1.00 s, spanning the 0.75 m blind zone)
+    """
+    if history.ndim == 2 and history.shape == (FULL_HISTORY_FRAMES, OBS_DIM):
+        history = history.unsqueeze(0)
+    if history.ndim == 3 and history.shape[1] == FULL_HISTORY_FRAMES and history.shape[2] == OBS_DIM:
+        bsz = history.shape[0]
+        recent = history[:, :8, :]
+        mid = history[:, 8:26, :].reshape(bsz, 6, 3, OBS_DIM).mean(dim=2)
+        far = history[:, 26:50, :].reshape(bsz, 2, 12, OBS_DIM).mean(dim=2)
+        return torch.cat((recent, mid, far), dim=1).reshape(bsz, INPUT_DIM)
+    if history.ndim == 3 and history.shape[1] == POOLED_FRAMES and history.shape[2] == OBS_DIM:
+        return history.reshape(history.shape[0], INPUT_DIM)
+    if history.ndim == 2 and history.shape == (POOLED_FRAMES, OBS_DIM):
+        return history.reshape(1, INPUT_DIM)
+    if history.ndim == 2 and history.shape[-1] == INPUT_DIM:
+        return history
+    raise ValueError(f"Unsupported RouteStudent input shape: {tuple(history.shape)}")
+
+
 class RouteStudent(nn.Module):
-    """Single-network deployable actor for target-zone dribble entry and frontal shooting."""
+    """Single-network deployable actor for Dribble to Target Zone and Shoot (V2 & V3 Power-Stop)."""
 
     def __init__(self) -> None:
         super().__init__()
@@ -42,21 +68,29 @@ class RouteStudent(nn.Module):
         )
 
     def forward(self, history_50x79: torch.Tensor) -> torch.Tensor:
-        """Accept either (B, 50, 79), (B, 16, 79), or flattened (B, 1264)."""
-        if history_50x79.ndim == 3:
-            x = history_50x79[:, :HISTORY_FRAMES, :].reshape(history_50x79.shape[0], INPUT_DIM)
-        elif history_50x79.ndim == 2 and history_50x79.shape[-1] == OBS_DIM:
-            x = history_50x79[:HISTORY_FRAMES, :].reshape(1, INPUT_DIM)
-        else:
-            x = history_50x79
-        return self.actor(x)
+        """Accept (B, 50, 79), (50, 79), pre-pooled (B, 16, 79), or flattened (B, 1264)."""
+        return self.actor(pool_history_50x79(history_50x79))
 
     @torch.inference_mode()
     def act_numpy(self, history_50x79: np.ndarray) -> np.ndarray:
-        x = torch.from_numpy(
-            np.ascontiguousarray(history_50x79[:HISTORY_FRAMES], dtype=np.float32)
-        ).reshape(1, INPUT_DIM)
-        return self.actor(x)[0].cpu().numpy()
+        x = torch.from_numpy(np.ascontiguousarray(history_50x79, dtype=np.float32))
+        return self.forward(x)[0].cpu().numpy()
+
+
+class StudentControl:
+    """Stateful 50-frame newest-first history driver for native closed-loop evaluation."""
+
+    def __init__(self, actor: RouteStudent) -> None:
+        self.actor = actor
+        self.history: np.ndarray | None = None
+
+    def action(self, obs: np.ndarray) -> np.ndarray:
+        frame = np.asarray(obs, dtype=np.float32)
+        if self.history is None:
+            self.history = np.repeat(frame[None], FULL_HISTORY_FRAMES, axis=0)
+        else:
+            self.history = np.concatenate((frame[None], self.history[:-1]), axis=0)
+        return self.actor.act_numpy(self.history)
 
 
 def file_sha256(path: Path) -> str:
@@ -68,13 +102,13 @@ def file_sha256(path: Path) -> str:
 
 
 def load_route_student(checkpoint_path: str | Path, device: str = "cpu") -> Tuple[RouteStudent, dict]:
-    """Load frozen RouteStudent checkpoint and return (eval_model, metadata)."""
+    """Load frozen RouteStudent checkpoint (V2 or V3 Power-Stop) and return (eval_model, metadata)."""
     ckpt_path = Path(checkpoint_path)
     saved = torch.load(ckpt_path, map_location=device, weights_only=True)
     if saved.get("architecture") != "RouteStudent":
         raise ValueError(f"Expected RouteStudent checkpoint, got {saved.get('architecture')!r}")
     model = RouteStudent().to(device)
-    model.load_state_dict(saved["actor"])
+    model.load_state_dict(saved["actor"], strict=True)
     model.eval()
     meta = {
         "checkpoint": str(ckpt_path),

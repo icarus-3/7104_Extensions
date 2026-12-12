@@ -11,5 +11,5 @@ upstream/
 /runs/
 /offline/
 /.q1-cache/
-experiments/receive_shoot_waypoint_modular/src/shared/
-experiments/receive_shoot_waypoint_modular/src/vendor/expert/checkpoints/
+experiments/dribble_target_zone_shoot_modular/src/shared/
+experiments/dribble_target_zone_shoot_modular/src/vendor/expert/checkpoints/

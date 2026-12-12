@@ -165,7 +165,7 @@ class Q1AMPBank:
                 clips.append((w_clip, *mirror_clip(z, q_wxyz, v_local, w_local, q_dof, dq_dof), True))
 
         # 3. 22 Q1 soccer CSV clips (turns +-45/90/135/180, sidesteps, walks, kicks)
-        csv_dir = repo_root / "experiments/receive_shoot_waypoint_modular/src/vendor/expert/data/q1"
+        csv_dir = repo_root / "experiments/dribble_target_zone_shoot_modular/src/vendor/expert/data/q1"
         csv_files = sorted(p for p in csv_dir.glob("*.csv") if not p.name.startswith("."))
         if len(csv_files) != 22 or not all((ref_dir / f"{k}.npz").is_file() for k in ("straight", "left_turn", "right_turn")):
             raise FileNotFoundError("Expected 3 pole references and 22 Q1 CSV clips in the course snapshot")

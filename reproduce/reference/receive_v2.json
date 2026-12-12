@@ -1,0 +1,3384 @@
+{
+  "checkpoint_meta": {
+    "checkpoint": "zone_shoot_student_final.pt",
+    "sha256": "8e01735f0286e6602e6ddfdb4c2c9750d31818d48406c982516b9ed0e3294af1",
+    "format": "q1_route2_zone_gpu_v2",
+    "step": 700,
+    "train_seed": 51330001,
+    "vision_assistance": 0.0,
+    "param_count": 401238
+  },
+  "protocol": "native-frontal-dual-mode-v3",
+  "referee": "ifab-inspired-single-attacker-conservative-arm-v1",
+  "splits": {
+    "original": {
+      "episodes_count": 20,
+      "controlled_entries": 17,
+      "in_zone_kicks": 11,
+      "legal_goals": 20,
+      "geom_zone_goals": 8,
+      "frontal_zone_goals": 8,
+      "falls": 0,
+      "extended_falls": 0,
+      "post_release_falls": 0,
+      "stopped_goals": 0,
+      "stopped_rate": 0.0,
+      "median_first_zone_heading_deg": 4.653,
+      "median_frontal_heading_deg": 7.093,
+      "median_first_x5_speed_m_s": 1.137,
+      "median_last_x5_speed_m_s": 1.343,
+      "peak_x5_speed_m_s": 2.07,
+      "median_scoring_speed_m_s": 1.418,
+      "median_mode_b_final_speed_m_s": 0.1729,
+      "median_stop_time_s": null,
+      "episodes": [
+        {
+          "seed": 1890000,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.20454879532570375
+            ],
+            "ball_xy": [
+              4.5,
+              0.17336802441225976
+            ],
+            "yaw": -0.03526127351434341,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 7,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 2.982,
+          "entry_speed_m_s": 0.5209,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 7.058,
+          "legal_goal": true,
+          "goal_time_s": 5.484,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 7.058,
+          "first_x5_speed_m_s": 1.8424,
+          "last_x5_speed_m_s": 1.8424,
+          "scoring_kick_speed_m_s": 1.8424,
+          "last_kick": {
+            "start_s": 3.736,
+            "start_xy": [
+              5.52777,
+              0.00748
+            ],
+            "goalward_speed_m_s": 1.84241,
+            "heading_err_rad": 0.123185
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 3.77,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.12255,
+          "final_joint_speed_rad_s": 0.8879
+        },
+        {
+          "seed": 1890001,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.11681627600555097
+            ],
+            "ball_xy": [
+              4.5,
+              -0.1514669214822022
+            ],
+            "yaw": 0.021239799806490177,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 7,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.786,
+          "entry_speed_m_s": 0.5689,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 2.309,
+          "legal_goal": true,
+          "goal_time_s": 6.178,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 4.947,
+          "first_x5_speed_m_s": 0.5974,
+          "last_x5_speed_m_s": 1.6345,
+          "scoring_kick_speed_m_s": 1.6345,
+          "last_kick": {
+            "start_s": 4.832,
+            "start_xy": [
+              5.77719,
+              -0.07934
+            ],
+            "goalward_speed_m_s": 1.63453,
+            "heading_err_rad": 0.086342
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 4.092,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.34901,
+          "final_joint_speed_rad_s": 2.44714
+        },
+        {
+          "seed": 1890002,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.21653645799500415
+            ],
+            "ball_xy": [
+              4.5,
+              0.24021461373363429
+            ],
+            "yaw": 0.012873806715423076,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 7,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 4.224,
+          "entry_speed_m_s": 0.9539,
+          "in_zone_kick": false,
+          "first_zone_heading_deg": null,
+          "legal_goal": true,
+          "goal_time_s": 6.644,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 1.1476,
+          "last_x5_speed_m_s": 1.1476,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 4.156,
+            "start_xy": [
+              5.35289,
+              0.38355
+            ],
+            "goalward_speed_m_s": 1.14763,
+            "heading_err_rad": 0.127273
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": null,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": null,
+          "final_joint_speed_rad_s": null
+        },
+        {
+          "seed": 1890003,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.08024914304396158
+            ],
+            "ball_xy": [
+              4.5,
+              -0.0009835963305080964
+            ],
+            "yaw": -0.039206136730797994,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 7,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.062,
+          "entry_speed_m_s": 0.6194,
+          "in_zone_kick": false,
+          "first_zone_heading_deg": null,
+          "legal_goal": true,
+          "goal_time_s": 5.928,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 1.3686,
+          "last_x5_speed_m_s": 1.3686,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 5.186,
+            "start_xy": [
+              6.46567,
+              0.00247
+            ],
+            "goalward_speed_m_s": 1.36863,
+            "heading_err_rad": 0.079445
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": null,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": null,
+          "final_joint_speed_rad_s": null
+        },
+        {
+          "seed": 1890004,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.23994412664830916
+            ],
+            "ball_xy": [
+              4.5,
+              -0.3076816342266495
+            ],
+            "yaw": 0.0077878345682625486,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 7,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 4.42,
+          "entry_speed_m_s": 0.4376,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 4.653,
+          "legal_goal": true,
+          "goal_time_s": 7.104,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 4.653,
+          "first_x5_speed_m_s": 1.201,
+          "last_x5_speed_m_s": 1.201,
+          "scoring_kick_speed_m_s": 1.201,
+          "last_kick": {
+            "start_s": 5.146,
+            "start_xy": [
+              5.50509,
+              0.0279
+            ],
+            "goalward_speed_m_s": 1.20103,
+            "heading_err_rad": 0.081205
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 5.218,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.73579,
+          "final_joint_speed_rad_s": 1.40402
+        },
+        {
+          "seed": 1890005,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.10309096470497209
+            ],
+            "ball_xy": [
+              4.5,
+              0.03584569623016817
+            ],
+            "yaw": 0.007074785300177251,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 7,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.324,
+          "entry_speed_m_s": 0.4864,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 7.485,
+          "legal_goal": true,
+          "goal_time_s": 5.816,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 7.485,
+          "first_x5_speed_m_s": 1.6797,
+          "last_x5_speed_m_s": 1.6797,
+          "scoring_kick_speed_m_s": 1.6797,
+          "last_kick": {
+            "start_s": 3.4,
+            "start_xy": [
+              5.18628,
+              -0.0427
+            ],
+            "goalward_speed_m_s": 1.67966,
+            "heading_err_rad": 0.130633
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 3.444,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.03388,
+          "final_joint_speed_rad_s": 0.43137
+        },
+        {
+          "seed": 1890006,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.016403387124273583
+            ],
+            "ball_xy": [
+              4.5,
+              0.11135007071569622
+            ],
+            "yaw": 0.0514008767208381,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.506,
+          "entry_speed_m_s": 0.525,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 1.496,
+          "legal_goal": true,
+          "goal_time_s": 6.242,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 1.029,
+          "first_x5_speed_m_s": 0.5718,
+          "last_x5_speed_m_s": 1.1847,
+          "scoring_kick_speed_m_s": 1.1847,
+          "last_kick": {
+            "start_s": 4.476,
+            "start_xy": [
+              5.66593,
+              0.14702
+            ],
+            "goalward_speed_m_s": 1.18474,
+            "heading_err_rad": 0.017954
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 4.18,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.04304,
+          "final_joint_speed_rad_s": 0.26558
+        },
+        {
+          "seed": 1890007,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.003702497029740237
+            ],
+            "ball_xy": [
+              4.5,
+              -0.04552958273860597
+            ],
+            "yaw": -0.025330409205787746,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.846,
+          "entry_speed_m_s": 0.5163,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 1.847,
+          "legal_goal": true,
+          "goal_time_s": 6.214,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 11.181,
+          "first_x5_speed_m_s": 0.7598,
+          "last_x5_speed_m_s": 1.6459,
+          "scoring_kick_speed_m_s": 1.6459,
+          "last_kick": {
+            "start_s": 4.564,
+            "start_xy": [
+              5.51011,
+              -0.07327
+            ],
+            "goalward_speed_m_s": 1.64592,
+            "heading_err_rad": 0.195138
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 4.136,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.04491,
+          "final_joint_speed_rad_s": 1.04766
+        },
+        {
+          "seed": 1890008,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.14307036171892545
+            ],
+            "ball_xy": [
+              4.5,
+              0.23359023686879865
+            ],
+            "yaw": 0.00666694929779639,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.616,
+          "entry_speed_m_s": 0.8229,
+          "in_zone_kick": false,
+          "first_zone_heading_deg": null,
+          "legal_goal": true,
+          "goal_time_s": 6.132,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 1.1368,
+          "last_x5_speed_m_s": 1.9724,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 5.258,
+            "start_xy": [
+              6.16476,
+              0.00361
+            ],
+            "goalward_speed_m_s": 1.97243,
+            "heading_err_rad": 0.178738
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": null,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": null,
+          "final_joint_speed_rad_s": null
+        },
+        {
+          "seed": 1890009,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.2391047633522352
+            ],
+            "ball_xy": [
+              4.5,
+              -0.29148886050015743
+            ],
+            "yaw": -0.04102528467292708,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 4.564,
+          "entry_speed_m_s": 0.4861,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 6.49,
+          "legal_goal": true,
+          "goal_time_s": 7.048,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 0.6928,
+          "last_x5_speed_m_s": 2.0704,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 6.156,
+            "start_xy": [
+              5.95227,
+              -0.07615
+            ],
+            "goalward_speed_m_s": 2.07042,
+            "heading_err_rad": 0.032934
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 5.746,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.6499,
+          "final_joint_speed_rad_s": 1.03504
+        },
+        {
+          "seed": 1890010,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.03352932311095183
+            ],
+            "ball_xy": [
+              4.5,
+              0.030433164445351407
+            ],
+            "yaw": 0.015219808768636787,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.45,
+          "entry_speed_m_s": 0.5519,
+          "in_zone_kick": false,
+          "first_zone_heading_deg": null,
+          "legal_goal": true,
+          "goal_time_s": 6.27,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 1.4678,
+          "last_x5_speed_m_s": 1.4678,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 4.742,
+            "start_xy": [
+              5.8638,
+              0.11931
+            ],
+            "goalward_speed_m_s": 1.46784,
+            "heading_err_rad": 0.129432
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": null,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": null,
+          "final_joint_speed_rad_s": null
+        },
+        {
+          "seed": 1890011,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.030427311583636485
+            ],
+            "ball_xy": [
+              4.5,
+              -0.06391173260064976
+            ],
+            "yaw": 0.027577172737633444,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 7,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.238,
+          "entry_speed_m_s": 0.4583,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 5.585,
+          "legal_goal": true,
+          "goal_time_s": 6.098,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 1.4055,
+          "last_x5_speed_m_s": 1.1789,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 5.498,
+            "start_xy": [
+              6.5843,
+              0.11195
+            ],
+            "goalward_speed_m_s": 1.17886,
+            "heading_err_rad": 0.420079
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 3.918,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.25361,
+          "final_joint_speed_rad_s": 0.59616
+        },
+        {
+          "seed": 1890012,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.1857149576972797
+            ],
+            "ball_xy": [
+              4.5,
+              -0.17378357886806745
+            ],
+            "yaw": -0.037276118993413765,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.366,
+          "entry_speed_m_s": 0.5196,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 8.282,
+          "legal_goal": true,
+          "goal_time_s": 6.308,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 0.7637,
+          "last_x5_speed_m_s": 1.1935,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 4.77,
+            "start_xy": [
+              5.89147,
+              0.10768
+            ],
+            "goalward_speed_m_s": 1.1935,
+            "heading_err_rad": 0.202155
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 4.484,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.32268,
+          "final_joint_speed_rad_s": 0.67033
+        },
+        {
+          "seed": 1890013,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.1776705761237305
+            ],
+            "ball_xy": [
+              4.5,
+              0.14388921444361932
+            ],
+            "yaw": 0.043340754863639426,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.302,
+          "entry_speed_m_s": 0.6178,
+          "in_zone_kick": false,
+          "first_zone_heading_deg": null,
+          "legal_goal": true,
+          "goal_time_s": 5.972,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 0.7234,
+          "last_x5_speed_m_s": 1.369,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 4.944,
+            "start_xy": [
+              6.16131,
+              -0.09587
+            ],
+            "goalward_speed_m_s": 1.36896,
+            "heading_err_rad": 0.205564
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": null,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": null,
+          "final_joint_speed_rad_s": null
+        },
+        {
+          "seed": 1890014,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.14803482513566307
+            ],
+            "ball_xy": [
+              4.5,
+              0.11758762256949541
+            ],
+            "yaw": -0.04410806103143087,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": false,
+          "entry_time_s": null,
+          "entry_speed_m_s": null,
+          "in_zone_kick": false,
+          "first_zone_heading_deg": null,
+          "legal_goal": true,
+          "goal_time_s": 5.636,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 1.2798,
+          "last_x5_speed_m_s": 1.2798,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 3.102,
+            "start_xy": [
+              5.12951,
+              0.00248
+            ],
+            "goalward_speed_m_s": 1.27979,
+            "heading_err_rad": 0.141326
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": null,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": null,
+          "final_joint_speed_rad_s": null
+        },
+        {
+          "seed": 1890015,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.12340889700610741
+            ],
+            "ball_xy": [
+              4.5,
+              0.17575531088952184
+            ],
+            "yaw": 0.03539728316432516,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 5,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": false,
+          "entry_time_s": null,
+          "entry_speed_m_s": null,
+          "in_zone_kick": false,
+          "first_zone_heading_deg": 4.622,
+          "legal_goal": true,
+          "goal_time_s": 6.352,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 1.246,
+          "last_x5_speed_m_s": 1.246,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 4.108,
+            "start_xy": [
+              5.35069,
+              0.2546
+            ],
+            "goalward_speed_m_s": 1.24604,
+            "heading_err_rad": 0.08067
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": null,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": null,
+          "final_joint_speed_rad_s": null
+        },
+        {
+          "seed": 1890016,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.11699776435307002
+            ],
+            "ball_xy": [
+              4.5,
+              -0.18818534369029905
+            ],
+            "yaw": -0.028358337115847343,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 7,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.572,
+          "entry_speed_m_s": 0.4534,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 4.466,
+          "legal_goal": true,
+          "goal_time_s": 6.786,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 7.129,
+          "first_x5_speed_m_s": 0.5802,
+          "last_x5_speed_m_s": 1.0488,
+          "scoring_kick_speed_m_s": 1.0488,
+          "last_kick": {
+            "start_s": 4.126,
+            "start_xy": [
+              5.41224,
+              0.06082
+            ],
+            "goalward_speed_m_s": 1.04877,
+            "heading_err_rad": 0.124417
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 3.844,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.22334,
+          "final_joint_speed_rad_s": 1.0562
+        },
+        {
+          "seed": 1890017,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.20086665993830471
+            ],
+            "ball_xy": [
+              4.5,
+              0.28061913290930207
+            ],
+            "yaw": 0.04665394036843814,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 2.746,
+          "entry_speed_m_s": 0.5139,
+          "in_zone_kick": false,
+          "first_zone_heading_deg": null,
+          "legal_goal": true,
+          "goal_time_s": 6.81,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": null,
+          "last_x5_speed_m_s": null,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 1.464,
+            "start_xy": [
+              4.51687,
+              0.27646
+            ],
+            "goalward_speed_m_s": 0.78242,
+            "heading_err_rad": 0.085081
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": null,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": null,
+          "final_joint_speed_rad_s": null
+        },
+        {
+          "seed": 1890018,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.02707460068894535
+            ],
+            "ball_xy": [
+              4.5,
+              -0.04728810490100774
+            ],
+            "yaw": 0.04174468923914031,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 7,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.506,
+          "entry_speed_m_s": 0.4946,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 7.81,
+          "legal_goal": true,
+          "goal_time_s": 6.634,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 7.81,
+          "first_x5_speed_m_s": 1.0092,
+          "last_x5_speed_m_s": 1.0092,
+          "scoring_kick_speed_m_s": 1.0092,
+          "last_kick": {
+            "start_s": 4.188,
+            "start_xy": [
+              5.42176,
+              -0.13199
+            ],
+            "goalward_speed_m_s": 1.0092,
+            "heading_err_rad": 0.13631
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 4.22,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.28377,
+          "final_joint_speed_rad_s": 0.60831
+        },
+        {
+          "seed": 1890019,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.17955656127560105
+            ],
+            "ball_xy": [
+              4.5,
+              -0.13474201551404738
+            ],
+            "yaw": -0.054612525063535367,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 7,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": false,
+          "entry_time_s": null,
+          "entry_speed_m_s": null,
+          "in_zone_kick": false,
+          "first_zone_heading_deg": 3.555,
+          "legal_goal": true,
+          "goal_time_s": 6.11,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 0.966,
+          "last_x5_speed_m_s": 1.3434,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 4.892,
+            "start_xy": [
+              5.93762,
+              -0.09301
+            ],
+            "goalward_speed_m_s": 1.34343,
+            "heading_err_rad": 0.030214
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": null,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": null,
+          "final_joint_speed_rad_s": null
+        }
+      ]
+    },
+    "held": {
+      "episodes_count": 20,
+      "controlled_entries": 17,
+      "in_zone_kicks": 13,
+      "legal_goals": 20,
+      "geom_zone_goals": 12,
+      "frontal_zone_goals": 12,
+      "falls": 0,
+      "extended_falls": 0,
+      "post_release_falls": 0,
+      "stopped_goals": 0,
+      "stopped_rate": 0.0,
+      "median_first_zone_heading_deg": 2.816,
+      "median_frontal_heading_deg": 6.603,
+      "median_first_x5_speed_m_s": 0.973,
+      "median_last_x5_speed_m_s": 1.384,
+      "peak_x5_speed_m_s": 1.891,
+      "median_scoring_speed_m_s": 1.188,
+      "median_mode_b_final_speed_m_s": 0.2121,
+      "median_stop_time_s": null,
+      "episodes": [
+        {
+          "seed": 1891000,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.22493744915692881
+            ],
+            "ball_xy": [
+              4.5,
+              0.1993296400034978
+            ],
+            "yaw": 0.04873284667395391,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 7,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.126,
+          "entry_speed_m_s": 0.6072,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 0.311,
+          "legal_goal": true,
+          "goal_time_s": 5.83,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 0.311,
+          "first_x5_speed_m_s": 0.9587,
+          "last_x5_speed_m_s": 1.0555,
+          "scoring_kick_speed_m_s": 1.0555,
+          "last_kick": {
+            "start_s": 3.302,
+            "start_xy": [
+              5.25703,
+              0.14312
+            ],
+            "goalward_speed_m_s": 1.0555,
+            "heading_err_rad": 0.005419
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 3.322,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.19818,
+          "final_joint_speed_rad_s": 1.02964
+        },
+        {
+          "seed": 1891001,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.22796289110712836
+            ],
+            "ball_xy": [
+              4.5,
+              0.2618561150740423
+            ],
+            "yaw": -0.037395581471428414,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 5,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.286,
+          "entry_speed_m_s": 0.5399,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 1.337,
+          "legal_goal": true,
+          "goal_time_s": 5.986,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 9.351,
+          "first_x5_speed_m_s": 0.8365,
+          "last_x5_speed_m_s": 1.1035,
+          "scoring_kick_speed_m_s": 1.1035,
+          "last_kick": {
+            "start_s": 4.092,
+            "start_xy": [
+              5.559,
+              0.12467
+            ],
+            "goalward_speed_m_s": 1.1035,
+            "heading_err_rad": 0.163212
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 3.634,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.0472,
+          "final_joint_speed_rad_s": 0.24466
+        },
+        {
+          "seed": 1891002,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.10982210915100676
+            ],
+            "ball_xy": [
+              4.5,
+              0.12725141878796892
+            ],
+            "yaw": -0.019701158711248154,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 5,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.174,
+          "entry_speed_m_s": 0.603,
+          "in_zone_kick": false,
+          "first_zone_heading_deg": null,
+          "legal_goal": true,
+          "goal_time_s": 5.84,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 1.3982,
+          "last_x5_speed_m_s": 1.3982,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 4.376,
+            "start_xy": [
+              5.87069,
+              -0.07666
+            ],
+            "goalward_speed_m_s": 1.39824,
+            "heading_err_rad": 0.163862
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": null,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": null,
+          "final_joint_speed_rad_s": null
+        },
+        {
+          "seed": 1891003,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.12771849315725048
+            ],
+            "ball_xy": [
+              4.5,
+              -0.1712172244091729
+            ],
+            "yaw": 0.04750330704114091,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.534,
+          "entry_speed_m_s": 0.4584,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 7.263,
+          "legal_goal": true,
+          "goal_time_s": 6.622,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 7.263,
+          "first_x5_speed_m_s": 1.273,
+          "last_x5_speed_m_s": 1.273,
+          "scoring_kick_speed_m_s": 1.273,
+          "last_kick": {
+            "start_s": 4.08,
+            "start_xy": [
+              5.39756,
+              0.06799
+            ],
+            "goalward_speed_m_s": 1.27304,
+            "heading_err_rad": 0.126766
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 4.108,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.08196,
+          "final_joint_speed_rad_s": 0.99448
+        },
+        {
+          "seed": 1891004,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.017532421276126753
+            ],
+            "ball_xy": [
+              4.5,
+              -0.09591731664390575
+            ],
+            "yaw": 0.03763045738951149,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 5,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.764,
+          "entry_speed_m_s": 0.6152,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 0.92,
+          "legal_goal": true,
+          "goal_time_s": 6.218,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 6.391,
+          "first_x5_speed_m_s": 0.5633,
+          "last_x5_speed_m_s": 1.7314,
+          "scoring_kick_speed_m_s": 1.7314,
+          "last_kick": {
+            "start_s": 4.544,
+            "start_xy": [
+              5.52659,
+              -0.10477
+            ],
+            "goalward_speed_m_s": 1.73142,
+            "heading_err_rad": 0.111542
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 3.842,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.38761,
+          "final_joint_speed_rad_s": 0.98786
+        },
+        {
+          "seed": 1891005,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.030585399046702044
+            ],
+            "ball_xy": [
+              4.5,
+              0.05461125680235476
+            ],
+            "yaw": 0.01941061423554511,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 7,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": false,
+          "entry_time_s": null,
+          "entry_speed_m_s": null,
+          "in_zone_kick": false,
+          "first_zone_heading_deg": 4.203,
+          "legal_goal": true,
+          "goal_time_s": 6.036,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 0.9592,
+          "last_x5_speed_m_s": 1.6114,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 4.268,
+            "start_xy": [
+              5.4576,
+              0.16128
+            ],
+            "goalward_speed_m_s": 1.61141,
+            "heading_err_rad": 0.073157
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": null,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": null,
+          "final_joint_speed_rad_s": null
+        },
+        {
+          "seed": 1891006,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.0939598451005795
+            ],
+            "ball_xy": [
+              4.5,
+              -0.1499415199513229
+            ],
+            "yaw": 0.031401755208675546,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.788,
+          "entry_speed_m_s": 0.7352,
+          "in_zone_kick": false,
+          "first_zone_heading_deg": null,
+          "legal_goal": true,
+          "goal_time_s": 6.786,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": null,
+          "last_x5_speed_m_s": null,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 2.926,
+            "start_xy": [
+              4.85152,
+              -0.07657
+            ],
+            "goalward_speed_m_s": 0.51829,
+            "heading_err_rad": 0.00598
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": null,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": null,
+          "final_joint_speed_rad_s": null
+        },
+        {
+          "seed": 1891007,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.08566274010216474
+            ],
+            "ball_xy": [
+              4.5,
+              0.1807627389425336
+            ],
+            "yaw": 0.01828313128553926,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 2.704,
+          "entry_speed_m_s": 0.4621,
+          "in_zone_kick": false,
+          "first_zone_heading_deg": null,
+          "legal_goal": true,
+          "goal_time_s": 7.246,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": null,
+          "last_x5_speed_m_s": null,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 1.228,
+            "start_xy": [
+              4.50096,
+              0.18086
+            ],
+            "goalward_speed_m_s": 0.75447,
+            "heading_err_rad": 0.09353
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": null,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": null,
+          "final_joint_speed_rad_s": null
+        },
+        {
+          "seed": 1891008,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.06944563271039417
+            ],
+            "ball_xy": [
+              4.5,
+              0.035274527854146656
+            ],
+            "yaw": -0.017508281229413447,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 4,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.026,
+          "entry_speed_m_s": 0.5693,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 7.855,
+          "legal_goal": true,
+          "goal_time_s": 6.128,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 7.855,
+          "first_x5_speed_m_s": 0.8641,
+          "last_x5_speed_m_s": 0.9574,
+          "scoring_kick_speed_m_s": 0.9574,
+          "last_kick": {
+            "start_s": 4.228,
+            "start_xy": [
+              5.82356,
+              0.06156
+            ],
+            "goalward_speed_m_s": 0.95742,
+            "heading_err_rad": 0.137096
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 4.252,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.22725,
+          "final_joint_speed_rad_s": 0.68537
+        },
+        {
+          "seed": 1891009,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.06023970415405419
+            ],
+            "ball_xy": [
+              4.5,
+              -0.02845276459925411
+            ],
+            "yaw": 0.04621828113150283,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 7,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.246,
+          "entry_speed_m_s": 0.5285,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 6.904,
+          "legal_goal": true,
+          "goal_time_s": 6.16,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 6.904,
+          "first_x5_speed_m_s": 1.3699,
+          "last_x5_speed_m_s": 1.3699,
+          "scoring_kick_speed_m_s": 1.3699,
+          "last_kick": {
+            "start_s": 4.16,
+            "start_xy": [
+              5.63412,
+              0.14404
+            ],
+            "goalward_speed_m_s": 1.36985,
+            "heading_err_rad": 0.120501
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 4.19,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.20412,
+          "final_joint_speed_rad_s": 0.66452
+        },
+        {
+          "seed": 1891010,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.05463351174986253
+            ],
+            "ball_xy": [
+              4.5,
+              0.01897869920049522
+            ],
+            "yaw": -0.013373295322619036,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 5,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.282,
+          "entry_speed_m_s": 0.3719,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 1.724,
+          "legal_goal": true,
+          "goal_time_s": 5.612,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 7.308,
+          "first_x5_speed_m_s": 0.8914,
+          "last_x5_speed_m_s": 1.5975,
+          "scoring_kick_speed_m_s": 1.5975,
+          "last_kick": {
+            "start_s": 4.292,
+            "start_xy": [
+              5.76371,
+              -0.06091
+            ],
+            "goalward_speed_m_s": 1.59754,
+            "heading_err_rad": 0.127553
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 3.558,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.22881,
+          "final_joint_speed_rad_s": 1.08563
+        },
+        {
+          "seed": 1891011,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.078280546547597
+            ],
+            "ball_xy": [
+              4.5,
+              -0.15385357452616386
+            ],
+            "yaw": -0.023216077811726625,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.416,
+          "entry_speed_m_s": 0.4176,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 3.078,
+          "legal_goal": true,
+          "goal_time_s": 5.662,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 6.438,
+          "first_x5_speed_m_s": 1.0742,
+          "last_x5_speed_m_s": 1.8909,
+          "scoring_kick_speed_m_s": 1.8909,
+          "last_kick": {
+            "start_s": 4.276,
+            "start_xy": [
+              5.68696,
+              -0.06745
+            ],
+            "goalward_speed_m_s": 1.89087,
+            "heading_err_rad": 0.112357
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 3.554,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.22428,
+          "final_joint_speed_rad_s": 1.78563
+        },
+        {
+          "seed": 1891012,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.2207117090087273
+            ],
+            "ball_xy": [
+              4.5,
+              -0.2058186068969705
+            ],
+            "yaw": 0.025784853618782556,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 4.574,
+          "entry_speed_m_s": 0.4493,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 4.885,
+          "legal_goal": true,
+          "goal_time_s": 7.9,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 4.885,
+          "first_x5_speed_m_s": 0.939,
+          "last_x5_speed_m_s": 0.939,
+          "scoring_kick_speed_m_s": 0.939,
+          "last_kick": {
+            "start_s": 5.288,
+            "start_xy": [
+              5.39136,
+              -0.00933
+            ],
+            "goalward_speed_m_s": 0.93896,
+            "heading_err_rad": 0.085267
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 5.31,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.22001,
+          "final_joint_speed_rad_s": 1.11825
+        },
+        {
+          "seed": 1891013,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.19126907762401585
+            ],
+            "ball_xy": [
+              4.5,
+              -0.19905941617701994
+            ],
+            "yaw": 0.05072691051151381,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 5,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.784,
+          "entry_speed_m_s": 0.5288,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 0.042,
+          "legal_goal": true,
+          "goal_time_s": 6.566,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 4.79,
+          "first_x5_speed_m_s": 0.9869,
+          "last_x5_speed_m_s": 1.0801,
+          "scoring_kick_speed_m_s": 1.0801,
+          "last_kick": {
+            "start_s": 4.592,
+            "start_xy": [
+              5.61971,
+              -0.10896
+            ],
+            "goalward_speed_m_s": 1.08007,
+            "heading_err_rad": 0.0836
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 4.146,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.04604,
+          "final_joint_speed_rad_s": 0.59537
+        },
+        {
+          "seed": 1891014,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.06221890699037766
+            ],
+            "ball_xy": [
+              4.5,
+              -0.0938568676785245
+            ],
+            "yaw": 0.048494134198933135,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 7,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": false,
+          "entry_time_s": null,
+          "entry_speed_m_s": null,
+          "in_zone_kick": false,
+          "first_zone_heading_deg": null,
+          "legal_goal": true,
+          "goal_time_s": 6.578,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 1.3973,
+          "last_x5_speed_m_s": 1.3973,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 3.51,
+            "start_xy": [
+              5.11423,
+              0.07463
+            ],
+            "goalward_speed_m_s": 1.3973,
+            "heading_err_rad": 0.073498
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": null,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": null,
+          "final_joint_speed_rad_s": null
+        },
+        {
+          "seed": 1891015,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.03597608719203735
+            ],
+            "ball_xy": [
+              4.5,
+              0.004316230359754342
+            ],
+            "yaw": 0.023752973093046352,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 5,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": false,
+          "entry_time_s": null,
+          "entry_speed_m_s": null,
+          "in_zone_kick": false,
+          "first_zone_heading_deg": null,
+          "legal_goal": true,
+          "goal_time_s": 5.932,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 1.3156,
+          "last_x5_speed_m_s": 1.3156,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 3.25,
+            "start_xy": [
+              5.10126,
+              0.071
+            ],
+            "goalward_speed_m_s": 1.31561,
+            "heading_err_rad": 0.032366
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": null,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": null,
+          "final_joint_speed_rad_s": null
+        },
+        {
+          "seed": 1891016,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.12154265407714201
+            ],
+            "ball_xy": [
+              4.5,
+              -0.07877406890877725
+            ],
+            "yaw": -0.007500408563074948,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 5,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.156,
+          "entry_speed_m_s": 0.4753,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 1.924,
+          "legal_goal": true,
+          "goal_time_s": 5.982,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 1.2065,
+          "last_x5_speed_m_s": 1.6418,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 5.612,
+            "start_xy": [
+              6.67454,
+              -0.03413
+            ],
+            "goalward_speed_m_s": 1.6418,
+            "heading_err_rad": 0.003216
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 4.202,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.33829,
+          "final_joint_speed_rad_s": 0.72928
+        },
+        {
+          "seed": 1891017,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.16391766550661382
+            ],
+            "ball_xy": [
+              4.5,
+              -0.250263711812888
+            ],
+            "yaw": 0.023100289788842494,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 7,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.562,
+          "entry_speed_m_s": 0.4481,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 6.768,
+          "legal_goal": true,
+          "goal_time_s": 7.18,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 6.768,
+          "first_x5_speed_m_s": 0.8589,
+          "last_x5_speed_m_s": 0.8589,
+          "scoring_kick_speed_m_s": 0.8589,
+          "last_kick": {
+            "start_s": 3.862,
+            "start_xy": [
+              5.28097,
+              0.00059
+            ],
+            "goalward_speed_m_s": 0.85894,
+            "heading_err_rad": 0.118121
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 3.884,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.11559,
+          "final_joint_speed_rad_s": 0.33478
+        },
+        {
+          "seed": 1891018,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.09925379720502273
+            ],
+            "ball_xy": [
+              4.5,
+              -0.0932617522005665
+            ],
+            "yaw": -0.04284228746218908,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 5,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.234,
+          "entry_speed_m_s": 0.5657,
+          "in_zone_kick": false,
+          "first_zone_heading_deg": null,
+          "legal_goal": true,
+          "goal_time_s": 5.922,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 1.6915,
+          "last_x5_speed_m_s": 1.6915,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 4.544,
+            "start_xy": [
+              5.89508,
+              -0.22994
+            ],
+            "goalward_speed_m_s": 1.69154,
+            "heading_err_rad": 0.217798
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": null,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": null,
+          "final_joint_speed_rad_s": null
+        },
+        {
+          "seed": 1891019,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.19085364224307588
+            ],
+            "ball_xy": [
+              4.5,
+              -0.1466168971073698
+            ],
+            "yaw": -0.011354102392707857,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.696,
+          "entry_speed_m_s": 0.2955,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 2.554,
+          "legal_goal": true,
+          "goal_time_s": 6.386,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 1.267,
+          "first_x5_speed_m_s": 0.7294,
+          "last_x5_speed_m_s": 1.7512,
+          "scoring_kick_speed_m_s": 1.7512,
+          "last_kick": {
+            "start_s": 5.07,
+            "start_xy": [
+              5.79782,
+              -0.02923
+            ],
+            "goalward_speed_m_s": 1.75119,
+            "heading_err_rad": 0.022119
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 4.166,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.66403,
+          "final_joint_speed_rad_s": 1.17744
+        }
+      ]
+    },
+    "dev": {
+      "episodes_count": 20,
+      "controlled_entries": 18,
+      "in_zone_kicks": 14,
+      "legal_goals": 20,
+      "geom_zone_goals": 13,
+      "frontal_zone_goals": 13,
+      "falls": 0,
+      "extended_falls": 0,
+      "post_release_falls": 0,
+      "stopped_goals": 0,
+      "stopped_rate": 0.0,
+      "median_first_zone_heading_deg": 3.893,
+      "median_frontal_heading_deg": 6.705,
+      "median_first_x5_speed_m_s": 0.733,
+      "median_last_x5_speed_m_s": 1.143,
+      "peak_x5_speed_m_s": 1.729,
+      "median_scoring_speed_m_s": 1.208,
+      "median_mode_b_final_speed_m_s": 0.2258,
+      "median_stop_time_s": null,
+      "episodes": [
+        {
+          "seed": 1892000,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.13809657270927092
+            ],
+            "ball_xy": [
+              4.5,
+              -0.2043954166302948
+            ],
+            "yaw": -0.03542755309927546,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 5,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.722,
+          "entry_speed_m_s": 0.4691,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 3.049,
+          "legal_goal": true,
+          "goal_time_s": 6.554,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 3.829,
+          "first_x5_speed_m_s": 0.6696,
+          "last_x5_speed_m_s": 1.2076,
+          "scoring_kick_speed_m_s": 1.2076,
+          "last_kick": {
+            "start_s": 4.376,
+            "start_xy": [
+              5.47707,
+              -0.03215
+            ],
+            "goalward_speed_m_s": 1.20764,
+            "heading_err_rad": 0.066825
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 4.096,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.15286,
+          "final_joint_speed_rad_s": 0.85662
+        },
+        {
+          "seed": 1892001,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.03325673399708429
+            ],
+            "ball_xy": [
+              4.5,
+              0.07224008820451491
+            ],
+            "yaw": -0.018840258048769126,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 7,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.36,
+          "entry_speed_m_s": 0.6294,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 7.709,
+          "legal_goal": true,
+          "goal_time_s": 5.654,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 7.709,
+          "first_x5_speed_m_s": 0.8895,
+          "last_x5_speed_m_s": 1.5214,
+          "scoring_kick_speed_m_s": 1.5214,
+          "last_kick": {
+            "start_s": 3.704,
+            "start_xy": [
+              5.34901,
+              0.03842
+            ],
+            "goalward_speed_m_s": 1.52138,
+            "heading_err_rad": 0.134552
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 3.734,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.13003,
+          "final_joint_speed_rad_s": 0.54544
+        },
+        {
+          "seed": 1892002,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.033760901830255347
+            ],
+            "ball_xy": [
+              4.5,
+              -0.0473222733536853
+            ],
+            "yaw": 0.01734159054703003,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.414,
+          "entry_speed_m_s": 0.5589,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 1.56,
+          "legal_goal": true,
+          "goal_time_s": 5.708,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 1.56,
+          "first_x5_speed_m_s": 0.8802,
+          "last_x5_speed_m_s": 1.7291,
+          "scoring_kick_speed_m_s": 1.7291,
+          "last_kick": {
+            "start_s": 3.822,
+            "start_xy": [
+              5.37207,
+              -0.11514
+            ],
+            "goalward_speed_m_s": 1.72906,
+            "heading_err_rad": 0.027233
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 3.85,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.32176,
+          "final_joint_speed_rad_s": 0.80649
+        },
+        {
+          "seed": 1892003,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.15262263281010646
+            ],
+            "ball_xy": [
+              4.5,
+              -0.154830180347699
+            ],
+            "yaw": 0.015900832039547445,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 5,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.822,
+          "entry_speed_m_s": 0.3291,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 3.851,
+          "legal_goal": true,
+          "goal_time_s": 6.378,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 5.739,
+          "first_x5_speed_m_s": 0.7459,
+          "last_x5_speed_m_s": 1.5978,
+          "scoring_kick_speed_m_s": 1.5978,
+          "last_kick": {
+            "start_s": 4.82,
+            "start_xy": [
+              5.68927,
+              -0.14711
+            ],
+            "goalward_speed_m_s": 1.59782,
+            "heading_err_rad": 0.100157
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 4.07,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.57023,
+          "final_joint_speed_rad_s": 1.08243
+        },
+        {
+          "seed": 1892004,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.12830194716665883
+            ],
+            "ball_xy": [
+              4.5,
+              0.20721174484402663
+            ],
+            "yaw": 0.04005709941707925,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 8,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 2.784,
+          "entry_speed_m_s": 0.5059,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 1.703,
+          "legal_goal": true,
+          "goal_time_s": 5.294,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 6.986,
+          "first_x5_speed_m_s": 0.635,
+          "last_x5_speed_m_s": 1.4932,
+          "scoring_kick_speed_m_s": 1.4932,
+          "last_kick": {
+            "start_s": 3.478,
+            "start_xy": [
+              5.50872,
+              0.04153
+            ],
+            "goalward_speed_m_s": 1.49317,
+            "heading_err_rad": 0.121928
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 3.06,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.22584,
+          "final_joint_speed_rad_s": 0.27234
+        },
+        {
+          "seed": 1892005,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.11572499168213013
+            ],
+            "ball_xy": [
+              4.5,
+              0.07596072915077887
+            ],
+            "yaw": 0.014256345460967941,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.06,
+          "entry_speed_m_s": 0.5784,
+          "in_zone_kick": false,
+          "first_zone_heading_deg": null,
+          "legal_goal": true,
+          "goal_time_s": 6.528,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 0.5757,
+          "last_x5_speed_m_s": 0.5757,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 4.346,
+            "start_xy": [
+              5.8611,
+              -0.17085
+            ],
+            "goalward_speed_m_s": 0.57567,
+            "heading_err_rad": 0.259276
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": null,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": null,
+          "final_joint_speed_rad_s": null
+        },
+        {
+          "seed": 1892006,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.11394173463017604
+            ],
+            "ball_xy": [
+              4.5,
+              0.028151735463418828
+            ],
+            "yaw": -0.02796863229739502,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 5,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.384,
+          "entry_speed_m_s": 0.4491,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 2.286,
+          "legal_goal": true,
+          "goal_time_s": 5.988,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 8.164,
+          "first_x5_speed_m_s": 0.5998,
+          "last_x5_speed_m_s": 1.0,
+          "scoring_kick_speed_m_s": 1.0,
+          "last_kick": {
+            "start_s": 4.338,
+            "start_xy": [
+              5.77396,
+              -0.03562
+            ],
+            "goalward_speed_m_s": 0.99998,
+            "heading_err_rad": 0.142492
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 3.592,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.04969,
+          "final_joint_speed_rad_s": 0.30227
+        },
+        {
+          "seed": 1892007,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.22277162218350238
+            ],
+            "ball_xy": [
+              4.5,
+              -0.1999836671563929
+            ],
+            "yaw": 0.05177565870305705,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": false,
+          "entry_time_s": null,
+          "entry_speed_m_s": null,
+          "in_zone_kick": false,
+          "first_zone_heading_deg": 1.479,
+          "legal_goal": true,
+          "goal_time_s": 7.138,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 0.5004,
+          "last_x5_speed_m_s": 1.1717,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 5.06,
+            "start_xy": [
+              5.5713,
+              0.02467
+            ],
+            "goalward_speed_m_s": 1.17174,
+            "heading_err_rad": 0.030589
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": null,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": null,
+          "final_joint_speed_rad_s": null
+        },
+        {
+          "seed": 1892008,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.21102630787479665
+            ],
+            "ball_xy": [
+              4.5,
+              0.254621220052072
+            ],
+            "yaw": -0.038412255964541536,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.24,
+          "entry_speed_m_s": 0.5903,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 1.914,
+          "legal_goal": true,
+          "goal_time_s": 5.902,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 1.914,
+          "first_x5_speed_m_s": 0.7052,
+          "last_x5_speed_m_s": 1.1135,
+          "scoring_kick_speed_m_s": 1.1135,
+          "last_kick": {
+            "start_s": 3.628,
+            "start_xy": [
+              5.3796,
+              0.22101
+            ],
+            "goalward_speed_m_s": 1.11354,
+            "heading_err_rad": 0.033407
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 3.658,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.49326,
+          "final_joint_speed_rad_s": 0.91914
+        },
+        {
+          "seed": 1892009,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.16663478590468606
+            ],
+            "ball_xy": [
+              4.5,
+              0.15393098233801714
+            ],
+            "yaw": 0.03439817781942974,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 7,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": false,
+          "entry_time_s": null,
+          "entry_speed_m_s": null,
+          "in_zone_kick": false,
+          "first_zone_heading_deg": 4.57,
+          "legal_goal": true,
+          "goal_time_s": 5.292,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 1.223,
+          "last_x5_speed_m_s": 1.6491,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 3.612,
+            "start_xy": [
+              5.46878,
+              0.17678
+            ],
+            "goalward_speed_m_s": 1.6491,
+            "heading_err_rad": 0.021559
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": null,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": null,
+          "final_joint_speed_rad_s": null
+        },
+        {
+          "seed": 1892010,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.009842058921136876
+            ],
+            "ball_xy": [
+              4.5,
+              -0.05502820938135053
+            ],
+            "yaw": -0.01810894879735489,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 7,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.392,
+          "entry_speed_m_s": 0.8682,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 3.883,
+          "legal_goal": true,
+          "goal_time_s": 6.0,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 3.883,
+          "first_x5_speed_m_s": 0.5179,
+          "last_x5_speed_m_s": 1.1042,
+          "scoring_kick_speed_m_s": 1.1042,
+          "last_kick": {
+            "start_s": 3.704,
+            "start_xy": [
+              5.38378,
+              -0.07294
+            ],
+            "goalward_speed_m_s": 1.10418,
+            "heading_err_rad": 0.067768
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 3.72,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.07319,
+          "final_joint_speed_rad_s": 0.40166
+        },
+        {
+          "seed": 1892011,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.21868154410220397
+            ],
+            "ball_xy": [
+              4.5,
+              -0.24564471440380864
+            ],
+            "yaw": -0.029457515685912008,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.584,
+          "entry_speed_m_s": 0.4398,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 4.955,
+          "legal_goal": true,
+          "goal_time_s": 6.188,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 1.2448,
+          "last_x5_speed_m_s": 1.2956,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 5.134,
+            "start_xy": [
+              6.08969,
+              -0.09199
+            ],
+            "goalward_speed_m_s": 1.29558,
+            "heading_err_rad": 0.055704
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 4.196,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.53334,
+          "final_joint_speed_rad_s": 1.00901
+        },
+        {
+          "seed": 1892012,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.04200567677116904
+            ],
+            "ball_xy": [
+              4.5,
+              -0.10600338655461232
+            ],
+            "yaw": 0.04891043382560372,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 5,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.7,
+          "entry_speed_m_s": 0.4514,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 5.913,
+          "legal_goal": true,
+          "goal_time_s": 7.186,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 8.308,
+          "first_x5_speed_m_s": 0.6461,
+          "last_x5_speed_m_s": 0.6852,
+          "scoring_kick_speed_m_s": 0.6852,
+          "last_kick": {
+            "start_s": 4.416,
+            "start_xy": [
+              5.4895,
+              0.15013
+            ],
+            "goalward_speed_m_s": 0.68523,
+            "heading_err_rad": 0.144998
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 4.134,
+          "stopped": false,
+          "stopped_frames": 3,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.07408,
+          "final_joint_speed_rad_s": 0.09058
+        },
+        {
+          "seed": 1892013,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.08056405323939819
+            ],
+            "ball_xy": [
+              4.5,
+              -0.01824918350638921
+            ],
+            "yaw": 0.0019530202582124095,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 5,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.298,
+          "entry_speed_m_s": 0.6167,
+          "in_zone_kick": false,
+          "first_zone_heading_deg": null,
+          "legal_goal": true,
+          "goal_time_s": 6.372,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 0.7538,
+          "last_x5_speed_m_s": 0.7538,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 5.44,
+            "start_xy": [
+              6.46966,
+              0.14876
+            ],
+            "goalward_speed_m_s": 0.75384,
+            "heading_err_rad": 0.384726
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": null,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": null,
+          "final_joint_speed_rad_s": null
+        },
+        {
+          "seed": 1892014,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.12563824894663828
+            ],
+            "ball_xy": [
+              4.5,
+              0.03817232661859607
+            ],
+            "yaw": 0.04443723622953392,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 5,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.06,
+          "entry_speed_m_s": 0.6128,
+          "in_zone_kick": false,
+          "first_zone_heading_deg": null,
+          "legal_goal": true,
+          "goal_time_s": 6.008,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 0.9784,
+          "last_x5_speed_m_s": 0.9784,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 5.016,
+            "start_xy": [
+              6.34765,
+              0.01077
+            ],
+            "goalward_speed_m_s": 0.9784,
+            "heading_err_rad": 0.014625
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": null,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": null,
+          "final_joint_speed_rad_s": null
+        },
+        {
+          "seed": 1892015,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.20706613415546968
+            ],
+            "ball_xy": [
+              4.5,
+              -0.2219953391389513
+            ],
+            "yaw": 0.016107764173672233,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 7,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.77,
+          "entry_speed_m_s": 0.4377,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 5.193,
+          "legal_goal": true,
+          "goal_time_s": 6.638,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 9.03,
+          "first_x5_speed_m_s": 0.7198,
+          "last_x5_speed_m_s": 1.6101,
+          "scoring_kick_speed_m_s": 1.6101,
+          "last_kick": {
+            "start_s": 5.19,
+            "start_xy": [
+              5.73111,
+              -0.10414
+            ],
+            "goalward_speed_m_s": 1.61012,
+            "heading_err_rad": 0.157607
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 4.958,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.47308,
+          "final_joint_speed_rad_s": 0.57662
+        },
+        {
+          "seed": 1892016,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.20330540775133427
+            ],
+            "ball_xy": [
+              4.5,
+              0.20937335817929525
+            ],
+            "yaw": 0.044095364633328075,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 7,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.116,
+          "entry_speed_m_s": 0.7928,
+          "in_zone_kick": false,
+          "first_zone_heading_deg": null,
+          "legal_goal": true,
+          "goal_time_s": 5.824,
+          "geom_zone_goal": false,
+          "frontal_zone_goal": false,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": null,
+          "first_x5_speed_m_s": 0.9055,
+          "last_x5_speed_m_s": 0.9015,
+          "scoring_kick_speed_m_s": null,
+          "last_kick": {
+            "start_s": 5.002,
+            "start_xy": [
+              6.44121,
+              -0.06484
+            ],
+            "goalward_speed_m_s": 0.90146,
+            "heading_err_rad": 0.198751
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": null,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": null,
+          "final_joint_speed_rad_s": null
+        },
+        {
+          "seed": 1892017,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              -0.13922370804940204
+            ],
+            "ball_xy": [
+              4.5,
+              -0.09427950955599468
+            ],
+            "yaw": -0.051691199936897525,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 7,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.584,
+          "entry_speed_m_s": 0.3899,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 6.705,
+          "legal_goal": true,
+          "goal_time_s": 6.07,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 6.705,
+          "first_x5_speed_m_s": 1.0229,
+          "last_x5_speed_m_s": 1.0229,
+          "scoring_kick_speed_m_s": 1.0229,
+          "last_kick": {
+            "start_s": 3.63,
+            "start_xy": [
+              5.17693,
+              -0.06284
+            ],
+            "goalward_speed_m_s": 1.02289,
+            "heading_err_rad": 0.117021
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 3.652,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.45191,
+          "final_joint_speed_rad_s": 0.49179
+        },
+        {
+          "seed": 1892018,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.2066895459757131
+            ],
+            "ball_xy": [
+              4.5,
+              0.20716562234624916
+            ],
+            "yaw": -0.0017183416061456874,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 5,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.158,
+          "entry_speed_m_s": 0.5392,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 3.903,
+          "legal_goal": true,
+          "goal_time_s": 6.16,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 6.41,
+          "first_x5_speed_m_s": 0.6586,
+          "last_x5_speed_m_s": 0.8876,
+          "scoring_kick_speed_m_s": 0.8876,
+          "last_kick": {
+            "start_s": 3.608,
+            "start_xy": [
+              5.40247,
+              0.26816
+            ],
+            "goalward_speed_m_s": 0.88756,
+            "heading_err_rad": 0.11188
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 3.328,
+          "stopped": false,
+          "stopped_frames": 14,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.03919,
+          "final_joint_speed_rad_s": 0.04488
+        },
+        {
+          "seed": 1892019,
+          "layout": {
+            "cohort": "dribble_to_shot",
+            "robot_xy": [
+              3.8,
+              0.013758233654808438
+            ],
+            "ball_xy": [
+              4.5,
+              -0.058152976567309514
+            ],
+            "yaw": 0.003704787723748819,
+            "ball_velocity_xy": [
+              0.0,
+              0.0
+            ]
+          },
+          "delay_frames": 6,
+          "first_event": "goal",
+          "termination": "goal",
+          "controlled_entry": true,
+          "entry_time_s": 3.376,
+          "entry_speed_m_s": 0.4807,
+          "in_zone_kick": true,
+          "first_zone_heading_deg": 6.097,
+          "legal_goal": true,
+          "goal_time_s": 6.07,
+          "geom_zone_goal": true,
+          "frontal_zone_goal": true,
+          "fell": false,
+          "post_goal_stand_ok": true,
+          "heading_err_deg": 6.831,
+          "first_x5_speed_m_s": 1.0776,
+          "last_x5_speed_m_s": 1.3047,
+          "scoring_kick_speed_m_s": 1.3047,
+          "last_kick": {
+            "start_s": 4.154,
+            "start_xy": [
+              5.59618,
+              0.12269
+            ],
+            "goalward_speed_m_s": 1.30472,
+            "heading_err_rad": 0.119216
+          },
+          "mode_b_termination": "goal",
+          "extended_fell": false,
+          "post_release_fell": false,
+          "release_time_s": 3.868,
+          "stopped": false,
+          "stopped_frames": 0,
+          "stop_time_s": null,
+          "final_planar_speed_m_s": 0.33316,
+          "final_joint_speed_rad_s": 1.03865
+        }
+      ]
+    }
+  }
+}

@@ -150,8 +150,15 @@ def main():
                 if args.check:
                     emit("CHECK ONLY. Tests and EGL preflight passed. No scores generated.")
                     return 0
-                emit("[4/6] Dribble to Target Zone and Shoot. Evaluating 40 formal and 20 development episodes")
-                run(py, RS + "/src/evaluate_zone_shoot_student.py", "--checkpoint", RS + "/checkpoints/zone_shoot_student_final.pt", "--split", "all60", "--output", dst/"receive.json")
+                emit("[4/6] Dribble to Target Zone and Shoot. Evaluating V3 Power-Stop (60) + V2 Anchor (60) Mode A/B episodes")
+                run(py, RS + "/src/evaluate_zone_shoot_student.py",
+                    "--checkpoint", RS + "/checkpoints/zone_shoot_student_v3_power_stop.pt",
+                    "--split", "all60", "--workers", str(min(args.workers, 12)),
+                    "--output", dst / "receive_v3.json")
+                run(py, RS + "/src/evaluate_zone_shoot_student.py",
+                    "--checkpoint", RS + "/checkpoints/zone_shoot_student_final.pt",
+                    "--split", "all60", "--workers", str(min(args.workers, 12)),
+                    "--output", dst / "receive_v2.json")
                 emit(f"[5/6] DSPS. Evaluating 231 teacher and 519 vision episodes with {args.workers} workers")
                 run(py, DS + "/src/eval_shoot_official.py", DS + "/checkpoints/dsps_rl_amp_teacher_final.pt",
                     "--full", "--gen-n", "128", "--gen-seed", "9001", "--workers", str(args.workers),
@@ -159,9 +166,9 @@ def main():
                 run(py, DS + "/src/accept_shoot_stage2.py", "--ckpt", DS + "/checkpoints/dsps_vision_student_final.pt",
                     "--workers", str(args.workers), "--software-gl", "--full", "--out", dst/"student.json",
                     "--episodes", dst/"student.jsonl")
-            emit("[6/6] Recounting individual decisions, checking reference and building four PDFs")
+            emit("[6/6] Recounting 870 individual decisions, checking reference and building four PDFs")
             run(py, "reproduce/aggregate.py", src, dst)
-            run("bash", "reports/src/compile_reports.sh", dst / "summary.json", PYTHON_BIN=str(py), quiet=True)
+            run("bash", "reports/src/compile_reports.sh", "--in-place", dst / "summary.json", PYTHON_BIN=str(py), quiet=True)
             shutil.copytree(root / "reports/src/figs", dst / "figures")
             pdfs = {}
             for paper in sorted((root / "reports").glob("*.pdf")):
@@ -179,7 +186,7 @@ def main():
             elif not diff["match"]:
                 status = "DIFFERENCES. See comparison.json. Reports contain the measured results."
             else:
-                status = "PASS. All 810 episode decisions match the published reference."
+                status = "PASS. All 870 episode decisions match the published reference."
             emit(f"{status} Completed in {time.monotonic()-start:.0f}s.")
             (dst / "STATUS.txt").write_text(status + "\n")
             return 0 if diff["match"] else 2

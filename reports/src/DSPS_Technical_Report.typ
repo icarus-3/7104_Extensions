@@ -1,11 +1,26 @@
+#let res = json("results.json")
+#let st = res.student
+#let tc = res.teacher
+#let r320 = st.registered
+#let r128 = st.unseen_generalized_128
+#let r64 = st.extreme_stress_64
+#let rreg = st.regression
+#let pct(k, n) = str(calc.round(100.0 * k / n, digits: 1)) + "%"
+#let frac(k, n) = raw(str(k) + "/" + str(n))
+#let rpct(k, n) = raw(pct(k, n))
+#let rci(ci) = raw("[" + str(ci.at(0)) + "%, " + str(ci.at(1)) + "%]")
+#let delta_pp = raw(str(calc.round(100.0 * r320.full_pass / r320.n - 98.125, digits: 1)) + " pp")
+#let pole_fail = frac(r320.n - r320.no_pole, r320.n - r320.full_pass)
+
 #set page(
   paper: "a4",
-  margin: (x: 1.45cm, y: 1.45cm),
+  margin: (x: 1.45cm, y: 1.42cm),
   numbering: "1",
-  header: align(right)[#text(size: 7.5pt, fill: luma(110))[DSPS: Dribble Around Poles and Take a Shot — Technical Report]],
+  header: align(right)[#text(size: 7.4pt, fill: luma(110))[DSPS: Dribble Around Poles and Take a Shot — Technical Report]],
 )
-#set text(font: ("Helvetica Neue", "DejaVu Sans"), size: 8.6pt, fill: rgb("#0f172a"))
-#set par(justify: true, leading: 0.49em)
+#set text(font: "Noto Sans CJK SC", lang: "en", size: 8.2pt, fill: rgb("#0f172a"))
+#set smartquote(enabled: false)
+#set par(justify: true, leading: 0.48em)
 #set heading(numbering: "1.1")
 
 #show heading.where(level: 1): it => {
@@ -136,6 +151,7 @@ Rather than jumping directly to GPU RL, we systematically investigated five sequ
   caption: [*(a)* Stage 1 DSPS RL+AMP Teacher training curve across 177M GPU steps (8,192 envs): goal rate rapidly exceeds 80% before a sharp stand-hold phase transition around 60M steps lifts full-course goal+stand above 90%. *(b)* Stage 2 interactive Vision DAgger ablation across rounds: Round 2 with `2.2×` Pole 1/2 arc precision weighting resolves strict retouch-chain compliance (`0% → 100%`) while lifting unseen `360°` pass rates.],
 )
 
+#pagebreak()
 == Controlled Ablations & Uncertainty Analysis
 
 Table 2 summarizes four controlled ablations isolating the contribution of onboard vision, interactive DAgger round structure, phase-free RL, and renderer fidelity:
@@ -150,7 +166,7 @@ Table 2 summarizes four controlled ablations isolating the contribution of onboa
   [1. Onboard Vision vs. Proprio-Only (Stage 2 & 3)], [Proprio `12.8%` (St. 2), `22.2%` (St. 3)], [Vision `30.3%` (St. 2), `47.5%` (St. 3)], [`+17.5 pp` & `+25.3 pp` on 320 holdout; paired bootstrap CI `[+9.4, +38.5] pp` (St. 3 vs. St. 2)],
   [2. Interactive DAgger Rounds + `2.2×` Arc Weighting], [R0 BC: `0/31` P1/P2 chains (`37/48` 360°); Slalom `0/64` holdout], [R2 DAgger: `103/103` P1/P2 chains (`42/48` 360°); Slalom `64/64`], [Eliminates covariate-shift retouch misses (`0% → 100%` chains) and lifts unseen `360°` by `+10.4 pp`],
   [3. Phase-Anchored LQG vs. Phase-Free GPU RL+AMP], [Phase-anchored ensemble: `49.7%` (`159/320`), `0%` on 360°], [Phase-free RL+AMP vision: `99.4%` Slalom / `98.1%` DSPS], [`+48.4 pp` to `+49.7 pp` on 320 holdout; unlocks `86.7–96.9%` unseen `360°` generalization],
-  [4. Cross-Renderer Transfer (NVIDIA EGL vs. Mesa `llvmpipe`)], [WSL2 Mesa `llvmpipe` (zero-shot): `280/320` (`87.5%`), `93/128` (`72.7%`) 360°, `40/64` (`62.5%`) stress], [Native Linux NVIDIA EGL (in-domain): `314/320` (`98.1%`), `111/128` (`86.7%`) 360°, `51/64` (`79.7%`) stress], [`-10.6 pp` cross-renderer shift on `320` holdout (`39/40` failures = `pole_hit` from `32×32` `4×` MSAA pole-edge rasterization shift); teacher `100%` identical],
+  [4. Cross-Renderer Transfer (Archived EGL vs. Live Mesa `llvmpipe`)], [Live WSL2 Mesa `llvmpipe` (zero-shot): #frac(r320.full_pass, r320.n) (#rpct(r320.full_pass, r320.n)), #frac(r128.full_pass, r128.n) (#rpct(r128.full_pass, r128.n)) 360°, #frac(r64.full_pass, r64.n) (#rpct(r64.full_pass, r64.n)) stress], [Archived Native Linux NVIDIA EGL (in-domain): `314/320` (`98.1%`), `111/128` (`86.7%`) 360°, `51/64` (`79.7%`) stress], [#delta_pp cross-renderer shift on `320` holdout (#pole_fail failures = `pole_hit` from `32×32` `4×` MSAA pole-edge rasterization shift); live teacher #frac(tc.official_shoot.full_pass, tc.official_shoot.n) & #frac(tc.gen_shoot.full_pass, tc.gen_shoot.n)],
 )
 
 #figure(
@@ -174,7 +190,7 @@ Dissecting every single failure of the final DSPS vision student reveals sharp, 
 
 == Method Limitations
 
-1. *Cross-Renderer Rasterization Domain Shift (`NVIDIA EGL` vs. `Mesa llvmpipe`):* Re-evaluating the identical frozen weights and MuJoCo physics zero-shot on Windows WSL2 Mesa 25.2.8 `llvmpipe` yields `7/7 (100%)` regression, *`280/320 (87.5%)`* holdout (CI `[83.4%, 90.7%]`, `300/320` goals, `299/320` stand holds), *`93/128 (72.7%)`* unseen `360°`, and *`40/64 (62.5%)`* extreme stress—a `-10.6 pp` drop on the 320 holdout despite `100%` identical physics and privileged teacher outcomes (`103/103` official, `128/128` unseen `360°`). Pixel-level audits confirm that `39/40` WSL2 holdout failures are slight pole grazes (`no_pole = 281/320`) driven by `4×` MSAA sub-pixel edge-coverage shifts between NVIDIA hardware EGL and Mesa `llvmpipe` on the `1–2 px` wide (`r = 0.04 m`) yellow poles inside `32×32` frames. Incorporating multi-renderer (`EGL + llvmpipe`) sampling and mild pixel/anti-aliasing domain randomization during Stage 2 DAgger directly resolves this sim-to-renderer gap.
+1. *Cross-Renderer Rasterization Domain Shift (`NVIDIA EGL` vs. `Mesa llvmpipe`):* Re-evaluating the identical frozen weights and MuJoCo physics zero-shot on software Mesa `llvmpipe` (live run #raw(res.renderer)) yields #frac(rreg.full_pass, rreg.n) (#rpct(rreg.full_pass, rreg.n)) regression, *#frac(r320.full_pass, r320.n) (#rpct(r320.full_pass, r320.n))* holdout (CI #rci(r320.ci), #frac(r320.goal_scored, r320.n) goals, #frac(r320.stand_ok, r320.n) stand holds), *#frac(r128.full_pass, r128.n) (#rpct(r128.full_pass, r128.n))* unseen `360°`, and *#frac(r64.full_pass, r64.n) (#rpct(r64.full_pass, r64.n))* extreme stress—compared to archived Native Linux NVIDIA EGL (`314/320`, `acceptance_egl_hw.json`) despite `100%` identical physics and live privileged teacher outcomes (#frac(tc.official_shoot.full_pass, tc.official_shoot.n) official, #frac(tc.gen_shoot.full_pass, tc.gen_shoot.n) unseen `360°`). Pixel-level audits confirm that #pole_fail WSL2 holdout failures are slight pole grazes (#raw("no_pole = " + str(r320.no_pole) + "/" + str(r320.n))) driven by `4×` MSAA sub-pixel edge-coverage shifts between NVIDIA hardware EGL and Mesa `llvmpipe` on the `1–2 px` wide (`r = 0.04 m`) yellow poles inside `32×32` frames. Incorporating multi-renderer (`EGL + llvmpipe`) sampling and mild pixel/anti-aliasing domain randomization during Stage 2 DAgger directly resolves this sim-to-renderer gap.
 2. *Open-Loop Gyro Yaw Integration Drift:* Integrating onboard `ω_z` without visual compass loop-closure accumulates small relative heading drift during prolonged (`>15 s`) multi-push recoveries.
 3. *Two-Stage Distillation Ceiling & Fixed Pole Geometry:* Because Stage 2 uses pure supervised DAgger without on-policy visual RL fine-tuning, the vision student cannot exceed the privileged teacher's `124/128` (`96.9%`) unseen `360°` ceiling (`111/128` vs. `124/128`). Additionally, while robot/ball spawns are fully randomized across `360°`, pole positions remain fixed at the nominal slalom layout; randomizing pole spacing during Stage 1/2 would enable arbitrary slalom geometries.
 

@@ -1,6 +1,7 @@
 """Generate publication-grade figures for the DSPS Technical Report & Showcase Page.
 Author: Long Yongtu (MC64648)
 """
+import argparse
 import json
 import math
 from pathlib import Path
@@ -12,9 +13,17 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "reports/src/figs"
-DOCS = REPO / "docs/assets/dsps"
-OUT.mkdir(parents=True, exist_ok=True)
-DOCS.mkdir(parents=True, exist_ok=True)
+DOCS: Path | None = REPO / "docs/assets/dsps"
+RESULTS: dict | None = None
+
+
+def _save(fig, stem: str) -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    fig.savefig(OUT / f"{stem}.pdf", dpi=240, bbox_inches="tight", metadata={"CreationDate": None})
+    fig.savefig(OUT / f"{stem}.png", dpi=240, bbox_inches="tight", metadata={"Software": ""})
+    if DOCS is not None:
+        DOCS.mkdir(parents=True, exist_ok=True)
+        fig.savefig(DOCS / f"{stem}.png", dpi=240, bbox_inches="tight", metadata={"Software": ""})
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
@@ -165,8 +174,7 @@ def make_fig1():
             bbox=dict(boxstyle="round,pad=0.22", facecolor="#f5f3ff", edgecolor="#a78bfa", linewidth=0.8))
 
     plt.tight_layout(pad=0.15)
-    for dest in (OUT / "dsps_fig1_architecture.pdf", OUT / "dsps_fig1_architecture.png", DOCS / "dsps_fig1_architecture.png"):
-        fig.savefig(dest, dpi=240, bbox_inches="tight")
+    _save(fig, "dsps_fig1_architecture")
     plt.close(fig)
 
 
@@ -221,8 +229,7 @@ def make_fig2():
                  fontsize=6.4, color="#5b21b6", fontweight="bold")
 
     plt.tight_layout(pad=0.9)
-    for dest in (OUT / "dsps_fig2_training_ablations.pdf", OUT / "dsps_fig2_training_ablations.png", DOCS / "dsps_fig2_training_ablations.png"):
-        fig.savefig(dest, dpi=240, bbox_inches="tight")
+    _save(fig, "dsps_fig2_training_ablations")
     plt.close(fig)
 
 
@@ -273,7 +280,32 @@ def make_fig3():
         "WSL2\n360° (128)",
         "WSL2\nStr. (64)",
     ]
-    s_k = [7, 94, 94, 94, 32, 111, 51, 280, 93, 40]
+    # Live software-renderer measurements from summary.json when provided; archived EGL from acceptance_egl_hw.json
+    egl_path = REPO / "experiments/dsps_gpu_rl_amp_slalom_shoot/results/acceptance_egl_hw.json"
+    egl = json.loads(egl_path.read_text(encoding="utf-8"))
+    if RESULTS is not None and "student" in RESULTS:
+        st = RESULTS["student"]
+        wsl_320 = int(st["registered"]["full_pass"])
+        wsl_128 = int(st["unseen_generalized_128"]["full_pass"])
+        wsl_64 = int(st["extreme_stress_64"]["full_pass"])
+    else:
+        wsl_path = REPO / "experiments/dsps_gpu_rl_amp_slalom_shoot/results/acceptance_llvmpipe_wsl.json"
+        wsl = json.loads(wsl_path.read_text(encoding="utf-8"))
+        wsl_320 = int(wsl["official_320_total"]["full_pass"])
+        wsl_128 = int(wsl["unseen_generalized_128"]["full_pass"])
+        wsl_64 = int(wsl["extreme_stress_64"]["full_pass"])
+    s_k = [
+        int(egl["regression"]["full_pass"]),
+        int(egl["holdout_96"]["full_pass"]),
+        int(egl["historical_holdout_96"]["full_pass"]),
+        int(egl["multi_axis_holdout_96"]["full_pass"]),
+        int(egl["high_impulse_holdout_32"]["full_pass"]),
+        int(egl["unseen_generalized_128"]["full_pass"]),
+        int(egl["extreme_stress_64"]["full_pass"]),
+        wsl_320,
+        wsl_128,
+        wsl_64,
+    ]
     s_n = [7, 96, 96, 96, 32, 128, 64, 320, 128, 64]
     s_cols = ["#059669"] * 5 + ["#0284c7", "#7c3aed", "#ea580c", "#f59e0b", "#d97706"]
     sv, slo, shi = [], [], []
@@ -299,12 +331,23 @@ def make_fig3():
     ax2.grid(axis="y", alpha=0.25, ls="--")
 
     plt.tight_layout(pad=0.9)
-    for dest in (OUT / "dsps_fig3_benchmark_uncertainty.pdf", OUT / "dsps_fig3_benchmark_uncertainty.png", DOCS / "dsps_fig3_benchmark_uncertainty.png"):
-        fig.savefig(dest, dpi=240, bbox_inches="tight")
+    _save(fig, "dsps_fig3_benchmark_uncertainty")
     plt.close(fig)
 
 
 if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--results", type=Path, default=None)
+    ap.add_argument("--fig-dir", type=Path, default=None)
+    ap.add_argument("--docs-dir", type=Path, default=None)
+    args = ap.parse_args()
+    if args.fig_dir is not None:
+        OUT = args.fig_dir
+        DOCS = args.docs_dir  # None when building into isolated output dir
+    elif args.docs_dir is not None:
+        DOCS = args.docs_dir
+    if args.results is not None and args.results.is_file():
+        RESULTS = json.loads(args.results.read_text(encoding="utf-8"))
     make_fig1()
     make_fig2()
     make_fig3()

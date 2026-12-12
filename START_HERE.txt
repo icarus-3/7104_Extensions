@@ -1,7 +1,13 @@
 Q1 SOCCER   /   RUN THE FROZEN POLICIES   /   复现说明
 
+Recommended One-Command Reproduction (870 Episodes, Locked Python 3.12 Wheels)
+  Runs 107 automated tests (100 modular + 7 release parity), 231 DSPS teacher,
+  519 DSPS vision student (Mesa llvmpipe), 60 V3 Power-Stop Mode A/B, and
+  60 V2 Anchor Mode A/B episodes, then verifies 4/4 bit-identical EN/ZH PDFs.
+  Zero global pip installs; no discrete GPU or manual upstream clone required.
+
 Windows 11 + WSL 2
-  1. Extract the repository to a short local path such as C:\Q1.
+  1. Clone or extract this repository to a short local path such as C:\Q1.
   2. Double-click RUN_WINDOWS.cmd (or run `bash reproduce.sh` inside Ubuntu 24.04 WSL 2).
   3. Open the latest folder in runs/ and read STATUS.txt and SUMMARY.txt.
 
@@ -11,15 +17,25 @@ Ubuntu 24.04 x86-64
 
 First use
   Requires Ubuntu 24.04 x86-64 with Python 3.12, venv, and Mesa EGL (llvmpipe).
-  No CUDA or discrete GPU is required for software reproduction (DSPS expected:
-  280/320 = 87.5% under Mesa llvmpipe; 314/320 = 98.1% under Native Linux NVIDIA EGL).
+  Locked SHA-256 wheels from reproduce/wheels.json (torch==2.9.0+cpu, mujoco==3.17.0,
+  typst==0.15.2) are cached automatically into .q1-cache/ on first run.
   Install missing system components once in Ubuntu:
       sudo apt-get update
       sudo apt-get install -y python3.12 python3.12-venv libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri
-  On smaller machines run: bash reproduce.sh --workers 4
-  Use --rebuild to recompile reports only, or --check for tests and preflight only.
+  Expected software results:
+    - DSPS vision student: 280/320 (87.5%) under Mesa llvmpipe (314/320 = 98.1% on Native Linux NVIDIA EGL)
+    - Dribble to Target Zone and Shoot V3 Power-Stop: 29/40 (72.5%) formal / 46/60 all, 18/29 Mode-B stops, 0/60 falls
+    - Dribble to Target Zone and Shoot V2 Anchor:     20/40 (50.0%) formal / 33/60 all,  0/20 Mode-B stops, 0/60 falls
+  Options:
+    - Smaller machines:  bash reproduce.sh --workers 4
+    - Reports only:      bash reproduce.sh --rebuild   (checks 4/4 bit-identical PDFs from reference/)
+    - Preflight & tests: bash reproduce.sh --check     (107 tests + Mesa EGL check, ~25 s)
+  Note: The offline release ZIP tagged v1.0.0 reflects an earlier V2-only (810-episode)
+  snapshot (3b2d4f6). Clone `main` and run `bash reproduce.sh` for the full 870-episode V3 suite.
 
 Windows 请安装 WSL 2 与 Ubuntu 24.04，解压至短路径后双击 RUN_WINDOWS.cmd；
-Linux 在本目录运行 bash reproduce.sh（无需独立显卡，软件渲染默认实跑全套评测，
-DSPS 在 Mesa llvmpipe 下预期 280/320 = 87.5%，在原生 Linux NVIDIA EGL 下为 314/320 = 98.1%）。
+Linux 在本目录运行 bash reproduce.sh（无需独立显卡与全局安装，自动按 SHA-256 锁定
+Python 3.12 依赖并实跑全部 870 局与 107 项测试：DSPS 在 Mesa llvmpipe 下预期
+280/320 = 87.5%，原生 Linux NVIDIA EGL 为 314/320 = 98.1%；运球到指定位置并射门
+V3 Power-Stop 预期 29/40 = 72.5%、模式 B 停稳 18/29 = 62.1%、0/60 跌倒）。
 完整说明见 README_zh.md 与 REPRODUCTION_GUIDE.md。

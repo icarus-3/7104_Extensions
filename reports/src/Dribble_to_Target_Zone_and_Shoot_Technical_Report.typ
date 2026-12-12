@@ -1,11 +1,30 @@
+#let res = json("results.json")
+#let v2 = res.receive_v2
+#let v3 = res.receive_v3
+#let r2o = v2.original
+#let r2h = v2.held
+#let r2f = v2.formal
+#let r2a = v2.all
+#let r3o = v3.original
+#let r3h = v3.held
+#let r3f = v3.formal
+#let r3d = v3.dev
+#let r3a = v3.all
+#let f2(x) = if x == none { "—" } else { str(calc.round(x, digits: 2)) }
+#let f3(x) = if x == none { "—" } else { str(calc.round(x, digits: 3)) }
+#let zcell(r) = str(r.controlled_entry) + " / " + str(r.frontal_zone_goal) + " / " + str(r.fell)
+#let zrate(r) = str(r.frontal_zone_goal) + "/" + str(r.n) + " (" + str(r.pct) + "%)"
+#let srate(r) = str(r.stopped_goals) + "/" + str(r.frontal_zone_goal) + " (" + str(r.stopped_rate_pct) + "%)"
+
 #set page(
   paper: "a4",
-  margin: (x: 1.45cm, y: 1.45cm),
+  margin: (x: 1.40cm, y: 1.16cm),
   numbering: "1",
-  header: align(right)[#text(size: 7.5pt, fill: luma(110))[Dribble to Target Zone and Shoot — Technical Report]],
+  header: align(right)[#text(size: 7.4pt, fill: luma(110))[Dribble to Target Zone and Shoot — Technical Report]],
 )
-#set text(font: ("Helvetica Neue", "DejaVu Sans"), size: 8.4pt, fill: rgb("#0f172a"))
-#set par(justify: true, leading: 0.46em)
+#set text(font: "Noto Sans CJK SC", lang: "en", size: 8.0pt, fill: rgb("#0f172a"))
+#set smartquote(enabled: false)
+#set par(justify: true, leading: 0.42em)
 #set heading(numbering: "1.1")
 
 #show heading.where(level: 1): it => {
@@ -44,7 +63,7 @@
 #v(0.32em)
 #block(width: 100%, fill: rgb("#ecfdf5"), stroke: 0.5pt + rgb("#6ee7b7"), radius: 3pt, inset: 6.5pt)[
   #text(size: 8.1pt)[
-    *Abstract —* We present a physics-grounded control and learning framework for *Dribble to Target Zone and Shoot* on the 22-DoF humanoid Q1 in strictly unmodified MuJoCo physics (`q1_soccer.xml`, `Q1.yaml`). Controlled diagnostics first isolate two structural constraints of the unmodified plant: (1) near-zero rolling resistance (`-4×10⁻⁶` to `-9×10⁻⁶ m/s²`), making passive wait-for-stop reception physically infeasible (`0/20`), and (2) a fixed `25°` downward-pitched camera with a `0.75 m` close-range blind zone (`< 1%` visibility inside `0.45 m`) and `≈ 0.12 s` latency. Progressing from a Track A modular waypoint pipeline (`RUN → RECEIVE → ALIGN → SHOOT → RECOVER`, where landing-aware braking lifts isolated standing goals from `1/5–2/5` to `4/5`) and 5-round iterative DAgger, Track B trains a single compact finite-window student (`RouteStudent`, `401K` params, `1.61 MB`, `< 0.3 ms/tick` CPU, zero state machine) via two-stage policy-anchored GPU RL in `mujoco-warp`. Building on the locked V2 anchor (`20/40 = 50.0%` standard zone goals, `0%` post-goal full stop, `0.212 m/s` end speed), our final *V3 Power-Stop* stage trains with *0% vision assistance throughout* using phase-conditional policy anchoring (`1.0 → 0.10 → 0.0`), an aim-weighted power-shot and zone-rollout penalty, a 5-feature asymmetric critic, and a smoothstep post-release braking ramp. On the 40-seed formal benchmark (`20` original + `20` held-out) under *100% native `25°` camera feedback*, V3 Power-Stop achieves *29/40 (72.5%)* strict standard frontal in-zone goals (`46/60 = 76.7%` across all 60 seeds), *40/40 (100%)* legal goals, *0/40* falls in both Mode A (`0.42 s`) and Mode B (`1.50 s` closed-loop braking), *2.29°* median frontal heading error, *1.52 m/s* median (`2.24 m/s` peak) scoring shot speed, and *18/29 (62.1%)* 5-criteria full stationary stops (`0.009 m/s` median end speed—`23.5×` calmer than V2).
+    *Abstract —* We present a physics-grounded control and learning framework for *Dribble to Target Zone and Shoot* on the 22-DoF humanoid Q1 in strictly unmodified MuJoCo physics (`q1_soccer.xml`, `Q1.yaml`). Controlled diagnostics first isolate two structural constraints of the unmodified plant: (1) near-zero rolling resistance (`-4×10⁻⁶` to `-9×10⁻⁶ m/s²`), making passive wait-for-stop reception physically infeasible (`0/20`), and (2) a fixed `25°` downward-pitched camera with a `0.75 m` close-range blind zone (`< 1%` visibility inside `0.45 m`) and `≈ 0.12 s` latency. Progressing from a Track A modular waypoint pipeline (`RUN → RECEIVE → ALIGN → SHOOT → RECOVER`, where landing-aware braking lifts isolated standing goals from `1/5–2/5` to `4/5`) and 5-round iterative DAgger, Track B trains a single compact finite-window student (`RouteStudent`, `401K` params, `1.61 MB`, `< 0.3 ms/tick` CPU, zero state machine) via two-stage policy-anchored GPU RL in `mujoco-warp`. Building on the locked V2 anchor (`20/40 = 50.0%` standard zone goals, `0%` post-goal full stop, `0.212 m/s` end speed), our final *V3 Power-Stop* stage trains with *0% vision assistance throughout* using phase-conditional policy anchoring (`1.0 → 0.10 → 0.0`), an aim-weighted power-shot and zone-rollout penalty, a 5-feature asymmetric critic, and a smoothstep post-release braking ramp. On the 40-seed formal benchmark (`20` original + `20` held-out) under *100% native `25°` camera feedback*, V3 Power-Stop achieves *29/40 (72.5%)* strict standard frontal in-zone goals (`46/60 = 76.7%` across all 60 seeds), *40/40 (100%)* legal goals, *0/40* falls in both Mode A (`0.42 s`) and Mode B (`1.50 s` closed-loop braking), *2.29°* median frontal heading error, *1.52 m/s* median (`2.24 m/s` peak) scoring shot speed, and *18/29 (62.1%)* 5-criteria full stationary stops (`0.009 m/s` median end speed—`24.4×` calmer than V2).
   ]
 ]
 
@@ -60,7 +79,7 @@ All simulation and sensing experiments preserve the unmodified Q1 soccer plant (
 
 *Coupled Two-Track Formulation & Dual Evaluation Modes.*
 - *Track A — Modular Waypoint Baseline (`RUN → RECEIVE → ALIGN → SHOOT → POST_KICK_RECOVER`):* Starting `0.90–1.10 m` behind waypoint `(4.6, 0.0) m`, the robot runs into the `0.25 m` gate, cushions a served rolling pass (`0.52–0.70 m/s`), orbits into the empirical kick envelope (`dx ∈ [0.21, 0.47] m`, `dy ∈ [-0.15, 0.00] m`), strikes, and triggers landing-aware post-kick braking.
-- *Track B — End-to-End Dribble to Target Zone and Shoot (Deployed Benchmark):* Starting with `x_ball = 4.5 m` (robot `0.70 m` behind, lateral `±0.24 m`, yaw `±0.055 rad`, ball offset `±0.10 m`), a *single onboard policy* consuming strictly the native `25°` camera history must dribble under continuous control (`≥ 0.20 s` possession, `≥ 0.60 m` progress, `gap ≤ 0.85 m`) into the target zone `[5.5, 0.0] ± [0.35, 0.35] m`, execute a confirmed *in-zone frontal kick* (foot impulse `≥ 0.01 N·s`, `Δv_goal ≥ 0.05 m/s`, `v_goal > 0.20 m/s`, heading error `< 0.45 rad`), and score a legal goal (`x ≥ 7.10 m`, `|y| ≤ 1.20 m`, `z ≤ 0.90 m`, zero handball). We evaluate every episode under two strict closed-loop post-goal protocols: *Mode A (`0.42 s`)* upright check (consistent with V2), and *Mode B (`1.50 s`)* extended closed-loop braking under the same native `StudentControl` network (zero frozen frames), awarding a *full stationary stop* only when the final `20` consecutive frames (`0.40 s`) simultaneously satisfy uprightness `> 0.88`, base height `> 0.34 m`, planar speed `< 0.12 m/s`, yaw rate `< 0.25 rad/s`, and mean joint angular velocity `< 0.45 rad/s`.
+- *Track B — End-to-End Dribble to Target Zone and Shoot (Deployed Benchmark):* Starting with `x_ball = 4.5 m` (robot `0.70 m` behind, lateral `±0.24 m`, yaw `±0.055 rad`, ball offset `±0.10 m`), a *single onboard policy* consuming strictly the native `25°` camera history must dribble under control (prior foot contact, `≥ 0.60 m` progress, `gap ≤ 0.85 m`, first zone-crossing ball speed `≤ 1.00 m/s`, frontal heading `< 0.45 rad`) into the target zone `[5.5, 0.0] ± [0.35, 0.35] m`, execute a confirmed *in-zone frontal kick* (foot impulse `≥ 0.01 N·s`, `Δv_goal ≥ 0.05 m/s`, `v_goal > 0.20 m/s`, heading error `< 0.45 rad`), and score a legal goal (`x ≥ 7.10 m`, `|y| ≤ 1.20 m`, `z ≤ 0.90 m`, zero handball). We evaluate every episode under two strict closed-loop post-goal protocols: *Mode A (`0.42 s`)* upright check (consistent with V2), and *Mode B (`1.50 s`)* extended closed-loop braking under the same native `StudentControl` network (zero frozen frames), awarding a *full stationary stop* only when the final `20` consecutive frames (`0.40 s`) simultaneously satisfy uprightness `> 0.88`, base height `> 0.34 m`, planar speed `< 0.12 m/s`, yaw rate `< 0.25 rad/s`, and mean joint angular velocity `< 0.45 rad/s`.
 
 #figure(
   image("figs/tzs_fig1_architecture.pdf", width: 88%),
@@ -71,9 +90,9 @@ All simulation and sensing experiments preserve the unmodified Q1 soccer plant (
 
 *Track A Modular Components.* `ReceivePolicy` (PPO `93→64→64→12` leg residual, `0.18 tanh(·)`, `5`-tick hold), `ShotAlignment` (`0.68–0.90 m` segmented radial orbit with velocity-direction feedback), `ShotDDPG` (`79→64→2` heading/gain residual over a frozen rolling-shot PPO base, `8`-tick macro-steps), and `LandingGate` (delays braking until swing-leg touchdown).
 
-*Track B Single-Network Student (`RouteStudent`, `401,238` params, `1.61 MB`).* To eliminate state-transition fragility and respect the native `50×79` sensor interface, both V2 and V3 deploy an identical compact finite-window MLP taking only the newest `16` consecutive frames (`0.32 s` at `50 Hz`):
-$ x_t = "vec"(H_t[0:16, :]) in RR^(1264) arrow.r "Linear"(1264, 256) arrow.r "LayerNorm" arrow.r "SiLU" arrow.r 192 arrow.r "SiLU" arrow.r 128 arrow.r "SiLU" arrow.r a_t in RR^(22). $
-*Design Rationale:* Recurrent models (`GRU + AuxHead`) suffered severe closed-loop drift (`32/40` falls) because `8.6–9.3 cm` blind-zone estimation error accumulated inside recurrent hidden states. A finite `0.32 s` window preserves pre-blind-zone ball velocity while bounding estimation error and executing in `< 0.3 ms/tick` on 1 CPU thread. During V3 GPU RL training only, an *asymmetric critic* (`96→256→192→1`, LayerNorm-ELU) appends `5` training-only post-shot features `[had_zone_release, min(t_post/75, 1), v_xy, |ω_z|, min(stopped_frames/20, 1)]` to the `91D` base critic state so value estimation accurately tracks the `1.50 s` braking horizon.
+*Track B Single-Network Student (`RouteStudent`, `401,238` params, `1.54 MB`).* To eliminate state-transition fragility and respect the native `50×79` (`1.00 s` at `50 Hz`) sensor interface, both V2 and V3 deploy an identical compact finite-window MLP applying deterministic multi-scale temporal pooling—`8` raw frames `H[0:8]` (`0–0.16 s`), `6` × `3`-frame means over `H[8:26]` (`0.16–0.52 s`), and `2` × `12`-frame means over `H[26:50]` (`0.52–1.00 s`)—to compress `50×79` into `16×79 = 1,264`:
+$ x_t = "Pool"_(8,6 times 3,2 times 12)(H_t) in RR^(1264) arrow.r "Linear"(1264, 256) arrow.r "LayerNorm" arrow.r "SiLU" arrow.r 192 arrow.r "SiLU" arrow.r 128 arrow.r "SiLU" arrow.r a_t in RR^(22). $
+*Design Rationale:* Recurrent models (`GRU + AuxHead`) suffered severe closed-loop drift (`32/40` falls) because `8.6–9.3 cm` blind-zone estimation error accumulated inside recurrent hidden states. Multi-scale pooling across the full `1.00 s` buffer preserves pre-blind-zone ball velocity (via the coarse `0.52–1.00 s` slots) while keeping high-rate balance feedback (`0–0.16 s`), bounding estimation drift, and executing in `< 0.3 ms/tick` on 1 CPU thread. During V3 GPU RL training only, an *asymmetric critic* (`96→256→192→1`, LayerNorm-ELU) appends `5` training-only post-shot features `[had_zone_release, min(t_post/75, 1), v_xy, |ω_z|, min(stopped_frames/20, 1)]` to the `91D` base critic state so value estimation accurately tracks the `1.50 s` braking horizon.
 
 == V2 Vision-Fade Anchor & V3 Power-Stop Anchored GPU RL
 
@@ -90,7 +109,7 @@ paired with a terminal success bonus `22 + 3 v_shot + 8 · 1[stopped_frames ≥ 
 
 == Splits, Compliance Locks & Disjoint Dev-Only Selection
 
-All `88` protected upstream assets (`q1_soccer.xml`, `Q1.yaml`, robot meshes/configs) pass SHA-256 integrity checks before and after training (`compliance.json`), alongside `124` passing automated tests (`pytest: 124 passed, 8 subtests passed`). Evaluation uses strictly disjoint seeds (`Track A`: `5` paired waypoint seeds `1921101–1921105`, `12` receive seeds `1950000+`, `5` isolated transition states; `Track B`: `60` disjoint seeds split into *Dev Selection* `1892000–1892019`, *Formal Original* `1890000–1890019`, and *Formal Held-Out* `1891000–1891019`).
+All `88` protected upstream assets (`q1_soccer.xml`, `Q1.yaml`, robot meshes/configs) pass SHA-256 integrity checks before and after training (`compliance.json`), alongside `107` passing automated tests in this repository (`100` modular tests + `7` release parity tests, `8` subtests; `124` in the archived upstream development log `pytest-final.txt`). Evaluation uses strictly disjoint seeds (`Track A`: `5` paired waypoint seeds `1921101–1921105`, `12` receive seeds `1950000+`, `5` isolated transition states; `Track B`: `60` disjoint seeds split into *Dev Selection* `1892000–1892019`, *Formal Original* `1890000–1890019`, and *Formal Held-Out* `1891000–1891019`).
 
 *Two-Round Training & Strict Dev-Only Screening.* Round 1 (`u = 1..600`, `19.66M` steps, `17.6 min`, seed `61730001`) steadily raised Dev zone goals from `11/20` (`u100`, `0%` stop) to `17/20` (`u600`, `64.7%` stop, `0.007 m/s`, `1.51°` heading, `0` falls in Mode A & B). Round 2 (`u = 601..900`, `+9.83M` steps, `7.9 min`, seed `61730002`, `p_pow = 4.5`, shot weight `7.5 v`, fall `-10`) pushed Dev median shot speed higher (`1.75 m/s` at `u700`, `4` shots `≥ 2 m/s`), but lost `1–2` Dev zone goals (`15–16/20`) and dropped stop rates to `31–53%`. Under the pre-registered lexicographic Dev ranker (`selection.json`), *`round1/ppo-00600.pt`* (`bed32aaf...`) won cleanly and was locked before evaluating Formal 40 (Figure 2).
 
@@ -126,8 +145,8 @@ Table 1 tracks all `16` evaluated baselines, diagnostics, ablations, V2 anchor, 
   [11. Wide-Cam `48°/120°` DAgger], [Wide Cam], [13 / 2 / 9], [13 / 3 / 12], [peak 6.81], [Isolates blind zone (`2.5×` vs. `25°`)],
   [12. Unanchored GPU RL], [Native 25°], [17 / 9 / 1], [18 / 6 / 0], [1.10 / 1.91], [Sideways crab-walk reward hacking],
   [13. Anchored GPU RL V1], [Native 25°], [19 / 1 / 0], [19 / 1 / 1], [0.79 / 0.79], [Frontal `4.56°`, fast entry (`3/40` kick)],
-  [14. V2 Anchor (`RouteStudent`)], [Native 25°], [17 / 8 / 0], [17 / 12 / 0], [1.24 (2.07 pk)], [`20/40` ZG, `0` falls, `0%` stop (`0.212 m/s`)],
-  [*15. Final V3 Power-Stop*], [*Native 25°*], [*15 / 14 / 0*], [*16 / 15 / 0*], [*1.52 (2.24 pk)*], [*29/40 ZG, 0 falls A&B, 62.1% stop, 0.009 m/s*],
+  [14. V2 Anchor (`RouteStudent`, live)], [Native 25°], [#zcell(r2o)], [#zcell(r2h)], [#(f2(r2f.median_scoring_speed_m_s) + " (" + f2(r2f.peak_x5_speed_m_s) + " pk)")], [#raw(str(r2f.frontal_zone_goal) + "/40") ZG, #raw(str(r2f.fell)) falls, #raw(str(r2f.stopped_rate_pct) + "%") stop (#raw(f3(r2f.median_mode_b_final_speed_m_s) + " m/s"))],
+  [*15. Final V3 Power-Stop (live)*], [*Native 25°*], [*#zcell(r3o)*], [*#zcell(r3h)*], [*#(f2(r3f.median_scoring_speed_m_s) + " (" + f2(r3f.peak_x5_speed_m_s) + " pk)")*], [*#(str(r3f.frontal_zone_goal) + "/40") ZG, #(str(r3f.fell) + "/" + str(r3f.extended_fell)) falls A&B, #(str(r3f.stopped_rate_pct) + "%") stop, #(f3(r3f.median_mode_b_final_speed_m_s) + " m/s")*],
 )
 ]
 
@@ -144,25 +163,25 @@ Table 2 details the direct Mode A & Mode B comparison between V2 and V3 alongsid
   fill: (_, row) => if row == 0 { rgb("#e2e8f0") } else if row == 6 { rgb("#ecfdf5") } else if row == 3 { rgb("#eff6ff") } else if calc.odd(row) { rgb("#f8fafc") } else { white },
   inset: (x: 3.1pt, y: 2.3pt),
   [*Policy & Split*], [*Legal*], [*Frontal ZG*], [*Fall A/B*], [*Head °*], [*Score / Pk m/s*], [*End v m/s*], [*Mode-B Stop*],
-  [V2 Original (`n=20`)], [20/20], [8/20 (40%)], [0 / 0], [4.65°], [1.42 / 2.07], [0.173], [0/8 (0.0%)],
-  [V2 Held-Out (`n=20`)], [20/20], [12/20 (60%)], [0 / 0], [2.82°], [1.19 / 1.89], [0.212], [0/12 (0.0%)],
-  [V2 Formal 40 Total], [40/40], [20/40 (50.0%)], [0 / 0], [4.47°], [1.24 / 2.07], [0.212], [0/20 (0.0%)],
-  [V3 Original (`n=20`)], [20/20], [14/20 (70%)], [0 / 0], [3.13°], [1.53 / 2.12], [0.018], [8/14 (57.1%)],
-  [V3 Held-Out (`n=20`)], [20/20], [15/20 (75%)], [0 / 0], [*1.99°*], [1.52 / *2.24*], [*0.003*], [10/15 (66.7%)],
-  [*V3 Formal 40 Total*], [*40/40*], [*29/40 (72.5%)*], [*0 / 0*], [*2.29°*], [*1.52 / 2.24*], [*0.009*], [*18/29 (62.1%)*],
+  [V2 Original (`n=20`)], [#(str(r2o.legal_goal) + "/20")], [#zrate(r2o)], [#(str(r2o.fell) + " / " + str(r2o.extended_fell))], [#(f2(r2o.median_first_zone_heading_deg) + "°")], [#(f2(r2o.median_scoring_speed_m_s) + " / " + f2(r2o.peak_x5_speed_m_s))], [#f3(r2o.median_mode_b_final_speed_m_s)], [#srate(r2o)],
+  [V2 Held-Out (`n=20`)], [#(str(r2h.legal_goal) + "/20")], [#zrate(r2h)], [#(str(r2h.fell) + " / " + str(r2h.extended_fell))], [#(f2(r2h.median_first_zone_heading_deg) + "°")], [#(f2(r2h.median_scoring_speed_m_s) + " / " + f2(r2h.peak_x5_speed_m_s))], [#f3(r2h.median_mode_b_final_speed_m_s)], [#srate(r2h)],
+  [V2 Formal 40 Total], [#(str(r2f.legal_goal) + "/40")], [#zrate(r2f)], [#(str(r2f.fell) + " / " + str(r2f.extended_fell))], [#(f2(r2f.median_first_zone_heading_deg) + "°")], [#(f2(r2f.median_scoring_speed_m_s) + " / " + f2(r2f.peak_x5_speed_m_s))], [#f3(r2f.median_mode_b_final_speed_m_s)], [#srate(r2f)],
+  [V3 Original (`n=20`)], [#(str(r3o.legal_goal) + "/20")], [#zrate(r3o)], [#(str(r3o.fell) + " / " + str(r3o.extended_fell))], [#(f2(r3o.median_first_zone_heading_deg) + "°")], [#(f2(r3o.median_scoring_speed_m_s) + " / " + f2(r3o.peak_x5_speed_m_s))], [#f3(r3o.median_mode_b_final_speed_m_s)], [#srate(r3o)],
+  [V3 Held-Out (`n=20`)], [#(str(r3h.legal_goal) + "/20")], [#zrate(r3h)], [#(str(r3h.fell) + " / " + str(r3h.extended_fell))], [*#(f2(r3h.median_first_zone_heading_deg) + "°")*], [#(f2(r3h.median_scoring_speed_m_s) + " / ") *#f2(r3h.peak_x5_speed_m_s)*], [*#f3(r3h.median_mode_b_final_speed_m_s)*], [#srate(r3h)],
+  [*V3 Formal 40 Total*], [*#(str(r3f.legal_goal) + "/40")*], [*#zrate(r3f)*], [*#(str(r3f.fell) + " / " + str(r3f.extended_fell))*], [*#(f2(r3f.median_first_zone_heading_deg) + "°")*], [*#(f2(r3f.median_scoring_speed_m_s) + " / " + f2(r3f.peak_x5_speed_m_s))*], [*#f3(r3f.median_mode_b_final_speed_m_s)*], [*#srate(r3f)*],
 )
 ]
 
 #text(size: 7.7pt, fill: rgb("#475569"))[_Track A Modular Ablations:_ Landing-aware post-kick braking lifts isolated standing goals `1/5 → 4/5` for Expert and `2/5 → 4/5` for DDPG at `5.9–6.3 m/s`; `0.20 s` shot blend + segmented radial orbit doubles sequence goals `1/5 → 2/5` with `0/5` falls and `5.15 m/s` peak.]
 
 #figure(
-  image("figs/tzs_fig3_ablations_uncertainty.pdf", width: 100%),
+  image("figs/tzs_fig3_ablations_uncertainty.pdf", width: 89%),
   caption: [*(a)* Paired Formal 40 progression across sensing, memory, anchoring, V2, and V3 Power-Stop (frontal zone goals ± Wilson 95% CI vs. fall rate). *(b)* Direct V2 vs. V3 Power-Stop comparison across Original (`20`), Held-Out (`20`), Formal (`40`), Pooled (`60`), and Mode-B 5-criteria full stationary stops (`0% → 62.1%`).],
 )
 
 *Uncertainty Quantification & Cross-Split Consistency.* Using exact Wilson 95% binomial CIs (Figure 3):
 - *Standard Frontal In-Zone Goals:* V3 lifts Formal 40 performance by *`+22.5 pp`* from `50.0%` (`20/40`, CI `[35.2%, 64.8%]`) to *`72.5%`* (`29/40`, CI *`[57.2%, 83.9%]`*), and Pooled 60 performance by *`+21.7 pp`* from `55.0%` (`33/60`) to *`76.7%`* (`46/60`, CI *`[64.6%, 85.6%]`*). Remarkably, *Held-Out exceeds Original* (`15/20 = 75%` vs. `14/20 = 70%`, with `17/20 = 85%` on Dev), confirming zero selection overfitting.
-- *Stability, Heading & Power-Stop Gains:* Across all 60 seeds, legal goals remain *`60/60 (100.0%)`* (CI `[94.0%, 100.0%]`) and falls remain *`0/60 (0.0%)`* under both Mode A and Mode B (`0` post-shot falls). Unanchoring post-release control cuts Mode-B median planar end speed *`23.5×`* (`0.212 → 0.009 m/s`, `0.003 m/s` held-out!) and mean joint velocity *`22×`* (`0.991 → 0.045 rad/s`), achieving *`18/29 (62.1%)`* full 5-criteria stops (CI `[44.0%, 77.3%]`, median stop time `1.671 s`), while simultaneously halving frontal heading error (`4.47° → 2.29°`) and raising scoring shot speed (`1.24 → 1.52 m/s`, `5` fast goals `≥ 2.0 m/s` vs. `0` in V2).
+- *Stability, Heading & Power-Stop Gains:* Across all 60 seeds, legal goals remain *`60/60 (100.0%)`* (CI `[94.0%, 100.0%]`) and falls remain *`0/60 (0.0%)`* under both Mode A and Mode B (`0` post-shot falls). Unanchoring post-release control cuts Mode-B median planar end speed *`24.4×`* (`0.212 → 0.009 m/s`, `0.003 m/s` held-out!) and mean joint velocity *`22×`* (`0.991 → 0.045 rad/s`), achieving *`18/29 (62.1%)`* full 5-criteria stops (CI `[44.0%, 77.3%]`, median stop time `1.671 s`), while simultaneously halving frontal heading error (`4.47° → 2.29°`) and raising scoring shot speed (`1.24 → 1.52 m/s`, `5` fast goals `≥ 2.0 m/s` vs. `0` in V2).
 
 = In-Depth Discussion
 
@@ -172,7 +191,6 @@ Table 2 details the direct Mode A & Mode B comparison between V2 and V3 alongsid
 2. *V3 Unstopped Mode-B Zone Goals (`11/29`):* Among the `11` standard zone goals that did not satisfy all 5 stationary-stop criteria for `20` consecutive frames within `1.50 s`, *zero fell (`0/29`)*; `7/11` already decelerated below `0.11 m/s` (`0.020–0.105 m/s`), missing the consecutive-frame gate only by mild residual yaw rate (`0.11–0.38 rad/s`) or upper-body settling velocity (`0.23–0.54 rad/s`). Only `4/29` retained gentle follow-through drift (`0.14–0.31 m/s`).
 3. *Track A Modular Failure Modes (`3/5` non-sequence seeds):* Seed `1921101` (`0.387 m/s` lateral roll) lagged `35°` behind cross-field drift; seed `1921104` overshot the `0.68–0.90 m` orbit ring (`2.52 m` peak) on retreat; seed `1921105` inadvertently rolled into the goal during reception (`1.26 m/s`).
 
-#pagebreak()
 == Method Limitations
 
 1. *Shot Power vs. Blind-Zone Precision Ceiling:* Although V3 raises median scoring speed to `1.52 m/s` (`2.24 m/s` peak, `5` shots `≥ 2.0 m/s`) and Round 2 demonstrated `1.75 m/s` on Dev, stronger kicks still trade off against zone-entry consistency (`u700` lost `2` Dev zone goals) because planting the support foot closer inside the `0.75 m` camera blind zone amplifies `8–9 cm` contact uncertainty. Adding a short-horizon proprioceptive odometry ball-memory head is the cleanest path to `3+ m/s` strikes without losing entry accuracy.
@@ -184,11 +202,11 @@ Table 2 details the direct Mode A & Mode B comparison between V2 and V3 alongsid
 - *GPU RL Training Efficiency:* V2 (`22.94M` steps in `16.4 min`) plus V3 Round 1 (`19.66M` steps in `17.6 min` = `1,055.8 s` at `≈ 18,600 transitions/s`) require just *`34.0 min` (`0.57 GPU-h`)* total on a single workstation GPU via `mujoco-warp`, while Round 2 (`9.83M` steps) took only `7.9 min`. Reusing V2 as both warm-start and phase-conditional anchor eliminated exploration collapse and kept training purely on native `25°` camera inputs.
 - *Compact Deployment Overhead:* `RouteStudent` keeps an unchanged *401,238-parameter (`1.61 MB` float32)* footprint executing in *`< 0.3 ms/tick`* on 1 CPU thread (`> 65×` faster than the `20 ms` `50 Hz` real-time budget), enabling full 40-seed CPU verification in under `30 s` on both Linux and WSL2 with zero GPU or OpenGL requirement.
 
-#v(0.35em)
+#v(0.15em)
 = References
 
-#set par(hanging-indent: 1.5em, leading: 0.50em)
-#text(size: 8.0pt)[
+#set par(hanging-indent: 1.5em, leading: 0.38em, spacing: 0.35em)
+#text(size: 7.5pt)[
   [1] J. Schulman, F. Wolski, P. Dhariwal, A. Radford, and O. Klimov, "Proximal Policy Optimization Algorithms," _arXiv:1707.06347_, 2017.
 
   [2] T. P. Lillicrap et al., "Continuous Control with Deep Reinforcement Learning (DDPG)," in _ICLR_, 2016.

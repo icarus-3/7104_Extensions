@@ -1,5 +1,5 @@
 {
-  "source_xml": "experiments/receive_shoot_waypoint_modular/src/vendor/expert/resources/q1_description/q1_soccer.xml",
+  "source_xml": "experiments/dribble_target_zone_shoot_modular/src/vendor/expert/resources/q1_description/q1_soccer.xml",
   "source_xml_sha256": "11b737bba76907dc40cf7da2802200775cb102b6c3031c9033563b1830efc09e",
   "scene_sha256": "00816131a03b57cdb42db03f3c49446a7f4e046d2f3fe0b178d2b6107f97ef90",
   "official_actor_sha256": "52cd393106384c28137707efda25739e69f39a64c17e29f341e4808e5bc1847d",
