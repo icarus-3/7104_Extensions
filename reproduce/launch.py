@@ -151,7 +151,7 @@ def main():
                     emit("CHECK ONLY. Tests and EGL preflight passed. No scores generated.")
                     return 0
                 emit("[4/6] Dribble to Target Zone and Shoot. Evaluating 40 formal and 20 development episodes")
-                run(py, RS + "/src/evaluate_zone_shoot_student.py", "--split", "all60", "--output", dst/"receive.json")
+                run(py, RS + "/src/evaluate_zone_shoot_student.py", "--checkpoint", RS + "/checkpoints/zone_shoot_student_final.pt", "--split", "all60", "--output", dst/"receive.json")
                 emit(f"[5/6] DSPS. Evaluating 231 teacher and 519 vision episodes with {args.workers} workers")
                 run(py, DS + "/src/eval_shoot_official.py", DS + "/checkpoints/dsps_rl_amp_teacher_final.pt",
                     "--full", "--gen-n", "128", "--gen-seed", "9001", "--workers", str(args.workers),

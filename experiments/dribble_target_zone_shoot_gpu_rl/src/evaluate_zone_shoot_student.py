@@ -1,4 +1,4 @@
-"""Standalone Linux & WSL2 closed-loop evaluator for the Receive-and-Shoot (Target-Zone Shoot) V2 student.
+"""Standalone Linux & WSL2 closed-loop evaluator for the Dribble to Target Zone and Shoot student (V3 Power-Stop / V2).
 
 Author: Zhu Ruijie (MC65809)
 
@@ -295,7 +295,7 @@ def evaluate_seeds(player, student, seeds: Iterable[int], max_seconds: float = 1
 
 def main() -> None:
     repo_root = Path(__file__).resolve().parents[3]
-    default_ckpt = repo_root / "experiments/dribble_target_zone_shoot_gpu_rl/checkpoints/zone_shoot_student_final.pt"
+    default_ckpt = repo_root / "experiments/dribble_target_zone_shoot_gpu_rl/checkpoints/zone_shoot_student_v3_power_stop.pt"
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--upstream", type=Path, default=MODULAR, help="Optional course checkout")
     ap.add_argument("--checkpoint", "--ckpt", type=Path, default=default_ckpt)

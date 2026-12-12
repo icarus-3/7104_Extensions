@@ -214,6 +214,8 @@
     /* Videos */
     .video-toolbar { display: inline-flex; gap: 6px; }
     .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 12px 0 24px; }
+    .video-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 12px 0 24px; }
+    @media (max-width: 760px) { .video-grid-2 { grid-template-columns: 1fr; } }
     .video-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
       overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
@@ -442,7 +444,7 @@
       <!-- Card 2: Dribble to Target Zone and Shoot -->
       <div class="card hero-card">
         <div class="hero-card-banner">
-          <img src="assets/posters/rs_original_1890000.jpg" alt="Dribble to Target Zone and Shoot Preview" />
+          <img src="assets/posters/tzs_v3_held_1891007.jpg" alt="Dribble to Target Zone and Shoot Preview" />
           <div class="banner-overlay">
             <span class="tag-light"><span class="t-en">Native 25° Camera · Unmodified XML</span><span class="t-zh">原版 25° 相机 · 零改动物理</span></span>
             <span class="tag-light">401K · &lt;0.3 ms CPU</span>
@@ -657,71 +659,76 @@
       </div>
     </div>
 
-    <h3><span class="t-en">V3 Power-Stop Closed-Loop Visual Strip (4 Formal Episodes · 1.50 s Post-Goal Braking)</span><span class="t-zh">V3 Power-Stop 闭环可视化切片（4 局正式测试 · 进球后 1.50 s 完全刹停）</span></h3>
-    <div class="fig-card" style="margin-bottom:20px;">
-      <img class="zoomable" src="assets/dribble_target_zone_shoot/v3_replay_qa.png" alt="V3 Power-Stop 4-Episode Visual Audit"
-           data-cap-en="V3 Power-Stop Replay Audit: original 1890019 (2.117 m/s -> 0.005 m/s), original 1890016 (1.677 m/s -> 0.001 m/s), held 1891007 (2.241 m/s -> 0.002 m/s), held 1891001 (1.495 m/s -> 0.001 m/s) — all four pass the 5-criteria full stationary stop."
-           data-cap-zh="V3 Power-Stop 四局闭环实录：original 1890019（2.117 m/s → 0.005 m/s）、original 1890016（1.677 m/s → 0.001 m/s）、held 1891007（2.241 m/s → 0.002 m/s）、held 1891001（1.495 m/s → 0.001 m/s），全部满足五项完全停稳标准。" />
-      <div class="fig-caption">
-        <span class="t-en"><strong>V3 Power-Stop Keyframes:</strong> Cyan box marks target zone <code>[5.5, 0.0] ± 0.35 m</code>; robot dribbles in, shoots at <code>1.50–2.24 m/s</code>, and brakes closed-loop to <code>0.001–0.005 m/s</code> (click to zoom).</span>
-        <span class="t-zh"><strong>V3 Power-Stop 关键帧序列：</strong>青色方框为指定目标区 <code>[5.5, 0.0] ± 0.35 m</code>；机器人受控入区以 <code>1.50–2.24 m/s</code> 射门，随后纯闭环刹停至 <code>0.001–0.005 m/s</code>（点击放大）。</span>
-      </div>
-    </div>
-
     <h3 id="tzs-videos">
-      <span><span class="t-en">Playable V2 Anchor Demo Videos (Native 25° Camera Baseline · 20/40 Zone Goals)</span><span class="t-zh">V2 锚点演示视频（原版 25° 相机基线 · 20/40 区内进球）</span></span>
+      <span><span class="t-en">V3 Power-Stop Demonstration Videos (100% Native 25° Camera · 1.50 s Closed-Loop Stop)</span><span class="t-zh">V3 Power-Stop 演示视频（100% 原版 25° 相机 · 射后 1.50 s 闭环停稳）</span></span>
       <span class="video-toolbar">
         <button class="btn btn-outline btn-sm" onclick="toggleGroupVideos('tzs', true)"><span class="t-en">▶ Play All</span><span class="t-zh">▶ 全部播放</span></button>
         <button class="btn btn-outline btn-sm" onclick="toggleGroupVideos('tzs', false)"><span class="t-en">❚❚ Pause All</span><span class="t-zh">❚❚ 全部暂停</span></button>
       </span>
     </h3>
 
-    <div class="video-grid" data-video-group="tzs">
+    <div class="video-grid-2" data-video-group="tzs">
       <div class="video-card">
         <div class="video-wrap">
-          <video controls playsinline preload="metadata" poster="assets/posters/rs_original_1890000.jpg">
-            <source src="assets/dribble_target_zone_shoot/zone_shoot_original_1890000.mp4" type="video/mp4" />
+          <video controls playsinline preload="metadata" poster="assets/posters/tzs_v3_original_1890019.jpg">
+            <source src="assets/dribble_target_zone_shoot/v3_original_1890019.mp4" type="video/mp4" />
           </video>
-          <span class="video-badge"><span class="t-en">V2 Anchor · Seed 1890000</span><span class="t-zh">V2 锚点 · Seed 1890000</span></span>
+          <span class="video-badge"><span class="t-en">Original · Seed 1890019 · 2.12 m/s</span><span class="t-zh">原始集 · Seed 1890019 · 2.12 m/s</span></span>
         </div>
         <div class="video-meta">
           <div>
-            <h4><span class="t-en">1. Original Split — Seed 1890000</span><span class="t-zh">1. 原始划分 — Seed 1890000</span></h4>
-            <p><span class="t-en">Controlled zone entry, frontal in-zone shot, legal goal at 6.92 s, zero fall.</span><span class="t-zh">纯原版 25° 相机受控入区、正面区内射门，6.92 s 破门且零跌倒。</span></p>
+            <h4><span class="t-en">1. Original Split — Seed 1890019</span><span class="t-zh">1. 原始划分 — Seed 1890019</span></h4>
+            <p><span class="t-en">Controlled zone entry, <code>2.12 m/s</code> frontal shot (<code>1.48°</code>), goal at <code>5.20 s</code>, closed-loop stop to <code>0.005 m/s</code>.</span><span class="t-zh">受控入区后以 <code>2.12 m/s</code> 正面射门（<code>1.48°</code>），<code>5.20 s</code> 破门并闭环刹停至 <code>0.005 m/s</code>。</span></p>
           </div>
-          <div class="video-foot"><span>Goal @ 6.92 s · 0 Fall</span><button class="speed-chip" onclick="cycleSpeed(this)">1.0×</button></div>
+          <div class="video-foot"><span>Goal @ 5.20 s · Stop 1.60 s · 0.005 m/s</span><button class="speed-chip" onclick="cycleSpeed(this)">1.0×</button></div>
         </div>
       </div>
 
       <div class="video-card">
         <div class="video-wrap">
-          <video controls playsinline preload="metadata" poster="assets/posters/rs_heldout_1891011.jpg">
-            <source src="assets/dribble_target_zone_shoot/zone_shoot_heldout_1891011.mp4" type="video/mp4" />
+          <video controls playsinline preload="metadata" poster="assets/posters/tzs_v3_original_1890016.jpg">
+            <source src="assets/dribble_target_zone_shoot/v3_original_1890016.mp4" type="video/mp4" />
           </video>
-          <span class="video-badge"><span class="t-en">V2 Anchor · Seed 1891011</span><span class="t-zh">V2 锚点 · Seed 1891011</span></span>
+          <span class="video-badge"><span class="t-en">Original · Seed 1890016 · 1.68 m/s</span><span class="t-zh">原始集 · Seed 1890016 · 1.68 m/s</span></span>
         </div>
         <div class="video-meta">
           <div>
-            <h4><span class="t-en">2. Held-Out Split — Seed 1891011</span><span class="t-zh">2. 留出划分 — Seed 1891011</span></h4>
-            <p><span class="t-en">Unseen initialization across the 0.75 m camera blind zone; clean in-zone goal.</span><span class="t-zh">未见留出开局，借助 16 帧滑窗跨越 0.75 m 盲区完成区内破门。</span></p>
+            <h4><span class="t-en">2. Original Split — Seed 1890016</span><span class="t-zh">2. 原始划分 — Seed 1890016</span></h4>
+            <p><span class="t-en">Precise <code>0.16°</code> frontal alignment inside the cyan target box, <code>1.68 m/s</code> strike, full stop to <code>0.001 m/s</code>.</span><span class="t-zh">青色目标区内 <code>0.16°</code> 高精度正面起脚（<code>1.68 m/s</code>），<code>5.79 s</code> 破门并完全停稳至 <code>0.001 m/s</code>。</span></p>
           </div>
-          <div class="video-foot"><span>Goal @ 7.08 s · 0 Fall</span><button class="speed-chip" onclick="cycleSpeed(this)">1.0×</button></div>
+          <div class="video-foot"><span>Goal @ 5.79 s · Stop 1.63 s · 0.001 m/s</span><button class="speed-chip" onclick="cycleSpeed(this)">1.0×</button></div>
         </div>
       </div>
 
       <div class="video-card">
         <div class="video-wrap">
-          <video controls playsinline preload="metadata" poster="assets/posters/rs_heldout_1891019.jpg">
-            <source src="assets/dribble_target_zone_shoot/zone_shoot_heldout_1891019.mp4" type="video/mp4" />
+          <video controls playsinline preload="metadata" poster="assets/posters/tzs_v3_held_1891007.jpg">
+            <source src="assets/dribble_target_zone_shoot/v3_held_1891007.mp4" type="video/mp4" />
           </video>
-          <span class="video-badge"><span class="t-en">V2 Anchor · Seed 1891019</span><span class="t-zh">V2 锚点 · Seed 1891019</span></span>
+          <span class="video-badge"><span class="t-en">Held-Out · Seed 1891007 · 2.24 m/s Peak</span><span class="t-zh">留出集 · Seed 1891007 · 峰值 2.24 m/s</span></span>
         </div>
         <div class="video-meta">
           <div>
-            <h4><span class="t-en">3. Held-Out Split — Seed 1891019</span><span class="t-zh">3. 留出划分 — Seed 1891019</span></h4>
-            <p><span class="t-en">Lateral offset initialization, frontal gait alignment, in-zone strike, upright finish.</span><span class="t-zh">横向偏移开局，保持正面姿态完成区内确认起脚与直立收尾。</span></p>
+            <h4><span class="t-en">3. Held-Out Split — Seed 1891007 (Peak Shot)</span><span class="t-zh">3. 留出划分 — Seed 1891007（峰值球速）</span></h4>
+            <p><span class="t-en">Unseen spawn across the <code>0.75 m</code> blind zone, <code>2.24 m/s</code> peak frontal strike (<code>1.53°</code>), full stop to <code>0.002 m/s</code>.</span><span class="t-zh">未见开局跨越 <code>0.75 m</code> 盲区，打出正式集峰值 <code>2.24 m/s</code> 射门（<code>1.53°</code>），射后刹停至 <code>0.002 m/s</code>。</span></p>
           </div>
-          <div class="video-foot"><span>Goal @ 7.80 s · 0 Fall</span><button class="speed-chip" onclick="cycleSpeed(this)">1.0×</button></div>
+          <div class="video-foot"><span>Goal @ 5.18 s · Stop 1.67 s · 0.002 m/s</span><button class="speed-chip" onclick="cycleSpeed(this)">1.0×</button></div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-wrap">
+          <video controls playsinline preload="metadata" poster="assets/posters/tzs_v3_held_1891001.jpg">
+            <source src="assets/dribble_target_zone_shoot/v3_held_1891001.mp4" type="video/mp4" />
+          </video>
+          <span class="video-badge"><span class="t-en">Held-Out · Seed 1891001 · 1.49 m/s</span><span class="t-zh">留出集 · Seed 1891001 · 1.49 m/s</span></span>
+        </div>
+        <div class="video-meta">
+          <div>
+            <h4><span class="t-en">4. Held-Out Split — Seed 1891001</span><span class="t-zh">4. 留出划分 — Seed 1891001</span></h4>
+            <p><span class="t-en">Unseen lateral offset, <code>0.51°</code> frontal strike (<code>1.49 m/s</code>), <code>5.98 s</code> goal, 5-criteria stationary brake to <code>0.001 m/s</code>.</span><span class="t-zh">未见横向偏移开局，<code>0.51°</code> 正面射门（<code>1.49 m/s</code>），<code>5.98 s</code> 破门并闭环刹停至 <code>0.001 m/s</code>。</span></p>
+          </div>
+          <div class="video-foot"><span>Goal @ 5.98 s · Stop 1.73 s · 0.001 m/s</span><button class="speed-chip" onclick="cycleSpeed(this)">1.0×</button></div>
         </div>
       </div>
     </div>
@@ -864,9 +871,11 @@ MUJOCO_GL=egl python experiments/dsps_gpu_rl_amp_slalom_shoot/src/accept_shoot_s
   --ckpt experiments/dsps_gpu_rl_amp_slalom_shoot/checkpoints/dsps_vision_student_final.pt \
   --out /tmp/dsps_egl.json --workers 16
 
-# 3. Dribble to Target Zone and Shoot (CPU, &lt;30 s, unmodified upstream XML)
+# 3. Dribble to Target Zone and Shoot — V3 Power-Stop (CPU, &lt;30 s, unmodified upstream XML)
 python experiments/dribble_target_zone_shoot_gpu_rl/src/evaluate_zone_shoot_student.py \
-  --upstream ../master_project_q1_robot_soccer --split formal40 --out /tmp/tzs_formal40.json
+  --upstream ../master_project_q1_robot_soccer \
+  --checkpoint experiments/dribble_target_zone_shoot_gpu_rl/checkpoints/zone_shoot_student_v3_power_stop.pt \
+  --split formal40 --out /tmp/tzs_v3_formal40.json
 
 # 4. Run 124 unit tests &amp; rebuild all EN/ZH PDF reports
 PYTHONPATH=experiments/dribble_target_zone_shoot_modular/src pytest -q experiments/dribble_target_zone_shoot_modular/src/tests
@@ -888,9 +897,11 @@ python experiments/dsps_gpu_rl_amp_slalom_shoot/src/accept_shoot_stage2.py \
   --ckpt experiments/dsps_gpu_rl_amp_slalom_shoot/checkpoints/dsps_vision_student_final.pt \
   --out /tmp/dsps_wsl.json --workers 8 --software-gl
 
-# 3. Dribble to Target Zone and Shoot (pure CPU, no OpenGL needed, &lt;30 s)
+# 3. Dribble to Target Zone and Shoot — V3 Power-Stop (pure CPU, no OpenGL needed, &lt;30 s)
 python experiments/dribble_target_zone_shoot_gpu_rl/src/evaluate_zone_shoot_student.py \
-  --upstream ../master_project_q1_robot_soccer --split all60 --out /tmp/tzs_all60.json
+  --upstream ../master_project_q1_robot_soccer \
+  --checkpoint experiments/dribble_target_zone_shoot_gpu_rl/checkpoints/zone_shoot_student_v3_power_stop.pt \
+  --split all60 --out /tmp/tzs_v3_all60.json
 
 # 4. Run 124 unit tests &amp; rebuild all EN/ZH PDF reports
 PYTHONPATH=experiments/dribble_target_zone_shoot_modular/src pytest -q experiments/dribble_target_zone_shoot_modular/src/tests

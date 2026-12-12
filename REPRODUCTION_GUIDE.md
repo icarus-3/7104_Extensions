@@ -99,13 +99,14 @@ MUJOCO_GL=glfw python experiments/dsps_gpu_rl_amp_slalom_shoot/src/play_dsps_gui
 ```bash
 python experiments/dribble_target_zone_shoot_gpu_rl/src/evaluate_zone_shoot_student.py \
   --upstream ../master_project_q1_robot_soccer \
-  --checkpoint experiments/dribble_target_zone_shoot_gpu_rl/checkpoints/zone_shoot_student_final.pt \
+  --checkpoint experiments/dribble_target_zone_shoot_gpu_rl/checkpoints/zone_shoot_student_v3_power_stop.pt \
   --split formal40 \
-  --output /tmp/tzs_formal40.json
+  --output /tmp/tzs_v3_formal40.json
 ```
 
-- The bundled `zone_shoot_student_final.pt` (`8e01735f...`) is the locked **V2 Anchor** (`40/40` legal goals, `20/40` frontal zone goals, `0/40` falls, `0/60` across `all60`).
-- All **V3 Power-Stop** training scripts (`train_vision_student_zone_gpu_v3.py`, `continue_v3.py`), evaluation code (`evaluate_vision_student_zone_gpu_v3.py`), Round 1 & Round 2 training logs, `benchmark.json` (`29/40 = 72.5%` frontal zone goals, `0/40` falls Mode A & B, `18/29 = 62.1%` full stops, `0.009 m/s` end speed), `selection.json`, `compliance.json`, and `v3_replay_qa.png` are archived under `experiments/dribble_target_zone_shoot_gpu_rl/src/` and `results/v3_power_stop/`.
+- **Primary deployed checkpoint — V3 Power-Stop (`zone_shoot_student_v3_power_stop.pt`, SHA-256 `bed32aaf...`, `1.54 MB`):** `29/40 (72.5%)` formal frontal zone goals (`46/60 = 76.7%` across `all60`), `40/40 (100%)` legal goals, `0/60` falls in Mode A & Mode B, `18/29 (62.1%)` 5-criteria full stationary stops (`0.009 m/s` end speed), and `2.29°` median heading error.
+- **V2 Anchor (`zone_shoot_student_final.pt`, SHA-256 `8e01735f...`, `1.54 MB`):** Locked baseline (`40/40` legal goals, `20/40` frontal zone goals, `0/60` falls) retained as the V3 warm-start/anchor reference and for the `reproduce.sh` 810-episode parity check.
+- All **V3 Power-Stop** training scripts (`train_vision_student_zone_gpu_v3.py`, `continue_v3.py`), Mode A + Mode B evaluator (`evaluate_vision_student_zone_gpu_v3.py`), Round 1 & Round 2 training logs, `benchmark.json`, `selection.json`, `compliance.json`, 4 per-clip stop-trace audit JSONs, and 4 demo `.mp4` videos are archived under `experiments/dribble_target_zone_shoot_gpu_rl/`.
 
 ### 4.2 Automated Unit Test Suite (`124` Tests)
 

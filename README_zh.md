@@ -48,10 +48,11 @@
   <img src="docs/assets/dribble_target_zone_shoot/tzs_fig3_ablations_uncertainty.png" alt="运球到指定位置并射门消融与 V2/V3 对比" width="96%"/>
 </p>
 
-**V2 锚点可播演示视频（`20/40` 基线）：**
-[`zone_shoot_original_1890000.mp4`](experiments/dribble_target_zone_shoot_gpu_rl/videos/zone_shoot_original_1890000.mp4) ·
-[`zone_shoot_heldout_1891011.mp4`](experiments/dribble_target_zone_shoot_gpu_rl/videos/zone_shoot_heldout_1891011.mp4) ·
-[`zone_shoot_heldout_1891019.mp4`](experiments/dribble_target_zone_shoot_gpu_rl/videos/zone_shoot_heldout_1891019.mp4)
+**V3 Power-Stop 演示视频（进球后 `1.50 s` 纯闭环刹停）：**
+- [`v3_original_1890019.mp4`](experiments/dribble_target_zone_shoot_gpu_rl/videos/v3_original_1890019.mp4) — 原始 `1890019`：`2.12 m/s` 射门（`1.48°`），`5.20 s` 破门，`1.60 s` 停稳至 `0.005 m/s`
+- [`v3_original_1890016.mp4`](experiments/dribble_target_zone_shoot_gpu_rl/videos/v3_original_1890016.mp4) — 原始 `1890016`：`1.68 m/s` 射门（`0.16°`），`5.79 s` 破门，`1.63 s` 停稳至 `0.001 m/s`
+- [`v3_held_1891007.mp4`](experiments/dribble_target_zone_shoot_gpu_rl/videos/v3_held_1891007.mp4) — 留出 `1891007`：`2.24 m/s` 峰值射门（`1.53°`），`5.18 s` 破门，`1.67 s` 停稳至 `0.002 m/s`
+- [`v3_held_1891001.mp4`](experiments/dribble_target_zone_shoot_gpu_rl/videos/v3_held_1891001.mp4) — 留出 `1891001`：`1.49 m/s` 射门（`0.51°`），`5.98 s` 破门，`1.73 s` 停稳至 `0.001 m/s`
 
 ---
 
@@ -89,9 +90,11 @@ MUJOCO_GL=egl python experiments/dsps_gpu_rl_amp_slalom_shoot/src/accept_shoot_s
   --ckpt experiments/dsps_gpu_rl_amp_slalom_shoot/checkpoints/dsps_vision_student_final.pt \
   --out /tmp/dsps_eval.json --workers 16
 
-# 2. 运球到指定位置并射门（Linux / WSL2 纯 CPU < 30 秒，零改动上游环境）
+# 2. 运球到指定位置并射门 — V3 Power-Stop（Linux / WSL2 纯 CPU < 30 秒，零改动上游环境）
 python experiments/dribble_target_zone_shoot_gpu_rl/src/evaluate_zone_shoot_student.py \
-  --upstream ../master_project_q1_robot_soccer --split formal40 --out /tmp/tzs_formal40.json
+  --upstream ../master_project_q1_robot_soccer \
+  --checkpoint experiments/dribble_target_zone_shoot_gpu_rl/checkpoints/zone_shoot_student_v3_power_stop.pt \
+  --split formal40 --out /tmp/tzs_v3_formal40.json
 
 # 3. 124 项单元测试 & 一键重编译全部中英文报告 PDF
 PYTHONPATH=experiments/dribble_target_zone_shoot_modular/src pytest -q experiments/dribble_target_zone_shoot_modular/src/tests

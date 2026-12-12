@@ -24,9 +24,11 @@
 ```bash
 python experiments/dribble_target_zone_shoot_gpu_rl/src/evaluate_zone_shoot_student.py \
   --upstream /path/to/master_project_q1_robot_soccer \
-  --checkpoint experiments/dribble_target_zone_shoot_gpu_rl/checkpoints/zone_shoot_student_final.pt \
+  --checkpoint experiments/dribble_target_zone_shoot_gpu_rl/checkpoints/zone_shoot_student_v3_power_stop.pt \
   --split formal40 \
-  --output /tmp/zone_shoot_formal40.json
+  --output /tmp/zone_shoot_v3_formal40.json
 ```
 
-*(Note: `checkpoints/zone_shoot_student_final.pt` is the frozen V2 anchor checkpoint `8e01735f...`. Full V3 Power-Stop training scripts `train_vision_student_zone_gpu_v3.py`, `continue_v3.py`, evaluator `evaluate_vision_student_zone_gpu_v3.py`, training logs, `benchmark.json`, `selection.json`, `compliance.json`, and 4-episode replay QA strip `v3_replay_qa.png` are included under `src/` and `results/v3_power_stop/`.)*
+- **Primary deployed checkpoint:** `checkpoints/zone_shoot_student_v3_power_stop.pt` (SHA-256 `bed32aafe4c04a5a7b91e436371a251a6fcd34a39a813ed75dbe97534780d7a8`, `1.54 MB`, `401,238` params).
+- **V2 Anchor checkpoint:** `checkpoints/zone_shoot_student_final.pt` (SHA-256 `8e01735f0286e6602e6ddfdb4c2c9750d31818d48406c982516b9ed0e3294af1`, retained as V3 warm-start/anchor reference).
+- **V3 Power-Stop artifacts:** Training scripts (`train_vision_student_zone_gpu_v3.py`, `continue_v3.py`), Mode A/B evaluator (`evaluate_vision_student_zone_gpu_v3.py`), Round 1/2 training logs, `benchmark.json`, `selection.json`, `compliance.json`, 4 per-clip stop-trace audit JSONs, `v3_replay_qa.png`, and all 4 H.264 demo videos (`videos/v3_*.mp4`) are included in this directory.

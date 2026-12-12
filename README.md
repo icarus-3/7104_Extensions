@@ -48,10 +48,11 @@ Built on strictly unmodified `q1_soccer.xml` and `Q1.yaml` (`88` SHA-locked file
   <img src="docs/assets/dribble_target_zone_shoot/tzs_fig3_ablations_uncertainty.png" alt="Dribble to Target Zone and Shoot Ablations and V2 vs V3" width="96%"/>
 </p>
 
-**Playable V2 Anchor Videos (`20/40` baseline):**
-[`zone_shoot_original_1890000.mp4`](experiments/dribble_target_zone_shoot_gpu_rl/videos/zone_shoot_original_1890000.mp4) ·
-[`zone_shoot_heldout_1891011.mp4`](experiments/dribble_target_zone_shoot_gpu_rl/videos/zone_shoot_heldout_1891011.mp4) ·
-[`zone_shoot_heldout_1891019.mp4`](experiments/dribble_target_zone_shoot_gpu_rl/videos/zone_shoot_heldout_1891019.mp4)
+**V3 Power-Stop Demo Videos (`1.50 s` closed-loop post-goal braking):**
+- [`v3_original_1890019.mp4`](experiments/dribble_target_zone_shoot_gpu_rl/videos/v3_original_1890019.mp4) — Original `1890019`: `2.12 m/s` shot (`1.48°`), goal `@ 5.20 s`, full stop `@ 1.60 s` → `0.005 m/s`
+- [`v3_original_1890016.mp4`](experiments/dribble_target_zone_shoot_gpu_rl/videos/v3_original_1890016.mp4) — Original `1890016`: `1.68 m/s` shot (`0.16°`), goal `@ 5.79 s`, full stop `@ 1.63 s` → `0.001 m/s`
+- [`v3_held_1891007.mp4`](experiments/dribble_target_zone_shoot_gpu_rl/videos/v3_held_1891007.mp4) — Held-out `1891007`: `2.24 m/s` peak shot (`1.53°`), goal `@ 5.18 s`, full stop `@ 1.67 s` → `0.002 m/s`
+- [`v3_held_1891001.mp4`](experiments/dribble_target_zone_shoot_gpu_rl/videos/v3_held_1891001.mp4) — Held-out `1891001`: `1.49 m/s` shot (`0.51°`), goal `@ 5.98 s`, full stop `@ 1.73 s` → `0.001 m/s`
 
 ---
 
@@ -89,9 +90,11 @@ MUJOCO_GL=egl python experiments/dsps_gpu_rl_amp_slalom_shoot/src/accept_shoot_s
   --ckpt experiments/dsps_gpu_rl_amp_slalom_shoot/checkpoints/dsps_vision_student_final.pt \
   --out /tmp/dsps_eval.json --workers 16
 
-# 2. Dribble to Target Zone and Shoot (Linux & WSL2 CPU < 30 s, unmodified upstream XML)
+# 2. Dribble to Target Zone and Shoot — V3 Power-Stop (Linux & WSL2 CPU < 30 s, unmodified upstream XML)
 python experiments/dribble_target_zone_shoot_gpu_rl/src/evaluate_zone_shoot_student.py \
-  --upstream ../master_project_q1_robot_soccer --split formal40 --out /tmp/tzs_formal40.json
+  --upstream ../master_project_q1_robot_soccer \
+  --checkpoint experiments/dribble_target_zone_shoot_gpu_rl/checkpoints/zone_shoot_student_v3_power_stop.pt \
+  --split formal40 --out /tmp/tzs_v3_formal40.json
 
 # 3. 124 unit tests & rebuild all EN/ZH PDF reports
 PYTHONPATH=experiments/dribble_target_zone_shoot_modular/src pytest -q experiments/dribble_target_zone_shoot_modular/src/tests
